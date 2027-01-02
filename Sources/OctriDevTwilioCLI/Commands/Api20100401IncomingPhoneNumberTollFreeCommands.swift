@@ -15,7 +15,7 @@ enum Api20100401IncomingPhoneNumberTollFreeCommands: CommandGroup {
                 "--origin",
                 "--page-size",
                 "--page",
-                "--page-token"
+                "--page-token",
             ],
             run: runListIncomingPhoneNumbersTollFree
         ),
@@ -43,7 +43,7 @@ enum Api20100401IncomingPhoneNumberTollFreeCommands: CommandGroup {
                 "--emergency-address-sid",
                 "--trunk-sid",
                 "--voice-receive-mode",
-                "--bundle-sid"
+                "--bundle-sid",
             ],
             run: runCreateIncomingPhoneNumbersTollFree
         ),

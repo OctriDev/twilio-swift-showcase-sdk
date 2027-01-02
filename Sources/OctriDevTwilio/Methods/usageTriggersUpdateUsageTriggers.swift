@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsageTriggersMethods {
+public extension UsageTriggersMethods {
     /// Updates an existing usage trigger for an account. Supply the trigger fields you want to change, such as
     /// `CallbackUrl`, `CallbackMethod`, or `FriendlyName`; the request body is optional. The callback URL is used when
     /// the trigger fires.
@@ -26,7 +26,7 @@ extension UsageTriggersMethods {
     ///     trigger fires.
     ///   - friendlyName: A descriptive string that you create to describe the
     ///     resource. It can be up to 64 characters long.
-    public static func updateUsageTriggers(
+    static func updateUsageTriggers(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -41,7 +41,7 @@ extension UsageTriggersMethods {
         try validateLength("Sid", sid, min: 34, max: 34)
         try sdkValidatePattern("Sid", sid, #"^UT[0-9a-fA-F]{32}$"#)
 
-        if let callbackUrl = callbackUrl {
+        if let callbackUrl {
             try sdkValidateUri("CallbackUrl", callbackUrl)
         }
 
@@ -58,7 +58,7 @@ extension UsageTriggersMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Usage/Triggers/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -88,8 +88,8 @@ struct UpdateUsageTriggersRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.callbackMethod, forKey: SdkCodingKey("CallbackMethod"))
-        try keyedContainer.encodeIfPresent(self.callbackUrl, forKey: SdkCodingKey("CallbackUrl"))
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(callbackMethod, forKey: SdkCodingKey("CallbackMethod"))
+        try keyedContainer.encodeIfPresent(callbackUrl, forKey: SdkCodingKey("CallbackUrl"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CallsPaymentsMethods {
-    public struct CreateCallsPaymentsOptions: Codable, Sendable {
+public extension CallsPaymentsMethods {
+    struct CreateCallsPaymentsOptions: Codable, Sendable {
         public var accountSid: String
         public var callSid: String
         public var idempotencyKey: String
@@ -145,7 +145,7 @@ extension CallsPaymentsMethods {
     ///     information before submitting to the payment gateway. If `true`, the caller
     ///     will hear the last 4 digits of their card or account number and must press 1
     ///     to confirm or 2 to cancel. Default is `false`.
-    public static func createCallsPayments(
+    static func createCallsPayments(
         config: ClientConfig,
         options: CreateCallsPaymentsOptions,
         requestOptions: RequestOptions? = nil
@@ -167,7 +167,7 @@ extension CallsPaymentsMethods {
                 sdkPathParameter("AccountSid", options.accountSid),
                 "/Calls/",
                 sdkPathParameter("CallSid", options.callSid),
-                "/Payments.json"
+                "/Payments.json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -214,44 +214,44 @@ struct CreateCallsPaymentsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.idempotencyKey, forKey: SdkCodingKey("IdempotencyKey"))
-        try keyedContainer.encode(self.statusCallback, forKey: SdkCodingKey("StatusCallback"))
-        try keyedContainer.encodeIfPresent(self.bankAccountType, forKey: SdkCodingKey("BankAccountType"))
-        try keyedContainer.encodeIfPresent(self.chargeAmount, forKey: SdkCodingKey("ChargeAmount"))
-        try keyedContainer.encodeIfPresent(self.currency, forKey: SdkCodingKey("Currency"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("Description"))
-        try keyedContainer.encodeIfPresent(self.input, forKey: SdkCodingKey("Input"))
-        try keyedContainer.encodeIfPresent(self.minPostalCodeLength, forKey: SdkCodingKey("MinPostalCodeLength"))
-        try keyedContainer.encodeIfPresent(self.parameter, forKey: SdkCodingKey("Parameter"))
-        try keyedContainer.encodeIfPresent(self.paymentConnector, forKey: SdkCodingKey("PaymentConnector"))
-        try keyedContainer.encodeIfPresent(self.paymentMethod, forKey: SdkCodingKey("PaymentMethod"))
-        try keyedContainer.encodeIfPresent(self.postalCode, forKey: SdkCodingKey("PostalCode"))
-        try keyedContainer.encodeIfPresent(self.securityCode, forKey: SdkCodingKey("SecurityCode"))
-        try keyedContainer.encodeIfPresent(self.timeout, forKey: SdkCodingKey("Timeout"))
-        try keyedContainer.encodeIfPresent(self.tokenType, forKey: SdkCodingKey("TokenType"))
-        try keyedContainer.encodeIfPresent(self.validCardTypes, forKey: SdkCodingKey("ValidCardTypes"))
-        try keyedContainer.encodeIfPresent(self.requireMatchingInputs, forKey: SdkCodingKey("RequireMatchingInputs"))
-        try keyedContainer.encodeIfPresent(self.confirmation, forKey: SdkCodingKey("Confirmation"))
+        try keyedContainer.encode(idempotencyKey, forKey: SdkCodingKey("IdempotencyKey"))
+        try keyedContainer.encode(statusCallback, forKey: SdkCodingKey("StatusCallback"))
+        try keyedContainer.encodeIfPresent(bankAccountType, forKey: SdkCodingKey("BankAccountType"))
+        try keyedContainer.encodeIfPresent(chargeAmount, forKey: SdkCodingKey("ChargeAmount"))
+        try keyedContainer.encodeIfPresent(currency, forKey: SdkCodingKey("Currency"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("Description"))
+        try keyedContainer.encodeIfPresent(input, forKey: SdkCodingKey("Input"))
+        try keyedContainer.encodeIfPresent(minPostalCodeLength, forKey: SdkCodingKey("MinPostalCodeLength"))
+        try keyedContainer.encodeIfPresent(parameter, forKey: SdkCodingKey("Parameter"))
+        try keyedContainer.encodeIfPresent(paymentConnector, forKey: SdkCodingKey("PaymentConnector"))
+        try keyedContainer.encodeIfPresent(paymentMethod, forKey: SdkCodingKey("PaymentMethod"))
+        try keyedContainer.encodeIfPresent(postalCode, forKey: SdkCodingKey("PostalCode"))
+        try keyedContainer.encodeIfPresent(securityCode, forKey: SdkCodingKey("SecurityCode"))
+        try keyedContainer.encodeIfPresent(timeout, forKey: SdkCodingKey("Timeout"))
+        try keyedContainer.encodeIfPresent(tokenType, forKey: SdkCodingKey("TokenType"))
+        try keyedContainer.encodeIfPresent(validCardTypes, forKey: SdkCodingKey("ValidCardTypes"))
+        try keyedContainer.encodeIfPresent(requireMatchingInputs, forKey: SdkCodingKey("RequireMatchingInputs"))
+        try keyedContainer.encodeIfPresent(confirmation, forKey: SdkCodingKey("Confirmation"))
     }
 
     init(options: CallsPaymentsMethods.CreateCallsPaymentsOptions) {
-        self.idempotencyKey = options.idempotencyKey
-        self.statusCallback = options.statusCallback
-        self.bankAccountType = options.bankAccountType
-        self.chargeAmount = options.chargeAmount
-        self.currency = options.currency
-        self.description = options.description
-        self.input = options.input
-        self.minPostalCodeLength = options.minPostalCodeLength
-        self.parameter = options.parameter
-        self.paymentConnector = options.paymentConnector
-        self.paymentMethod = options.paymentMethod
-        self.postalCode = options.postalCode
-        self.securityCode = options.securityCode
-        self.timeout = options.timeout
-        self.tokenType = options.tokenType
-        self.validCardTypes = options.validCardTypes
-        self.requireMatchingInputs = options.requireMatchingInputs
-        self.confirmation = options.confirmation
+        idempotencyKey = options.idempotencyKey
+        statusCallback = options.statusCallback
+        bankAccountType = options.bankAccountType
+        chargeAmount = options.chargeAmount
+        currency = options.currency
+        description = options.description
+        input = options.input
+        minPostalCodeLength = options.minPostalCodeLength
+        parameter = options.parameter
+        paymentConnector = options.paymentConnector
+        paymentMethod = options.paymentMethod
+        postalCode = options.postalCode
+        securityCode = options.securityCode
+        timeout = options.timeout
+        tokenType = options.tokenType
+        validCardTypes = options.validCardTypes
+        requireMatchingInputs = options.requireMatchingInputs
+        confirmation = options.confirmation
     }
 }

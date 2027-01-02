@@ -9,7 +9,7 @@ import Foundation
 
 public enum ApplicationsMethods {}
 
-extension ApplicationsMethods {
+public extension ApplicationsMethods {
     /// Delete the application by the specified application sid
     ///
     /// - Parameters:
@@ -18,7 +18,7 @@ extension ApplicationsMethods {
     ///     Application resources to delete.
     ///   - sid: The Twilio-provided string that uniquely identifies the Application
     ///     resource to delete.
-    public static func deleteApplications(
+    static func deleteApplications(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -37,7 +37,7 @@ extension ApplicationsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Applications/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -58,7 +58,7 @@ extension ApplicationsMethods {
     ///     Application resource to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the Application
     ///     resource to fetch.
-    public static func fetchApplications(
+    static func fetchApplications(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -77,7 +77,7 @@ extension ApplicationsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Applications/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

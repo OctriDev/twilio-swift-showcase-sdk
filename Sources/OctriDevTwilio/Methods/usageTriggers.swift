@@ -9,7 +9,7 @@ import Foundation
 
 public enum UsageTriggersMethods {}
 
-extension UsageTriggersMethods {
+public extension UsageTriggersMethods {
     /// Retrieves a specific usage trigger for the account identified by `AccountSid`. Use the `Sid` value to select the
     /// trigger whose configuration and current state you need to inspect.
     ///
@@ -21,7 +21,7 @@ extension UsageTriggersMethods {
     ///     UsageTrigger resource to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the UsageTrigger
     ///     resource to fetch.
-    public static func fetchUsageTriggers(
+    static func fetchUsageTriggers(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -40,7 +40,7 @@ extension UsageTriggersMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Usage/Triggers/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

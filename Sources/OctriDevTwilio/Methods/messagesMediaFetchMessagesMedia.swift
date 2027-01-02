@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MessagesMediaMethods {
+public extension MessagesMediaMethods {
     /// Retrieves a specific media resource associated with a message. Supply the account SID, message SID, and media
     /// SID to identify the resource.
     ///
@@ -21,7 +21,7 @@ extension MessagesMediaMethods {
     ///     Media resource.
     ///   - sid: The Twilio-provided string that uniquely identifies the Media
     ///     resource to fetch.
-    public static func fetchMessagesMedia(
+    static func fetchMessagesMedia(
         config: ClientConfig,
         accountSid: String,
         messageSid: String,
@@ -46,7 +46,7 @@ extension MessagesMediaMethods {
                 sdkPathParameter("MessageSid", messageSid),
                 "/Media/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

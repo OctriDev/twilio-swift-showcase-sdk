@@ -21,7 +21,7 @@ public final class RecordingsTranscriptionsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountRecordingRecordingTranscription {
-        return try await RecordingsTranscriptionsMethods.fetchRecordingsTranscriptions(
+        try await RecordingsTranscriptionsMethods.fetchRecordingsTranscriptions(
             config: config,
             accountSid: accountSid,
             recordingSid: recordingSid,
@@ -39,7 +39,7 @@ public final class RecordingsTranscriptionsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await RecordingsTranscriptionsMethods.deleteRecordingsTranscriptions(
+        try await RecordingsTranscriptionsMethods.deleteRecordingsTranscriptions(
             config: config,
             accountSid: accountSid,
             recordingSid: recordingSid,
@@ -58,7 +58,7 @@ public final class RecordingsTranscriptionsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListRecordingsTranscriptionsResponse {
-        return try await RecordingsTranscriptionsMethods.listRecordingsTranscriptions(
+        try await RecordingsTranscriptionsMethods.listRecordingsTranscriptions(
             config: config,
             accountSid: accountSid,
             recordingSid: recordingSid,
@@ -79,7 +79,7 @@ public final class RecordingsTranscriptionsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountRecordingRecordingTranscription, Swift.Error> {
-        return RecordingsTranscriptionsMethods.listRecordingsTranscriptionsPaginated(
+        RecordingsTranscriptionsMethods.listRecordingsTranscriptionsPaginated(
             config: config,
             accountSid: accountSid,
             recordingSid: recordingSid,

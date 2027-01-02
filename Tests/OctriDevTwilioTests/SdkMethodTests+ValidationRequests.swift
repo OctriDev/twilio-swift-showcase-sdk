@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createValidationRequests")
         let actual = try await client.validationRequests.create(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    phoneNumber: "+18001234567",
-                    friendlyName: "friendly_name",
-                    callDelay: 100,
-                    extension: "extension",
-                    statusCallback: "http://www.example.com",
-                    statusCallbackMethod: example.argument("statusCallbackMethod")
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            phoneNumber: "+18001234567",
+            friendlyName: "friendly_name",
+            callDelay: 100,
+            extension: "extension",
+            statusCallback: "http://www.example.com",
+            statusCallbackMethod: example.argument("statusCallbackMethod")
+        )
         try example.expect(actual)
     }
 }

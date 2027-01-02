@@ -25,7 +25,7 @@ public final class CallsEventsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListCallsEventsResponse {
-        return try await CallsEventsMethods.listCallsEvents(
+        try await CallsEventsMethods.listCallsEvents(
             config: config,
             accountSid: accountSid,
             callSid: callSid,
@@ -48,7 +48,7 @@ public final class CallsEventsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountCallCallEvent, Swift.Error> {
-        return CallsEventsMethods.listCallsEventsPaginated(
+        CallsEventsMethods.listCallsEventsPaginated(
             config: config,
             accountSid: accountSid,
             callSid: callSid,

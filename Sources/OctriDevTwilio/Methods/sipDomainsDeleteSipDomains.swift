@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipDomainsMethods {
+public extension SipDomainsMethods {
     /// Deletes a SIP domain from an account. Specify the account and domain identifiers for the resource to remove.
     ///
     /// Delete an instance of a Domain
@@ -18,7 +18,7 @@ extension SipDomainsMethods {
     ///     SipDomain resources to delete.
     ///   - sid: The Twilio-provided string that uniquely identifies the SipDomain
     ///     resource to delete.
-    public static func deleteSipDomains(
+    static func deleteSipDomains(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -37,7 +37,7 @@ extension SipDomainsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/SIP/Domains/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

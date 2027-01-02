@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KeysMethods {
+public extension KeysMethods {
     /// Lists API Keys created by a specific account. Use the page parameters to navigate the results, and set
     /// `PageSize` to control how many keys each page contains.
     ///
@@ -19,7 +19,7 @@ extension KeysMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listKeys(
+    static func listKeys(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -30,11 +30,11 @@ extension KeysMethods {
         try validateLength("AccountSid", accountSid, min: 34, max: 34)
         try sdkValidatePattern("AccountSid", accountSid, #"^AC[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -46,7 +46,8 @@ extension KeysMethods {
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listKeys", options: requestOptions)
+            ], decoder: .json, operationId: "listKeys", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -61,7 +62,7 @@ extension KeysMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listKeysPaginated(
+    static func listKeysPaginated(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -81,13 +82,13 @@ extension KeysMethods {
         ) { $0.items }
     }
 
-    public struct ListKeysPage: Sendable {
+    struct ListKeysPage: Sendable {
         public let data: ListKeysResponse
         public let items: [ApiV2010AccountKey]
         public let hasMore: Bool
     }
 
-    public static func listKeysPages(
+    static func listKeysPages(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -95,7 +96,7 @@ extension KeysMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListKeysPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListKeysResponse> = try await withRawResponse {
                 try await listKeys(
                     config: config,
@@ -111,8 +112,12 @@ extension KeysMethods {
                 let pageItems = (pageResponse.keys ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListKeysPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

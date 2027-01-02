@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipIpAccessControlListsMethods {
+public extension SipIpAccessControlListsMethods {
     /// Delete an IpAccessControlList from the requested account
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension SipIpAccessControlListsMethods {
     ///     resource.
     ///   - sid: A 34 character string that uniquely identifies the resource to
     ///     delete.
-    public static func deleteSipIpAccessControlLists(
+    static func deleteSipIpAccessControlLists(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -35,7 +35,7 @@ extension SipIpAccessControlListsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/SIP/IpAccessControlLists/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

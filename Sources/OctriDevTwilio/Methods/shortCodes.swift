@@ -9,7 +9,7 @@ import Foundation
 
 public enum ShortCodesMethods {}
 
-extension ShortCodesMethods {
+public extension ShortCodesMethods {
     /// Retrieves a specific short code from an account. Use `AccountSid` and `Sid` to identify the account and short
     /// code; both identifiers must match their documented SID formats.
     ///
@@ -21,7 +21,7 @@ extension ShortCodesMethods {
     ///     ShortCode resource(s) to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the ShortCode
     ///     resource to fetch
-    public static func fetchShortCodes(
+    static func fetchShortCodes(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -40,7 +40,7 @@ extension ShortCodesMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/SMS/ShortCodes/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

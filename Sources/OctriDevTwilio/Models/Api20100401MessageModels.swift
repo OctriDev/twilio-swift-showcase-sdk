@@ -145,38 +145,38 @@ public struct ApiV2010AccountMessage: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiV2010AccountMessage {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.numSegments = try container.sdkDecodeIfPresent(.numSegments)
-        self.direction = try container.sdkDecodeIfPresent(.direction)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeIfPresent(.to)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.price = try container.sdkDecodeIfPresent(.price)
-        self.errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.numMedia = try container.sdkDecodeIfPresent(.numMedia)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.messagingServiceSid = try container.sdkDecodeIfPresent(.messagingServiceSid)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.dateSent = try container.sdkDecodeIfPresent(.dateSent)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.errorCode = try container.sdkDecodeIfPresent(.errorCode)
-        self.priceUnit = try container.sdkDecodeIfPresent(.priceUnit)
-        self.apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
-        self.subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
-        if let value = self.accountSid {
+        body = try container.sdkDecodeIfPresent(.body)
+        numSegments = try container.sdkDecodeIfPresent(.numSegments)
+        direction = try container.sdkDecodeIfPresent(.direction)
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeIfPresent(.to)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        price = try container.sdkDecodeIfPresent(.price)
+        errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        numMedia = try container.sdkDecodeIfPresent(.numMedia)
+        status = try container.sdkDecodeIfPresent(.status)
+        messagingServiceSid = try container.sdkDecodeIfPresent(.messagingServiceSid)
+        sid = try container.sdkDecodeIfPresent(.sid)
+        dateSent = try container.sdkDecodeIfPresent(.dateSent)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        errorCode = try container.sdkDecodeIfPresent(.errorCode)
+        priceUnit = try container.sdkDecodeIfPresent(.priceUnit)
+        apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
+        subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.messagingServiceSid {
+        if let value = messagingServiceSid {
             try validateLength("messaging_service_sid", value, min: 34, max: 34)
             try sdkValidatePattern("messaging_service_sid", value, #"^MG[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.sid {
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^(SM|MM)[0-9a-fA-F]{32}$"#)
         }

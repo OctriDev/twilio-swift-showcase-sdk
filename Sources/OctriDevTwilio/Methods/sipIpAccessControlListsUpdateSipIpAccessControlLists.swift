@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipIpAccessControlListsMethods {
+public extension SipIpAccessControlListsMethods {
     /// Updates the name of an IP access control list associated with an account. Submit `FriendlyName` to set the
     /// human-readable name, which can be up to 255 characters. Use the account and list identifiers to select the
     /// resource to update.
@@ -22,7 +22,7 @@ extension SipIpAccessControlListsMethods {
     ///     udpate.
     ///   - friendlyName: A human readable descriptive text, up to 255 characters
     ///     long.
-    public static func updateSipIpAccessControlLists(
+    static func updateSipIpAccessControlLists(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -44,7 +44,7 @@ extension SipIpAccessControlListsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/SIP/IpAccessControlLists/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -62,6 +62,6 @@ struct UpdateSipIpAccessControlListsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encode(friendlyName, forKey: SdkCodingKey("FriendlyName"))
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipDomainsMethods {
-    public struct UpdateSipDomainsOptions: Codable, Sendable {
+public extension SipDomainsMethods {
+    struct UpdateSipDomainsOptions: Codable, Sendable {
         public var accountSid: String
         public var sid: String
         public var friendlyName: String?
@@ -100,7 +100,7 @@ extension SipDomainsMethods {
     ///   - emergencyCallerSid: Whether an emergency caller sid is configured for the
     ///     domain. If present, this phone number will be used as the callback for the
     ///     emergency call.
-    public static func updateSipDomains(
+    static func updateSipDomains(
         config: ClientConfig,
         options: UpdateSipDomainsOptions,
         requestOptions: RequestOptions? = nil
@@ -142,7 +142,7 @@ extension SipDomainsMethods {
                 sdkPathParameter("AccountSid", options.accountSid),
                 "/SIP/Domains/",
                 sdkPathParameter("Sid", options.sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -202,40 +202,40 @@ struct UpdateSipDomainsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
-        try keyedContainer.encodeIfPresent(self.voiceFallbackMethod, forKey: SdkCodingKey("VoiceFallbackMethod"))
-        try keyedContainer.encodeIfPresent(self.voiceFallbackUrl, forKey: SdkCodingKey("VoiceFallbackUrl"))
-        try keyedContainer.encodeIfPresent(self.voiceMethod, forKey: SdkCodingKey("VoiceMethod"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(voiceFallbackMethod, forKey: SdkCodingKey("VoiceFallbackMethod"))
+        try keyedContainer.encodeIfPresent(voiceFallbackUrl, forKey: SdkCodingKey("VoiceFallbackUrl"))
+        try keyedContainer.encodeIfPresent(voiceMethod, forKey: SdkCodingKey("VoiceMethod"))
         try keyedContainer.encodeIfPresent(
-            self.voiceStatusCallbackMethod,
+            voiceStatusCallbackMethod,
             forKey: SdkCodingKey("VoiceStatusCallbackMethod")
         )
-        try keyedContainer.encodeIfPresent(self.voiceStatusCallbackUrl, forKey: SdkCodingKey("VoiceStatusCallbackUrl"))
-        try keyedContainer.encodeIfPresent(self.voiceUrl, forKey: SdkCodingKey("VoiceUrl"))
-        try keyedContainer.encodeIfPresent(self.sipRegistration, forKey: SdkCodingKey("SipRegistration"))
-        try keyedContainer.encodeIfPresent(self.domainName, forKey: SdkCodingKey("DomainName"))
+        try keyedContainer.encodeIfPresent(voiceStatusCallbackUrl, forKey: SdkCodingKey("VoiceStatusCallbackUrl"))
+        try keyedContainer.encodeIfPresent(voiceUrl, forKey: SdkCodingKey("VoiceUrl"))
+        try keyedContainer.encodeIfPresent(sipRegistration, forKey: SdkCodingKey("SipRegistration"))
+        try keyedContainer.encodeIfPresent(domainName, forKey: SdkCodingKey("DomainName"))
         try keyedContainer.encodeIfPresent(
-            self.emergencyCallingEnabled,
+            emergencyCallingEnabled,
             forKey: SdkCodingKey("EmergencyCallingEnabled")
         )
-        try keyedContainer.encodeIfPresent(self.secure, forKey: SdkCodingKey("Secure"))
-        try keyedContainer.encodeIfPresent(self.byocTrunkSid, forKey: SdkCodingKey("ByocTrunkSid"))
-        try keyedContainer.encodeIfPresent(self.emergencyCallerSid, forKey: SdkCodingKey("EmergencyCallerSid"))
+        try keyedContainer.encodeIfPresent(secure, forKey: SdkCodingKey("Secure"))
+        try keyedContainer.encodeIfPresent(byocTrunkSid, forKey: SdkCodingKey("ByocTrunkSid"))
+        try keyedContainer.encodeIfPresent(emergencyCallerSid, forKey: SdkCodingKey("EmergencyCallerSid"))
     }
 
     init(options: SipDomainsMethods.UpdateSipDomainsOptions) {
-        self.friendlyName = options.friendlyName
-        self.voiceFallbackMethod = options.voiceFallbackMethod
-        self.voiceFallbackUrl = options.voiceFallbackUrl
-        self.voiceMethod = options.voiceMethod
-        self.voiceStatusCallbackMethod = options.voiceStatusCallbackMethod
-        self.voiceStatusCallbackUrl = options.voiceStatusCallbackUrl
-        self.voiceUrl = options.voiceUrl
-        self.sipRegistration = options.sipRegistration
-        self.domainName = options.domainName
-        self.emergencyCallingEnabled = options.emergencyCallingEnabled
-        self.secure = options.secure
-        self.byocTrunkSid = options.byocTrunkSid
-        self.emergencyCallerSid = options.emergencyCallerSid
+        friendlyName = options.friendlyName
+        voiceFallbackMethod = options.voiceFallbackMethod
+        voiceFallbackUrl = options.voiceFallbackUrl
+        voiceMethod = options.voiceMethod
+        voiceStatusCallbackMethod = options.voiceStatusCallbackMethod
+        voiceStatusCallbackUrl = options.voiceStatusCallbackUrl
+        voiceUrl = options.voiceUrl
+        sipRegistration = options.sipRegistration
+        domainName = options.domainName
+        emergencyCallingEnabled = options.emergencyCallingEnabled
+        secure = options.secure
+        byocTrunkSid = options.byocTrunkSid
+        emergencyCallerSid = options.emergencyCallerSid
     }
 }

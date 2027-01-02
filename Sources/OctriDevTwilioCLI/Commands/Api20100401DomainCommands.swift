@@ -25,7 +25,7 @@ enum Api20100401DomainCommands: CommandGroup {
                 "--emergency-calling-enabled",
                 "--secure",
                 "--byoc-trunk-sid",
-                "--emergency-caller-sid"
+                "--emergency-caller-sid",
             ],
             run: runCreateSipDomains
         ),
@@ -45,7 +45,7 @@ enum Api20100401DomainCommands: CommandGroup {
                 "--emergency-calling-enabled",
                 "--secure",
                 "--byoc-trunk-sid",
-                "--emergency-caller-sid"
+                "--emergency-caller-sid",
             ],
             run: runUpdateSipDomains
         ),

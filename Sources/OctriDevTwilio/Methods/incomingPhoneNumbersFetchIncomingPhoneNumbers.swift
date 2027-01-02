@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IncomingPhoneNumbersMethods {
+public extension IncomingPhoneNumbersMethods {
     /// Retrieves an incoming phone number belonging to an account. Use the account SID and the phone number's SID to
     /// identify the resource.
     ///
@@ -19,7 +19,7 @@ extension IncomingPhoneNumbersMethods {
     ///     IncomingPhoneNumber resource to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the
     ///     IncomingPhoneNumber resource to fetch.
-    public static func fetchIncomingPhoneNumbers(
+    static func fetchIncomingPhoneNumbers(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -38,7 +38,7 @@ extension IncomingPhoneNumbersMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/IncomingPhoneNumbers/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,
@@ -56,7 +56,7 @@ extension IncomingPhoneNumbersMethods {
     ///     IncomingPhoneNumber resources to delete.
     ///   - sid: The Twilio-provided string that uniquely identifies the
     ///     IncomingPhoneNumber resource to delete.
-    public static func deleteIncomingPhoneNumbers(
+    static func deleteIncomingPhoneNumbers(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -75,7 +75,7 @@ extension IncomingPhoneNumbersMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/IncomingPhoneNumbers/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

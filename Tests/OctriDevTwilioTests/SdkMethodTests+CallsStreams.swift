@@ -17,8 +17,8 @@ extension SdkMethodTests {
         try createCallsStreamsOptionsFromName(&options, example)
         try createCallsStreamsOptionsFromParameter59Name(&options, example)
         let actual = try await client.calls.streams.create(
-                    options: options
-                )
+            options: options
+        )
         try example.expect(actual)
     }
 
@@ -240,11 +240,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateCallsStreams")
         let actual = try await client.calls.streams.update(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "S-1",
-                    status: example.argument("status")
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "S-1",
+            status: example.argument("status")
+        )
         try example.expect(actual)
     }
 }

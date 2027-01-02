@@ -10,41 +10,41 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSipDomains")
         let actual = try await client.sip.domains.create(
-                    options: SipDomainsMethods.CreateSipDomainsOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        domainName: "dunder-mifflin-scranton.sip.twilio.com",
-                        friendlyName: "Scranton Office",
-                        voiceUrl: "https://dundermifflin.example.com/twilio/app.php",
-                        voiceMethod: example.argument("voiceMethod"),
-                        voiceFallbackUrl: "https://example.com",
-                        voiceFallbackMethod: example.argument("voiceMethod"),
-                        voiceStatusCallbackUrl: "https://example.com",
-                        voiceStatusCallbackMethod: example.argument("voiceMethod"),
-                        sipRegistration: true,
-                        emergencyCallingEnabled: true,
-                        secure: true,
-                        byocTrunkSid: "BYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        emergencyCallerSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                    )
-                )
+            options: SipDomainsMethods.CreateSipDomainsOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                domainName: "dunder-mifflin-scranton.sip.twilio.com",
+                friendlyName: "Scranton Office",
+                voiceUrl: "https://dundermifflin.example.com/twilio/app.php",
+                voiceMethod: example.argument("voiceMethod"),
+                voiceFallbackUrl: "https://example.com",
+                voiceFallbackMethod: example.argument("voiceMethod"),
+                voiceStatusCallbackUrl: "https://example.com",
+                voiceStatusCallbackMethod: example.argument("voiceMethod"),
+                sipRegistration: true,
+                emergencyCallingEnabled: true,
+                secure: true,
+                byocTrunkSid: "BYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                emergencyCallerSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            )
+        )
         try example.expect(actual)
     }
 
     func testDeleteSipDomains() async throws {
         let client = try mockClient()
         _ = try await client.sip.domains.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 
     func testFetchSipDomains() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchSipDomains")
         let actual = try await client.sip.domains.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -52,11 +52,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listSipDomains")
         let actual = try await client.sip.domains.list(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 
@@ -64,24 +64,24 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateSipDomains")
         let actual = try await client.sip.domains.update(
-                    options: SipDomainsMethods.UpdateSipDomainsOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        sid: "SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        friendlyName: "Scranton Office",
-                        voiceFallbackMethod: example.argument("voiceFallbackMethod"),
-                        voiceFallbackUrl: "https://example.com",
-                        voiceMethod: example.argument("voiceFallbackMethod"),
-                        voiceStatusCallbackMethod: example.argument("voiceFallbackMethod"),
-                        voiceStatusCallbackUrl: "https://example.com",
-                        voiceUrl: "https://dundermifflin.example.com/twilio/app.php",
-                        sipRegistration: true,
-                        domainName: "dunder-mifflin-scranton.sip.twilio.com",
-                        emergencyCallingEnabled: true,
-                        secure: true,
-                        byocTrunkSid: "BYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        emergencyCallerSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                    )
-                )
+            options: SipDomainsMethods.UpdateSipDomainsOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                sid: "SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                friendlyName: "Scranton Office",
+                voiceFallbackMethod: example.argument("voiceFallbackMethod"),
+                voiceFallbackUrl: "https://example.com",
+                voiceMethod: example.argument("voiceFallbackMethod"),
+                voiceStatusCallbackMethod: example.argument("voiceFallbackMethod"),
+                voiceStatusCallbackUrl: "https://example.com",
+                voiceUrl: "https://dundermifflin.example.com/twilio/app.php",
+                sipRegistration: true,
+                domainName: "dunder-mifflin-scranton.sip.twilio.com",
+                emergencyCallingEnabled: true,
+                secure: true,
+                byocTrunkSid: "BYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                emergencyCallerSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            )
+        )
         try example.expect(actual)
     }
 }

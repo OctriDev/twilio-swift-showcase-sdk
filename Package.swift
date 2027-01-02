@@ -5,13 +5,13 @@
 
 import PackageDescription
 
-// HTTP transport: URLSession (Foundation)
+/// HTTP transport: URLSession (Foundation)
 let package = Package(
     name: "OctriDevTwilio",
     platforms: [.macOS(.v12), .iOS(.v15), .tvOS(.v15), .watchOS(.v8)],
     products: [
         .library(name: "OctriDevTwilio", targets: ["OctriDevTwilio"]),
-        .executable(name: "octri-dev-twilio-cli", targets: ["OctriDevTwilioCLI"])
+        .executable(name: "octri-dev-twilio-cli", targets: ["OctriDevTwilioCLI"]),
     ],
     targets: [
         .target(name: "OctriDevTwilio"),
@@ -20,6 +20,6 @@ let package = Package(
             name: "OctriDevTwilioCLI",
             dependencies: ["OctriDevTwilio"],
             path: "Sources/OctriDevTwilioCLI"
-        )
+        ),
     ]
 )

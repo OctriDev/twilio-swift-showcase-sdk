@@ -65,28 +65,28 @@ public struct ListUsageRecordsResponse: Codable, Sendable {
     }
 }
 
-extension ListUsageRecordsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListUsageRecordsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.end = try container.sdkDecodeIfPresent(.end)
-        self.firstPageUri = try container.sdkDecodeIfPresent(.firstPageUri)
-        self.nextPageUri = try container.sdkDecodeIfPresent(.nextPageUri)
-        self.page = try container.sdkDecodeIfPresent(.page)
-        self.pageSize = try container.sdkDecodeIfPresent(.pageSize)
-        self.previousPageUri = try container.sdkDecodeIfPresent(.previousPageUri)
-        self.start = try container.sdkDecodeIfPresent(.start)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.usageRecords = try container.sdkDecodeIfPresent(.usageRecords)
-        if let value = self.firstPageUri {
+        end = try container.sdkDecodeIfPresent(.end)
+        firstPageUri = try container.sdkDecodeIfPresent(.firstPageUri)
+        nextPageUri = try container.sdkDecodeIfPresent(.nextPageUri)
+        page = try container.sdkDecodeIfPresent(.page)
+        pageSize = try container.sdkDecodeIfPresent(.pageSize)
+        previousPageUri = try container.sdkDecodeIfPresent(.previousPageUri)
+        start = try container.sdkDecodeIfPresent(.start)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        usageRecords = try container.sdkDecodeIfPresent(.usageRecords)
+        if let value = firstPageUri {
             try sdkValidateUri("first_page_uri", value)
         }
-        if let value = self.nextPageUri {
+        if let value = nextPageUri {
             try sdkValidateUri("next_page_uri", value)
         }
-        if let value = self.previousPageUri {
+        if let value = previousPageUri {
             try sdkValidateUri("previous_page_uri", value)
         }
-        if let value = self.uri {
+        if let value = uri {
             try sdkValidateUri("uri", value)
         }
     }
@@ -150,28 +150,28 @@ public struct ListUsageRecordsAllTimeResponse: Codable, Sendable {
     }
 }
 
-extension ListUsageRecordsAllTimeResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListUsageRecordsAllTimeResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.end = try container.sdkDecodeIfPresent(.end)
-        self.firstPageUri = try container.sdkDecodeIfPresent(.firstPageUri)
-        self.nextPageUri = try container.sdkDecodeIfPresent(.nextPageUri)
-        self.page = try container.sdkDecodeIfPresent(.page)
-        self.pageSize = try container.sdkDecodeIfPresent(.pageSize)
-        self.previousPageUri = try container.sdkDecodeIfPresent(.previousPageUri)
-        self.start = try container.sdkDecodeIfPresent(.start)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.usageRecords = try container.sdkDecodeIfPresent(.usageRecords)
-        if let value = self.firstPageUri {
+        end = try container.sdkDecodeIfPresent(.end)
+        firstPageUri = try container.sdkDecodeIfPresent(.firstPageUri)
+        nextPageUri = try container.sdkDecodeIfPresent(.nextPageUri)
+        page = try container.sdkDecodeIfPresent(.page)
+        pageSize = try container.sdkDecodeIfPresent(.pageSize)
+        previousPageUri = try container.sdkDecodeIfPresent(.previousPageUri)
+        start = try container.sdkDecodeIfPresent(.start)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        usageRecords = try container.sdkDecodeIfPresent(.usageRecords)
+        if let value = firstPageUri {
             try sdkValidateUri("first_page_uri", value)
         }
-        if let value = self.nextPageUri {
+        if let value = nextPageUri {
             try sdkValidateUri("next_page_uri", value)
         }
-        if let value = self.previousPageUri {
+        if let value = previousPageUri {
             try sdkValidateUri("previous_page_uri", value)
         }
-        if let value = self.uri {
+        if let value = uri {
             try sdkValidateUri("uri", value)
         }
     }
@@ -235,28 +235,28 @@ public struct ListUsageRecordsLastMonthResponse: Codable, Sendable {
     }
 }
 
-extension ListUsageRecordsLastMonthResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListUsageRecordsLastMonthResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.end = try container.sdkDecodeIfPresent(.end)
-        self.firstPageUri = try container.sdkDecodeIfPresent(.firstPageUri)
-        self.nextPageUri = try container.sdkDecodeIfPresent(.nextPageUri)
-        self.page = try container.sdkDecodeIfPresent(.page)
-        self.pageSize = try container.sdkDecodeIfPresent(.pageSize)
-        self.previousPageUri = try container.sdkDecodeIfPresent(.previousPageUri)
-        self.start = try container.sdkDecodeIfPresent(.start)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.usageRecords = try container.sdkDecodeIfPresent(.usageRecords)
-        if let value = self.firstPageUri {
+        end = try container.sdkDecodeIfPresent(.end)
+        firstPageUri = try container.sdkDecodeIfPresent(.firstPageUri)
+        nextPageUri = try container.sdkDecodeIfPresent(.nextPageUri)
+        page = try container.sdkDecodeIfPresent(.page)
+        pageSize = try container.sdkDecodeIfPresent(.pageSize)
+        previousPageUri = try container.sdkDecodeIfPresent(.previousPageUri)
+        start = try container.sdkDecodeIfPresent(.start)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        usageRecords = try container.sdkDecodeIfPresent(.usageRecords)
+        if let value = firstPageUri {
             try sdkValidateUri("first_page_uri", value)
         }
-        if let value = self.nextPageUri {
+        if let value = nextPageUri {
             try sdkValidateUri("next_page_uri", value)
         }
-        if let value = self.previousPageUri {
+        if let value = previousPageUri {
             try sdkValidateUri("previous_page_uri", value)
         }
-        if let value = self.uri {
+        if let value = uri {
             try sdkValidateUri("uri", value)
         }
     }
@@ -320,28 +320,28 @@ public struct ListUsageRecordsMonthlyResponse: Codable, Sendable {
     }
 }
 
-extension ListUsageRecordsMonthlyResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListUsageRecordsMonthlyResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.end = try container.sdkDecodeIfPresent(.end)
-        self.firstPageUri = try container.sdkDecodeIfPresent(.firstPageUri)
-        self.nextPageUri = try container.sdkDecodeIfPresent(.nextPageUri)
-        self.page = try container.sdkDecodeIfPresent(.page)
-        self.pageSize = try container.sdkDecodeIfPresent(.pageSize)
-        self.previousPageUri = try container.sdkDecodeIfPresent(.previousPageUri)
-        self.start = try container.sdkDecodeIfPresent(.start)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.usageRecords = try container.sdkDecodeIfPresent(.usageRecords)
-        if let value = self.firstPageUri {
+        end = try container.sdkDecodeIfPresent(.end)
+        firstPageUri = try container.sdkDecodeIfPresent(.firstPageUri)
+        nextPageUri = try container.sdkDecodeIfPresent(.nextPageUri)
+        page = try container.sdkDecodeIfPresent(.page)
+        pageSize = try container.sdkDecodeIfPresent(.pageSize)
+        previousPageUri = try container.sdkDecodeIfPresent(.previousPageUri)
+        start = try container.sdkDecodeIfPresent(.start)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        usageRecords = try container.sdkDecodeIfPresent(.usageRecords)
+        if let value = firstPageUri {
             try sdkValidateUri("first_page_uri", value)
         }
-        if let value = self.nextPageUri {
+        if let value = nextPageUri {
             try sdkValidateUri("next_page_uri", value)
         }
-        if let value = self.previousPageUri {
+        if let value = previousPageUri {
             try sdkValidateUri("previous_page_uri", value)
         }
-        if let value = self.uri {
+        if let value = uri {
             try sdkValidateUri("uri", value)
         }
     }
@@ -405,28 +405,28 @@ public struct ListUsageRecordsTodayResponse: Codable, Sendable {
     }
 }
 
-extension ListUsageRecordsTodayResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListUsageRecordsTodayResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.end = try container.sdkDecodeIfPresent(.end)
-        self.firstPageUri = try container.sdkDecodeIfPresent(.firstPageUri)
-        self.nextPageUri = try container.sdkDecodeIfPresent(.nextPageUri)
-        self.page = try container.sdkDecodeIfPresent(.page)
-        self.pageSize = try container.sdkDecodeIfPresent(.pageSize)
-        self.previousPageUri = try container.sdkDecodeIfPresent(.previousPageUri)
-        self.start = try container.sdkDecodeIfPresent(.start)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.usageRecords = try container.sdkDecodeIfPresent(.usageRecords)
-        if let value = self.firstPageUri {
+        end = try container.sdkDecodeIfPresent(.end)
+        firstPageUri = try container.sdkDecodeIfPresent(.firstPageUri)
+        nextPageUri = try container.sdkDecodeIfPresent(.nextPageUri)
+        page = try container.sdkDecodeIfPresent(.page)
+        pageSize = try container.sdkDecodeIfPresent(.pageSize)
+        previousPageUri = try container.sdkDecodeIfPresent(.previousPageUri)
+        start = try container.sdkDecodeIfPresent(.start)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        usageRecords = try container.sdkDecodeIfPresent(.usageRecords)
+        if let value = firstPageUri {
             try sdkValidateUri("first_page_uri", value)
         }
-        if let value = self.nextPageUri {
+        if let value = nextPageUri {
             try sdkValidateUri("next_page_uri", value)
         }
-        if let value = self.previousPageUri {
+        if let value = previousPageUri {
             try sdkValidateUri("previous_page_uri", value)
         }
-        if let value = self.uri {
+        if let value = uri {
             try sdkValidateUri("uri", value)
         }
     }
@@ -490,28 +490,28 @@ public struct ListUsageRecordsYearlyResponse: Codable, Sendable {
     }
 }
 
-extension ListUsageRecordsYearlyResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListUsageRecordsYearlyResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.end = try container.sdkDecodeIfPresent(.end)
-        self.firstPageUri = try container.sdkDecodeIfPresent(.firstPageUri)
-        self.nextPageUri = try container.sdkDecodeIfPresent(.nextPageUri)
-        self.page = try container.sdkDecodeIfPresent(.page)
-        self.pageSize = try container.sdkDecodeIfPresent(.pageSize)
-        self.previousPageUri = try container.sdkDecodeIfPresent(.previousPageUri)
-        self.start = try container.sdkDecodeIfPresent(.start)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.usageRecords = try container.sdkDecodeIfPresent(.usageRecords)
-        if let value = self.firstPageUri {
+        end = try container.sdkDecodeIfPresent(.end)
+        firstPageUri = try container.sdkDecodeIfPresent(.firstPageUri)
+        nextPageUri = try container.sdkDecodeIfPresent(.nextPageUri)
+        page = try container.sdkDecodeIfPresent(.page)
+        pageSize = try container.sdkDecodeIfPresent(.pageSize)
+        previousPageUri = try container.sdkDecodeIfPresent(.previousPageUri)
+        start = try container.sdkDecodeIfPresent(.start)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        usageRecords = try container.sdkDecodeIfPresent(.usageRecords)
+        if let value = firstPageUri {
             try sdkValidateUri("first_page_uri", value)
         }
-        if let value = self.nextPageUri {
+        if let value = nextPageUri {
             try sdkValidateUri("next_page_uri", value)
         }
-        if let value = self.previousPageUri {
+        if let value = previousPageUri {
             try sdkValidateUri("previous_page_uri", value)
         }
-        if let value = self.uri {
+        if let value = uri {
             try sdkValidateUri("uri", value)
         }
     }
@@ -575,28 +575,28 @@ public struct ListUsageRecordsYesterdayResponse: Codable, Sendable {
     }
 }
 
-extension ListUsageRecordsYesterdayResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListUsageRecordsYesterdayResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.end = try container.sdkDecodeIfPresent(.end)
-        self.firstPageUri = try container.sdkDecodeIfPresent(.firstPageUri)
-        self.nextPageUri = try container.sdkDecodeIfPresent(.nextPageUri)
-        self.page = try container.sdkDecodeIfPresent(.page)
-        self.pageSize = try container.sdkDecodeIfPresent(.pageSize)
-        self.previousPageUri = try container.sdkDecodeIfPresent(.previousPageUri)
-        self.start = try container.sdkDecodeIfPresent(.start)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.usageRecords = try container.sdkDecodeIfPresent(.usageRecords)
-        if let value = self.firstPageUri {
+        end = try container.sdkDecodeIfPresent(.end)
+        firstPageUri = try container.sdkDecodeIfPresent(.firstPageUri)
+        nextPageUri = try container.sdkDecodeIfPresent(.nextPageUri)
+        page = try container.sdkDecodeIfPresent(.page)
+        pageSize = try container.sdkDecodeIfPresent(.pageSize)
+        previousPageUri = try container.sdkDecodeIfPresent(.previousPageUri)
+        start = try container.sdkDecodeIfPresent(.start)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        usageRecords = try container.sdkDecodeIfPresent(.usageRecords)
+        if let value = firstPageUri {
             try sdkValidateUri("first_page_uri", value)
         }
-        if let value = self.nextPageUri {
+        if let value = nextPageUri {
             try sdkValidateUri("next_page_uri", value)
         }
-        if let value = self.previousPageUri {
+        if let value = previousPageUri {
             try sdkValidateUri("previous_page_uri", value)
         }
-        if let value = self.uri {
+        if let value = uri {
             try sdkValidateUri("uri", value)
         }
     }

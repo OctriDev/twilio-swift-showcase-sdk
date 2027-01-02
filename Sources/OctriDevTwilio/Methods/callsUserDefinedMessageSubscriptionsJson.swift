@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CallsUserDefinedMessageSubscriptionsMethods {
+public extension CallsUserDefinedMessageSubscriptionsMethods {
     /// Subscribe to User Defined Messages for a given Call SID.
     ///
     /// - Parameters:
@@ -25,7 +25,7 @@ extension CallsUserDefinedMessageSubscriptionsMethods {
     ///     a unique string value per API call and can be a randomly generated.
     ///   - method: The HTTP method Twilio will use when requesting the above `Url`.
     ///     Either `GET` or `POST`. Default is `POST`.
-    public static func createCallUserDefinedMessageSubscription(
+    static func createCallUserDefinedMessageSubscription(
         config: ClientConfig,
         accountSid: String,
         callSid: String,
@@ -55,7 +55,7 @@ extension CallsUserDefinedMessageSubscriptionsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Calls/",
                 sdkPathParameter("CallSid", callSid),
-                "/UserDefinedMessageSubscriptions.json"
+                "/UserDefinedMessageSubscriptions.json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -85,8 +85,8 @@ struct CreateCallUserDefinedMessageSubscriptionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.callback, forKey: SdkCodingKey("Callback"))
-        try keyedContainer.encodeIfPresent(self.idempotencyKey, forKey: SdkCodingKey("IdempotencyKey"))
-        try keyedContainer.encodeIfPresent(self.method, forKey: SdkCodingKey("Method"))
+        try keyedContainer.encode(callback, forKey: SdkCodingKey("Callback"))
+        try keyedContainer.encodeIfPresent(idempotencyKey, forKey: SdkCodingKey("IdempotencyKey"))
+        try keyedContainer.encodeIfPresent(method, forKey: SdkCodingKey("Method"))
     }
 }

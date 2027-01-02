@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension QueuesMembersMethods {
+public extension QueuesMembersMethods {
     /// Lists members of a specific queue. Use the page parameters to navigate the results and review each member's
     /// call, position, and wait time.
     ///
@@ -22,7 +22,7 @@ extension QueuesMembersMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listQueuesMembers(
+    static func listQueuesMembers(
         config: ClientConfig,
         accountSid: String,
         queueSid: String,
@@ -37,11 +37,11 @@ extension QueuesMembersMethods {
         try validateLength("QueueSid", queueSid, min: 34, max: 34)
         try sdkValidatePattern("QueueSid", queueSid, #"^QU[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -52,14 +52,15 @@ extension QueuesMembersMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Queues/",
                 sdkPathParameter("QueueSid", queueSid),
-                "/Members.json"
+                "/Members.json",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listQueuesMembers", options: requestOptions)
+            ], decoder: .json, operationId: "listQueuesMembers", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -77,7 +78,7 @@ extension QueuesMembersMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listQueuesMembersPaginated(
+    static func listQueuesMembersPaginated(
         config: ClientConfig,
         accountSid: String,
         queueSid: String,
@@ -99,13 +100,13 @@ extension QueuesMembersMethods {
         ) { $0.items }
     }
 
-    public struct ListQueuesMembersPage: Sendable {
+    struct ListQueuesMembersPage: Sendable {
         public let data: ListQueuesMembersResponse
         public let items: [ApiV2010AccountQueueMember]
         public let hasMore: Bool
     }
 
-    public static func listQueuesMembersPages(
+    static func listQueuesMembersPages(
         config: ClientConfig,
         accountSid: String,
         queueSid: String,
@@ -114,7 +115,7 @@ extension QueuesMembersMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListQueuesMembersPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListQueuesMembersResponse> = try await withRawResponse {
                 try await listQueuesMembers(
                     config: config,
@@ -131,8 +132,12 @@ extension QueuesMembersMethods {
                 let pageItems = (pageResponse.queueMembers ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListQueuesMembersPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

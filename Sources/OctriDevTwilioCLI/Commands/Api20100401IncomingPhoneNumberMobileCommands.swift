@@ -15,7 +15,7 @@ enum Api20100401IncomingPhoneNumberMobileCommands: CommandGroup {
                 "--origin",
                 "--page-size",
                 "--page",
-                "--page-token"
+                "--page-token",
             ],
             run: runListIncomingPhoneNumbersMobile
         ),
@@ -43,7 +43,7 @@ enum Api20100401IncomingPhoneNumberMobileCommands: CommandGroup {
                 "--emergency-address-sid",
                 "--trunk-sid",
                 "--voice-receive-mode",
-                "--bundle-sid"
+                "--bundle-sid",
             ],
             run: runCreateIncomingPhoneNumbersMobile
         ),

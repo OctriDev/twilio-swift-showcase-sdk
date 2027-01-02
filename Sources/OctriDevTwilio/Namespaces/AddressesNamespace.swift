@@ -22,7 +22,7 @@ public final class AddressesNamespace: Sendable {
         options: AddressesMethods.CreateAddressesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountAddress {
-        return try await AddressesMethods.createAddresses(
+        try await AddressesMethods.createAddresses(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -35,7 +35,7 @@ public final class AddressesNamespace: Sendable {
         options: AddressesMethods.ListAddressesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAddressesResponse {
-        return try await AddressesMethods.listAddresses(
+        try await AddressesMethods.listAddresses(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -48,7 +48,7 @@ public final class AddressesNamespace: Sendable {
         options: AddressesMethods.ListAddressesOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountAddress, Swift.Error> {
-        return AddressesMethods.listAddressesPaginated(config: config, options: options, requestOptions: requestOptions)
+        AddressesMethods.listAddressesPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Deletes a specific address resource associated with an account. Supply the account SID and address SID to
@@ -59,7 +59,7 @@ public final class AddressesNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AddressesMethods.deleteAddresses(
+        try await AddressesMethods.deleteAddresses(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -74,7 +74,7 @@ public final class AddressesNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountAddress {
-        return try await AddressesMethods.fetchAddresses(
+        try await AddressesMethods.fetchAddresses(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -88,7 +88,7 @@ public final class AddressesNamespace: Sendable {
         options: AddressesMethods.UpdateAddressesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountAddress {
-        return try await AddressesMethods.updateAddresses(
+        try await AddressesMethods.updateAddresses(
             config: config,
             options: options,
             requestOptions: requestOptions

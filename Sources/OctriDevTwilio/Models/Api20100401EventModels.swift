@@ -20,10 +20,10 @@ public struct ApiV2010AccountCallCallEvent: Codable, Sendable {
     }
 }
 
-extension ApiV2010AccountCallCallEvent {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountCallCallEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.request = try container.sdkDecodeIfPresent(.request)
-        self.response = try container.sdkDecodeIfPresent(.response)
+        request = try container.sdkDecodeIfPresent(.request)
+        response = try container.sdkDecodeIfPresent(.response)
     }
 }

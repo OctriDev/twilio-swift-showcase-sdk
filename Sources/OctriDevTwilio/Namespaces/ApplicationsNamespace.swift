@@ -22,7 +22,7 @@ public final class ApplicationsNamespace: Sendable {
         options: ApplicationsMethods.CreateApplicationsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountApplication {
-        return try await ApplicationsMethods.createApplications(
+        try await ApplicationsMethods.createApplications(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -41,7 +41,7 @@ public final class ApplicationsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListApplicationsResponse {
-        return try await ApplicationsMethods.listApplications(
+        try await ApplicationsMethods.listApplications(
             config: config,
             accountSid: accountSid,
             friendlyName: friendlyName,
@@ -64,7 +64,7 @@ public final class ApplicationsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountApplication, Swift.Error> {
-        return ApplicationsMethods.listApplicationsPaginated(
+        ApplicationsMethods.listApplicationsPaginated(
             config: config,
             accountSid: accountSid,
             friendlyName: friendlyName,
@@ -82,7 +82,7 @@ public final class ApplicationsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ApplicationsMethods.deleteApplications(
+        try await ApplicationsMethods.deleteApplications(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -99,7 +99,7 @@ public final class ApplicationsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountApplication {
-        return try await ApplicationsMethods.fetchApplications(
+        try await ApplicationsMethods.fetchApplications(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -115,7 +115,7 @@ public final class ApplicationsNamespace: Sendable {
         options: ApplicationsMethods.UpdateApplicationsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountApplication {
-        return try await ApplicationsMethods.updateApplications(
+        try await ApplicationsMethods.updateApplications(
             config: config,
             options: options,
             requestOptions: requestOptions

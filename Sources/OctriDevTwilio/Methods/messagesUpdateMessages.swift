@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MessagesMethods {
+public extension MessagesMethods {
     /// Updates a Message resource to change its body or cancel a message that has not yet been sent. Supply `Body` to
     /// replace the message text or set it to an empty string to redact the text; use `Status` to cancel the message.
     /// The response returns the updated Message resource.
@@ -21,7 +21,7 @@ extension MessagesMethods {
     ///   - sid: The SID of the Message resource to be updated
     ///   - body: The new `body` of the Message resource. To redact the text content
     ///     of a Message, this parameter's value must be an empty string
-    public static func updateMessages(
+    static func updateMessages(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -44,7 +44,7 @@ extension MessagesMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Messages/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -63,7 +63,7 @@ struct UpdateMessagesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("Body"))
-        try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("Status"))
+        try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("Body"))
+        try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("Status"))
     }
 }

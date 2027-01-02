@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("fetchAuthorizedConnectApps")
         let actual = try await client.authorizedConnectApps.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    connectAppSid: "CNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            connectAppSid: "CNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -20,11 +20,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAuthorizedConnectApps")
         let actual = try await client.authorizedConnectApps.list(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 }

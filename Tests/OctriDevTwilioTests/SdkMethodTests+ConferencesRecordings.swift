@@ -9,20 +9,20 @@ extension SdkMethodTests {
     func testDeleteConferencesRecordings() async throws {
         let client = try mockClient()
         _ = try await client.conferences.recordings.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    conferenceSid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            conferenceSid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 
     func testFetchConferencesRecordings() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchConferencesRecordings")
         let actual = try await client.conferences.recordings.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    conferenceSid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            conferenceSid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -30,17 +30,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listConferencesRecordings")
         let actual = try await client.conferences.recordings.list(
-                    options: ConferencesRecordingsMethods.ListConferencesRecordingsOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        conferenceSid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        dateCreated: "2008-01-02",
-                        dateCreated2: "2008-01-01",
-                        dateCreated3: "2008-01-03",
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: ConferencesRecordingsMethods.ListConferencesRecordingsOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                conferenceSid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                dateCreated: "2008-01-02",
+                dateCreated2: "2008-01-01",
+                dateCreated3: "2008-01-03",
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -48,12 +48,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateConferencesRecordings")
         let actual = try await client.conferences.recordings.update(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    conferenceSid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "S-1",
-                    status: example.argument("status"),
-                    pauseBehavior: "skip"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            conferenceSid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "S-1",
+            status: example.argument("status"),
+            pauseBehavior: "skip"
+        )
         try example.expect(actual)
     }
 }

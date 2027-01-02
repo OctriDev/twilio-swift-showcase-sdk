@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipDomainsMethods {
+public extension SipDomainsMethods {
     /// Lists SIP domains belonging to an account. Use the page parameters to control which results you retrieve and how
     /// many domains appear in each page.
     ///
@@ -21,7 +21,7 @@ extension SipDomainsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listSipDomains(
+    static func listSipDomains(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -32,11 +32,11 @@ extension SipDomainsMethods {
         try validateLength("AccountSid", accountSid, min: 34, max: 34)
         try sdkValidatePattern("AccountSid", accountSid, #"^AC[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -48,7 +48,8 @@ extension SipDomainsMethods {
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listSipDomains", options: requestOptions)
+            ], decoder: .json, operationId: "listSipDomains", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -65,7 +66,7 @@ extension SipDomainsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listSipDomainsPaginated(
+    static func listSipDomainsPaginated(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -85,13 +86,13 @@ extension SipDomainsMethods {
         ) { $0.items }
     }
 
-    public struct ListSipDomainsPage: Sendable {
+    struct ListSipDomainsPage: Sendable {
         public let data: ListSipDomainsResponse
         public let items: [ApiV2010AccountSipSipDomain]
         public let hasMore: Bool
     }
 
-    public static func listSipDomainsPages(
+    static func listSipDomainsPages(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -99,7 +100,7 @@ extension SipDomainsMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListSipDomainsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListSipDomainsResponse> = try await withRawResponse {
                 try await listSipDomains(
                     config: config,
@@ -115,8 +116,12 @@ extension SipDomainsMethods {
                 let pageItems = (pageResponse.domains ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListSipDomainsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

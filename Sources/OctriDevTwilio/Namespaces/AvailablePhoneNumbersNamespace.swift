@@ -22,7 +22,7 @@ public final class AvailablePhoneNumbersNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAvailablePhoneNumbersResponse {
-        return try await AvailablePhoneNumbersMethods.listAvailablePhoneNumbers(
+        try await AvailablePhoneNumbersMethods.listAvailablePhoneNumbers(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,
@@ -39,7 +39,7 @@ public final class AvailablePhoneNumbersNamespace: Sendable {
         countryCode: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountAvailablePhoneNumberCountry {
-        return try await AvailablePhoneNumbersMethods.fetchAvailablePhoneNumbers(
+        try await AvailablePhoneNumbersMethods.fetchAvailablePhoneNumbers(
             config: config,
             accountSid: accountSid,
             countryCode: countryCode,
@@ -53,7 +53,7 @@ public final class AvailablePhoneNumbersNamespace: Sendable {
         options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersLocalOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAvailablePhoneNumbersLocalResponse {
-        return try await AvailablePhoneNumbersMethods.listAvailablePhoneNumbersLocal(
+        try await AvailablePhoneNumbersMethods.listAvailablePhoneNumbersLocal(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -66,7 +66,7 @@ public final class AvailablePhoneNumbersNamespace: Sendable {
         options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersMachineToMachineOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAvailablePhoneNumbersMachineToMachineResponse {
-        return try await AvailablePhoneNumbersMethods.listAvailablePhoneNumbersMachineToMachine(
+        try await AvailablePhoneNumbersMethods.listAvailablePhoneNumbersMachineToMachine(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -79,7 +79,7 @@ public final class AvailablePhoneNumbersNamespace: Sendable {
         options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersMobileOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAvailablePhoneNumbersMobileResponse {
-        return try await AvailablePhoneNumbersMethods.listAvailablePhoneNumbersMobile(
+        try await AvailablePhoneNumbersMethods.listAvailablePhoneNumbersMobile(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -92,7 +92,7 @@ public final class AvailablePhoneNumbersNamespace: Sendable {
         options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersNationalOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAvailablePhoneNumbersNationalResponse {
-        return try await AvailablePhoneNumbersMethods.listAvailablePhoneNumbersNational(
+        try await AvailablePhoneNumbersMethods.listAvailablePhoneNumbersNational(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -105,7 +105,7 @@ public final class AvailablePhoneNumbersNamespace: Sendable {
         options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersSharedCostOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAvailablePhoneNumbersSharedCostResponse {
-        return try await AvailablePhoneNumbersMethods.listAvailablePhoneNumbersSharedCost(
+        try await AvailablePhoneNumbersMethods.listAvailablePhoneNumbersSharedCost(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -118,7 +118,7 @@ public final class AvailablePhoneNumbersNamespace: Sendable {
         options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersTollFreeOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAvailablePhoneNumbersTollFreeResponse {
-        return try await AvailablePhoneNumbersMethods.listAvailablePhoneNumbersTollFree(
+        try await AvailablePhoneNumbersMethods.listAvailablePhoneNumbersTollFree(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -126,14 +126,14 @@ public final class AvailablePhoneNumbersNamespace: Sendable {
     }
 }
 
-extension AvailablePhoneNumbersNamespace {
+public extension AvailablePhoneNumbersNamespace {
     /// Lists available VoIP phone numbers in a specified country. Filter results by capabilities, number pattern, or
     /// geographic details to find numbers that meet your requirements.
-    public func listVoip(
+    func listVoip(
         options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersVoipOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAvailablePhoneNumbersVoipResponse {
-        return try await AvailablePhoneNumbersMethods.listAvailablePhoneNumbersVoip(
+        try await AvailablePhoneNumbersMethods.listAvailablePhoneNumbersVoip(
             config: config,
             options: options,
             requestOptions: requestOptions

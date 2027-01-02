@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipCredentialListsCredentialsMethods {
+public extension SipCredentialListsCredentialsMethods {
     /// Creates a SIP credential in the specified credential list. Supply `Username` and `Password`; the username can be
     /// up to 32 characters, and the password must meet the documented length and complexity requirements. The response
     /// includes the credential identifier and username, but not the password.
@@ -25,7 +25,7 @@ extension SipCredentialListsCredentialsMethods {
     ///   - password: The password that the username will use when authenticating SIP
     ///     requests. The password must be a minimum of 12 characters, contain at least
     ///     1 digit, and have mixed case. (eg `IWasAtSignal2018`)
-    public static func createSipCredentialListsCredentials(
+    static func createSipCredentialListsCredentials(
         config: ClientConfig,
         accountSid: String,
         credentialListSid: String,
@@ -48,7 +48,7 @@ extension SipCredentialListsCredentialsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/SIP/CredentialLists/",
                 sdkPathParameter("CredentialListSid", credentialListSid),
-                "/Credentials.json"
+                "/Credentials.json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -67,7 +67,7 @@ struct CreateSipCredentialListsCredentialsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.username, forKey: SdkCodingKey("Username"))
-        try keyedContainer.encode(self.password, forKey: SdkCodingKey("Password"))
+        try keyedContainer.encode(username, forKey: SdkCodingKey("Username"))
+        try keyedContainer.encode(password, forKey: SdkCodingKey("Password"))
     }
 }

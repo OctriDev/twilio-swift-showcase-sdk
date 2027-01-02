@@ -108,33 +108,33 @@ public struct ApiV2010AccountUsageUsageTrigger: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiV2010AccountUsageUsageTrigger {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountUsageUsageTrigger {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
-        self.callbackMethod = try container.sdkDecodeIfPresent(.callbackMethod)
-        self.callbackUrl = try container.sdkDecodeIfPresent(.callbackUrl)
-        self.currentValue = try container.sdkDecodeIfPresent(.currentValue)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateFired = try container.sdkDecodeIfPresent(.dateFired)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
-        self.recurring = try container.sdkDecodeIfPresent(.recurring)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.triggerBy = try container.sdkDecodeIfPresent(.triggerBy)
-        self.triggerValue = try container.sdkDecodeIfPresent(.triggerValue)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.usageCategory = try container.sdkDecodeIfPresent(.usageCategory)
-        self.usageRecordUri = try container.sdkDecodeIfPresent(.usageRecordUri)
-        if let value = self.accountSid {
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
+        callbackMethod = try container.sdkDecodeIfPresent(.callbackMethod)
+        callbackUrl = try container.sdkDecodeIfPresent(.callbackUrl)
+        currentValue = try container.sdkDecodeIfPresent(.currentValue)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateFired = try container.sdkDecodeIfPresent(.dateFired)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
+        recurring = try container.sdkDecodeIfPresent(.recurring)
+        sid = try container.sdkDecodeIfPresent(.sid)
+        triggerBy = try container.sdkDecodeIfPresent(.triggerBy)
+        triggerValue = try container.sdkDecodeIfPresent(.triggerValue)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        usageCategory = try container.sdkDecodeIfPresent(.usageCategory)
+        usageRecordUri = try container.sdkDecodeIfPresent(.usageRecordUri)
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.callbackUrl {
+        if let value = callbackUrl {
             try sdkValidateUri("callback_url", value)
         }
-        if let value = self.sid {
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^UT[0-9a-fA-F]{32}$"#)
         }

@@ -113,37 +113,37 @@ public struct ApiV2010AccountConferenceParticipant: Codable, Sendable, SdkResour
     }
 }
 
-extension ApiV2010AccountConferenceParticipant {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountConferenceParticipant {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.callSid = try container.sdkDecodeIfPresent(.callSid)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.callSidToCoach = try container.sdkDecodeIfPresent(.callSidToCoach)
-        self.coaching = try container.sdkDecodeIfPresent(.coaching)
-        self.conferenceSid = try container.sdkDecodeIfPresent(.conferenceSid)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.endConferenceOnExit = try container.sdkDecodeIfPresent(.endConferenceOnExit)
-        self.muted = try container.sdkDecodeIfPresent(.muted)
-        self.hold = try container.sdkDecodeIfPresent(.hold)
-        self.startConferenceOnEnter = try container.sdkDecodeIfPresent(.startConferenceOnEnter)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.queueTime = try container.sdkDecodeIfPresent(.queueTime)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        if let value = self.accountSid {
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        callSid = try container.sdkDecodeIfPresent(.callSid)
+        label = try container.sdkDecodeIfPresent(.label)
+        callSidToCoach = try container.sdkDecodeIfPresent(.callSidToCoach)
+        coaching = try container.sdkDecodeIfPresent(.coaching)
+        conferenceSid = try container.sdkDecodeIfPresent(.conferenceSid)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        endConferenceOnExit = try container.sdkDecodeIfPresent(.endConferenceOnExit)
+        muted = try container.sdkDecodeIfPresent(.muted)
+        hold = try container.sdkDecodeIfPresent(.hold)
+        startConferenceOnEnter = try container.sdkDecodeIfPresent(.startConferenceOnEnter)
+        status = try container.sdkDecodeIfPresent(.status)
+        queueTime = try container.sdkDecodeIfPresent(.queueTime)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.callSid {
+        if let value = callSid {
             try validateLength("call_sid", value, min: 34, max: 34)
             try sdkValidatePattern("call_sid", value, #"^CA[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.callSidToCoach {
+        if let value = callSidToCoach {
             try validateLength("call_sid_to_coach", value, min: 34, max: 34)
             try sdkValidatePattern("call_sid_to_coach", value, #"^CA[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.conferenceSid {
+        if let value = conferenceSid {
             try validateLength("conference_sid", value, min: 34, max: 34)
             try sdkValidatePattern("conference_sid", value, #"^CF[0-9a-fA-F]{32}$"#)
         }

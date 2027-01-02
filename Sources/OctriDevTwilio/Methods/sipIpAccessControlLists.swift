@@ -9,7 +9,7 @@ import Foundation
 
 public enum SipIpAccessControlListsMethods {}
 
-extension SipIpAccessControlListsMethods {
+public extension SipIpAccessControlListsMethods {
     /// Retrieves a specific IP access control list for an account. Use `AccountSid` and `Sid` to identify the account
     /// and list; both values must use their resource-specific 34-character identifier format.
     ///
@@ -20,7 +20,7 @@ extension SipIpAccessControlListsMethods {
     ///     [Account](https://www.twilio.com/docs/iam/api/account) responsible for this
     ///     resource.
     ///   - sid: A 34 character string that uniquely identifies the resource to fetch.
-    public static func fetchSipIpAccessControlLists(
+    static func fetchSipIpAccessControlLists(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -39,7 +39,7 @@ extension SipIpAccessControlListsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/SIP/IpAccessControlLists/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

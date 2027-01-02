@@ -9,7 +9,7 @@ import Foundation
 
 public enum CallsPaymentsMethods {}
 
-extension CallsPaymentsMethods {
+public extension CallsPaymentsMethods {
     /// update an instance of payments with different phases of payment flows.
     ///
     /// - Parameters:
@@ -35,7 +35,7 @@ extension CallsPaymentsMethods {
     ///     or completed. When `cancel` the payment session is cancelled. When
     ///     `complete`, Twilio sends the payment information to the selected Pay
     ///     Connector for processing.
-    public static func updateCallsPayments(
+    static func updateCallsPayments(
         config: ClientConfig,
         accountSid: String,
         callSid: String,
@@ -73,7 +73,7 @@ extension CallsPaymentsMethods {
                 sdkPathParameter("CallSid", callSid),
                 "/Payments/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -94,9 +94,9 @@ struct UpdateCallsPaymentsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.idempotencyKey, forKey: SdkCodingKey("IdempotencyKey"))
-        try keyedContainer.encode(self.statusCallback, forKey: SdkCodingKey("StatusCallback"))
-        try keyedContainer.encodeIfPresent(self.capture, forKey: SdkCodingKey("Capture"))
-        try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("Status"))
+        try keyedContainer.encode(idempotencyKey, forKey: SdkCodingKey("IdempotencyKey"))
+        try keyedContainer.encode(statusCallback, forKey: SdkCodingKey("StatusCallback"))
+        try keyedContainer.encodeIfPresent(capture, forKey: SdkCodingKey("Capture"))
+        try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("Status"))
     }
 }

@@ -26,7 +26,7 @@ enum Api20100401CallTranscriptionCommands: CommandGroup {
                 "--conversation-configuration",
                 "--conversation-id",
                 "--transcription-configuration-id",
-                "--enable-provider-data"
+                "--enable-provider-data",
             ],
             run: runCreateCallsTranscriptions
         ),

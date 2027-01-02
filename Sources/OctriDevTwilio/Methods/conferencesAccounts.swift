@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConferencesMethods {
-    public struct ListConferencesOptions: Codable, Sendable {
+public extension ConferencesMethods {
+    struct ListConferencesOptions: Codable, Sendable {
         public var accountSid: String
         public var dateCreated: String?
         public var dateCreated2: String?
@@ -108,7 +108,7 @@ extension ConferencesMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listConferences(
+    static func listConferences(
         config: ClientConfig,
         options: ListConferencesOptions,
         requestOptions: RequestOptions? = nil
@@ -164,7 +164,8 @@ extension ConferencesMethods {
                 SdkQueryParameter("PageSize", value: options.pageSize),
                 SdkQueryParameter("Page", value: options.page),
                 SdkQueryParameter("PageToken", value: options.pageToken),
-            ], decoder: .json, operationId: "listConferences", options: requestOptions)
+            ], decoder: .json, operationId: "listConferences", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -225,7 +226,7 @@ extension ConferencesMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listConferencesPaginated(
+    static func listConferencesPaginated(
         config: ClientConfig,
         options: ListConferencesOptions,
         requestOptions: RequestOptions? = nil
@@ -233,18 +234,18 @@ extension ConferencesMethods {
         sdkItems(listConferencesPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ListConferencesPage: Sendable {
+    struct ListConferencesPage: Sendable {
         public let data: ListConferencesResponse
         public let items: [ApiV2010AccountConference]
         public let hasMore: Bool
     }
 
-    public static func listConferencesPages(
+    static func listConferencesPages(
         config: ClientConfig,
         options: ListConferencesOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListConferencesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListConferencesResponse> = try await withRawResponse {
                 try await listConferences(config: config, options: options, requestOptions: requestOptions)
             }
@@ -253,8 +254,12 @@ extension ConferencesMethods {
                 let pageItems = (pageResponse.conferences ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListConferencesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

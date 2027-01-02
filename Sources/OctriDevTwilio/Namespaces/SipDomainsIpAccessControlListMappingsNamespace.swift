@@ -24,7 +24,7 @@ public final class SipDomainsIpAccessControlListMappingsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSipSipDomainSipIpAccessControlListMapping {
-        return try await SipDomainsIpAccessControlListMappingsMethods.fetchSipDomainsIpAccessControlListMappings(
+        try await SipDomainsIpAccessControlListMappingsMethods.fetchSipDomainsIpAccessControlListMappings(
             config: config,
             accountSid: accountSid,
             domainSid: domainSid,
@@ -44,7 +44,7 @@ public final class SipDomainsIpAccessControlListMappingsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await SipDomainsIpAccessControlListMappingsMethods.deleteSipDomainsIpAccessControlListMappings(
+        try await SipDomainsIpAccessControlListMappingsMethods.deleteSipDomainsIpAccessControlListMappings(
             config: config,
             accountSid: accountSid,
             domainSid: domainSid,
@@ -63,7 +63,7 @@ public final class SipDomainsIpAccessControlListMappingsNamespace: Sendable {
         ipAccessControlListSid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSipSipDomainSipIpAccessControlListMapping {
-        return try await SipDomainsIpAccessControlListMappingsMethods.createSipDomainsIpAccessControlListMappings(
+        try await SipDomainsIpAccessControlListMappingsMethods.createSipDomainsIpAccessControlListMappings(
             config: config,
             accountSid: accountSid,
             domainSid: domainSid,
@@ -84,7 +84,7 @@ public final class SipDomainsIpAccessControlListMappingsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSipDomainsIpAccessControlListMappingsResponse {
-        return try await SipDomainsIpAccessControlListMappingsMethods.listSipDomainsIpAccessControlListMappings(
+        try await SipDomainsIpAccessControlListMappingsMethods.listSipDomainsIpAccessControlListMappings(
             config: config,
             accountSid: accountSid,
             domainSid: domainSid,
@@ -107,7 +107,7 @@ public final class SipDomainsIpAccessControlListMappingsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping, Swift.Error> {
-        return SipDomainsIpAccessControlListMappingsMethods.listSipDomainsIpAccessControlListMappingsPaginated(
+        SipDomainsIpAccessControlListMappingsMethods.listSipDomainsIpAccessControlListMappingsPaginated(
             config: config,
             accountSid: accountSid,
             domainSid: domainSid,

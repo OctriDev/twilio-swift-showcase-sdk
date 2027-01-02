@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AvailablePhoneNumbersMethods {
-    public struct ListAvailablePhoneNumbersNationalOptions: Codable, Sendable {
+public extension AvailablePhoneNumbersMethods {
+    struct ListAvailablePhoneNumbersNationalOptions: Codable, Sendable {
         public var accountSid: String
         public var countryCode: String
         public var areaCode: Int?
@@ -155,7 +155,7 @@ extension AvailablePhoneNumbersMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listAvailablePhoneNumbersNational(
+    static func listAvailablePhoneNumbersNational(
         config: ClientConfig,
         options: ListAvailablePhoneNumbersNationalOptions,
         requestOptions: RequestOptions? = nil
@@ -178,7 +178,7 @@ extension AvailablePhoneNumbersMethods {
                 sdkPathParameter("AccountSid", options.accountSid),
                 "/AvailablePhoneNumbers/",
                 sdkPathParameter("CountryCode", options.countryCode),
-                "/National.json"
+                "/National.json",
             ].joined(),
             config: config,
             query: [
@@ -203,7 +203,8 @@ extension AvailablePhoneNumbersMethods {
                 SdkQueryParameter("PageSize", value: options.pageSize),
                 SdkQueryParameter("Page", value: options.page),
                 SdkQueryParameter("PageToken", value: options.pageToken),
-            ], decoder: .json, operationId: "listAvailablePhoneNumbersNational", options: requestOptions)
+            ], decoder: .json, operationId: "listAvailablePhoneNumbersNational", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

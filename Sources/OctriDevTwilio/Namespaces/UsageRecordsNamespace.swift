@@ -21,7 +21,7 @@ public final class UsageRecordsNamespace: Sendable {
         options: UsageRecordsMethods.ListUsageRecordsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListUsageRecordsResponse {
-        return try await UsageRecordsMethods.listUsageRecords(
+        try await UsageRecordsMethods.listUsageRecords(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -36,7 +36,7 @@ public final class UsageRecordsNamespace: Sendable {
         options: UsageRecordsMethods.ListUsageRecordsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountUsageUsageRecord, Swift.Error> {
-        return UsageRecordsMethods.listUsageRecordsPaginated(
+        UsageRecordsMethods.listUsageRecordsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -49,7 +49,7 @@ public final class UsageRecordsNamespace: Sendable {
         options: UsageRecordsMethods.ListUsageRecordsAllTimeOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListUsageRecordsAllTimeResponse {
-        return try await UsageRecordsMethods.listUsageRecordsAllTime(
+        try await UsageRecordsMethods.listUsageRecordsAllTime(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -62,7 +62,7 @@ public final class UsageRecordsNamespace: Sendable {
         options: UsageRecordsMethods.ListUsageRecordsAllTimeOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountUsageUsageRecordUsageRecordAllTime, Swift.Error> {
-        return UsageRecordsMethods.listUsageRecordsAllTimePaginated(
+        UsageRecordsMethods.listUsageRecordsAllTimePaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -75,7 +75,7 @@ public final class UsageRecordsNamespace: Sendable {
         options: UsageRecordsMethods.ListUsageRecordsDailyOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListUsageRecordsDailyResponse {
-        return try await UsageRecordsMethods.listUsageRecordsDaily(
+        try await UsageRecordsMethods.listUsageRecordsDaily(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -88,7 +88,7 @@ public final class UsageRecordsNamespace: Sendable {
         options: UsageRecordsMethods.ListUsageRecordsDailyOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountUsageUsageRecordUsageRecordDaily, Swift.Error> {
-        return UsageRecordsMethods.listUsageRecordsDailyPaginated(
+        UsageRecordsMethods.listUsageRecordsDailyPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -102,7 +102,7 @@ public final class UsageRecordsNamespace: Sendable {
         options: UsageRecordsMethods.ListUsageRecordsLastMonthOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListUsageRecordsLastMonthResponse {
-        return try await UsageRecordsMethods.listUsageRecordsLastMonth(
+        try await UsageRecordsMethods.listUsageRecordsLastMonth(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -116,7 +116,7 @@ public final class UsageRecordsNamespace: Sendable {
         options: UsageRecordsMethods.ListUsageRecordsLastMonthOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountUsageUsageRecordUsageRecordLastMonth, Swift.Error> {
-        return UsageRecordsMethods.listUsageRecordsLastMonthPaginated(
+        UsageRecordsMethods.listUsageRecordsLastMonthPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -124,14 +124,14 @@ public final class UsageRecordsNamespace: Sendable {
     }
 }
 
-extension UsageRecordsNamespace {
+public extension UsageRecordsNamespace {
     /// Lists monthly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
     /// `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
-    public func listMonthly(
+    func listMonthly(
         options: UsageRecordsMethods.ListUsageRecordsMonthlyOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListUsageRecordsMonthlyResponse {
-        return try await UsageRecordsMethods.listUsageRecordsMonthly(
+        try await UsageRecordsMethods.listUsageRecordsMonthly(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -140,11 +140,11 @@ extension UsageRecordsNamespace {
 
     /// Lists monthly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
     /// `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
-    public func listMonthlyPaginated(
+    func listMonthlyPaginated(
         options: UsageRecordsMethods.ListUsageRecordsMonthlyOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountUsageUsageRecordUsageRecordMonthly, Swift.Error> {
-        return UsageRecordsMethods.listUsageRecordsMonthlyPaginated(
+        UsageRecordsMethods.listUsageRecordsMonthlyPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -154,11 +154,11 @@ extension UsageRecordsNamespace {
     /// Lists usage records for the current month for the account identified by `AccountSid`. Use `Category`,
     /// `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
     /// subaccounts is included.
-    public func listThisMonth(
+    func listThisMonth(
         options: UsageRecordsMethods.ListUsageRecordsThisMonthOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListUsageRecordsThisMonthResponse {
-        return try await UsageRecordsMethods.listUsageRecordsThisMonth(
+        try await UsageRecordsMethods.listUsageRecordsThisMonth(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -168,11 +168,11 @@ extension UsageRecordsNamespace {
     /// Lists usage records for the current month for the account identified by `AccountSid`. Use `Category`,
     /// `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
     /// subaccounts is included.
-    public func listThisMonthPaginated(
+    func listThisMonthPaginated(
         options: UsageRecordsMethods.ListUsageRecordsThisMonthOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountUsageUsageRecordUsageRecordThisMonth, Swift.Error> {
-        return UsageRecordsMethods.listUsageRecordsThisMonthPaginated(
+        UsageRecordsMethods.listUsageRecordsThisMonthPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -182,11 +182,11 @@ extension UsageRecordsNamespace {
     /// Lists usage records for the current day for the account identified by `AccountSid`. Use `Category`, `StartDate`,
     /// and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
     /// included.
-    public func listToday(
+    func listToday(
         options: UsageRecordsMethods.ListUsageRecordsTodayOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListUsageRecordsTodayResponse {
-        return try await UsageRecordsMethods.listUsageRecordsToday(
+        try await UsageRecordsMethods.listUsageRecordsToday(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -196,11 +196,11 @@ extension UsageRecordsNamespace {
     /// Lists usage records for the current day for the account identified by `AccountSid`. Use `Category`, `StartDate`,
     /// and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is
     /// included.
-    public func listTodayPaginated(
+    func listTodayPaginated(
         options: UsageRecordsMethods.ListUsageRecordsTodayOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountUsageUsageRecordUsageRecordToday, Swift.Error> {
-        return UsageRecordsMethods.listUsageRecordsTodayPaginated(
+        UsageRecordsMethods.listUsageRecordsTodayPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -209,11 +209,11 @@ extension UsageRecordsNamespace {
 
     /// Lists yearly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
     /// `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
-    public func listYearly(
+    func listYearly(
         options: UsageRecordsMethods.ListUsageRecordsYearlyOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListUsageRecordsYearlyResponse {
-        return try await UsageRecordsMethods.listUsageRecordsYearly(
+        try await UsageRecordsMethods.listUsageRecordsYearly(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -222,11 +222,11 @@ extension UsageRecordsNamespace {
 
     /// Lists yearly usage records for the account identified by `AccountSid`. Use `Category`, `StartDate`, and
     /// `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from subaccounts is included.
-    public func listYearlyPaginated(
+    func listYearlyPaginated(
         options: UsageRecordsMethods.ListUsageRecordsYearlyOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountUsageUsageRecordUsageRecordYearly, Swift.Error> {
-        return UsageRecordsMethods.listUsageRecordsYearlyPaginated(
+        UsageRecordsMethods.listUsageRecordsYearlyPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -234,15 +234,15 @@ extension UsageRecordsNamespace {
     }
 }
 
-extension UsageRecordsNamespace {
+public extension UsageRecordsNamespace {
     /// Lists usage records for the previous day for the account identified by `AccountSid`. Use `Category`,
     /// `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
     /// subaccounts is included.
-    public func listYesterday(
+    func listYesterday(
         options: UsageRecordsMethods.ListUsageRecordsYesterdayOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListUsageRecordsYesterdayResponse {
-        return try await UsageRecordsMethods.listUsageRecordsYesterday(
+        try await UsageRecordsMethods.listUsageRecordsYesterday(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -252,11 +252,11 @@ extension UsageRecordsNamespace {
     /// Lists usage records for the previous day for the account identified by `AccountSid`. Use `Category`,
     /// `StartDate`, and `EndDate` to filter the records, and `IncludeSubaccounts` to control whether usage from
     /// subaccounts is included.
-    public func listYesterdayPaginated(
+    func listYesterdayPaginated(
         options: UsageRecordsMethods.ListUsageRecordsYesterdayOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountUsageUsageRecordUsageRecordYesterday, Swift.Error> {
-        return UsageRecordsMethods.listUsageRecordsYesterdayPaginated(
+        UsageRecordsMethods.listUsageRecordsYesterdayPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

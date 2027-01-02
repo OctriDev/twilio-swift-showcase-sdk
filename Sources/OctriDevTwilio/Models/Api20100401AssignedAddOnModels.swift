@@ -82,29 +82,29 @@ public struct ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn
     }
 }
 
-extension ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.resourceSid = try container.sdkDecodeIfPresent(.resourceSid)
-        self.friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.configuration = try container.sdkDecodeIfPresent(.configuration)
-        self.uniqueName = try container.sdkDecodeIfPresent(.uniqueName)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
-        if let value = self.sid {
+        sid = try container.sdkDecodeIfPresent(.sid)
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        resourceSid = try container.sdkDecodeIfPresent(.resourceSid)
+        friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
+        description = try container.sdkDecodeIfPresent(.description)
+        configuration = try container.sdkDecodeIfPresent(.configuration)
+        uniqueName = try container.sdkDecodeIfPresent(.uniqueName)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^XE[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.accountSid {
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.resourceSid {
+        if let value = resourceSid {
             try validateLength("resource_sid", value, min: 34, max: 34)
             try sdkValidatePattern("resource_sid", value, #"^PN[0-9a-fA-F]{32}$"#)
         }

@@ -74,28 +74,28 @@ extension SdkMethodTests {
         options.emergencyState = try example.argument("timeout")
         options.emergencyCountry = try example.argument("timeout")
         let actual = try await client.conferences.participants.create(
-                    options: options
-                )
+            options: options
+        )
         try example.expect(actual)
     }
 
     func testDeleteConferencesParticipants() async throws {
         let client = try mockClient()
         _ = try await client.conferences.participants.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    conferenceSid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    callSid: "CallS-1"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            conferenceSid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            callSid: "CallS-1"
+        )
     }
 
     func testFetchConferencesParticipants() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchConferencesParticipants")
         let actual = try await client.conferences.participants.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    conferenceSid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    callSid: "CallS-1"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            conferenceSid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            callSid: "CallS-1"
+        )
         try example.expect(actual)
     }
 
@@ -103,17 +103,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listConferencesParticipants")
         let actual = try await client.conferences.participants.list(
-                    options: ConferencesParticipantsMethods.ListConferencesParticipantsOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        conferenceSid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        muted: false,
-                        hold: false,
-                        coaching: false,
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: ConferencesParticipantsMethods.ListConferencesParticipantsOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                conferenceSid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                muted: false,
+                hold: false,
+                coaching: false,
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -121,24 +121,24 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateConferencesParticipants")
         let actual = try await client.conferences.participants.update(
-                    options: ConferencesParticipantsMethods.UpdateConferencesParticipantsOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        conferenceSid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        callSid: "CallS-1",
-                        muted: false,
-                        hold: example.argument("hold"),
-                        holdUrl: example.argument("hold"),
-                        holdMethod: example.argument("hold"),
-                        announceUrl: example.argument("hold"),
-                        announceMethod: example.argument("hold"),
-                        waitUrl: example.argument("hold"),
-                        waitMethod: example.argument("hold"),
-                        beepOnExit: example.argument("hold"),
-                        endConferenceOnExit: example.argument("hold"),
-                        coaching: example.argument("hold"),
-                        callSidToCoach: example.argument("hold")
-                    )
-                )
+            options: ConferencesParticipantsMethods.UpdateConferencesParticipantsOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                conferenceSid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                callSid: "CallS-1",
+                muted: false,
+                hold: example.argument("hold"),
+                holdUrl: example.argument("hold"),
+                holdMethod: example.argument("hold"),
+                announceUrl: example.argument("hold"),
+                announceMethod: example.argument("hold"),
+                waitUrl: example.argument("hold"),
+                waitMethod: example.argument("hold"),
+                beepOnExit: example.argument("hold"),
+                endConferenceOnExit: example.argument("hold"),
+                coaching: example.argument("hold"),
+                callSidToCoach: example.argument("hold")
+            )
+        )
         try example.expect(actual)
     }
 }

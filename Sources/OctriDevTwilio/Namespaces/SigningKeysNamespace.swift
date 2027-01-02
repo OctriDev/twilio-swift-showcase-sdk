@@ -19,7 +19,7 @@ public final class SigningKeysNamespace: Sendable {
         friendlyName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountNewSigningKey {
-        return try await SigningKeysMethods.createSigningKeys(
+        try await SigningKeysMethods.createSigningKeys(
             config: config,
             accountSid: accountSid,
             friendlyName: friendlyName,
@@ -36,7 +36,7 @@ public final class SigningKeysNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSigningKeysResponse {
-        return try await SigningKeysMethods.listSigningKeys(
+        try await SigningKeysMethods.listSigningKeys(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,
@@ -55,7 +55,7 @@ public final class SigningKeysNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountSigningKey, Swift.Error> {
-        return SigningKeysMethods.listSigningKeysPaginated(
+        SigningKeysMethods.listSigningKeysPaginated(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,
@@ -72,7 +72,7 @@ public final class SigningKeysNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSigningKey {
-        return try await SigningKeysMethods.fetchSigningKeys(
+        try await SigningKeysMethods.fetchSigningKeys(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -88,7 +88,7 @@ public final class SigningKeysNamespace: Sendable {
         friendlyName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSigningKey {
-        return try await SigningKeysMethods.updateSigningKeys(
+        try await SigningKeysMethods.updateSigningKeys(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -105,7 +105,7 @@ public final class SigningKeysNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await SigningKeysMethods.deleteSigningKeys(
+        try await SigningKeysMethods.deleteSigningKeys(
             config: config,
             accountSid: accountSid,
             sid: sid,

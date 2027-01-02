@@ -10,34 +10,34 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createIncomingPhoneNumbers")
         let actual = try await client.incomingPhoneNumbers.create(
-                    options: IncomingPhoneNumbersMethods.CreateIncomingPhoneNumbersOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        apiVersion: "api_version",
-                        friendlyName: "friendly_name",
-                        smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        smsFallbackMethod: example.argument("smsFallbackMethod"),
-                        smsFallbackUrl: "https://example.com",
-                        smsMethod: example.argument("smsFallbackMethod"),
-                        smsUrl: "https://example.com",
-                        statusCallback: "https://example.com",
-                        statusCallbackMethod: example.argument("smsFallbackMethod"),
-                        voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        voiceCallerIdLookup: false,
-                        voiceFallbackMethod: example.argument("smsFallbackMethod"),
-                        voiceFallbackUrl: "https://example.com",
-                        voiceMethod: example.argument("smsFallbackMethod"),
-                        voiceUrl: "https://example.com",
-                        emergencyStatus: example.argument("emergencyStatus"),
-                        emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        trunkSid: example.argument("trunkSid"),
-                        identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        voiceReceiveMode: example.argument("trunkSid"),
-                        bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        phoneNumber: "+18089255327",
-                        areaCode: "area_code"
-                    )
-                )
+            options: IncomingPhoneNumbersMethods.CreateIncomingPhoneNumbersOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                apiVersion: "api_version",
+                friendlyName: "friendly_name",
+                smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                smsFallbackMethod: example.argument("smsFallbackMethod"),
+                smsFallbackUrl: "https://example.com",
+                smsMethod: example.argument("smsFallbackMethod"),
+                smsUrl: "https://example.com",
+                statusCallback: "https://example.com",
+                statusCallbackMethod: example.argument("smsFallbackMethod"),
+                voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                voiceCallerIdLookup: false,
+                voiceFallbackMethod: example.argument("smsFallbackMethod"),
+                voiceFallbackUrl: "https://example.com",
+                voiceMethod: example.argument("smsFallbackMethod"),
+                voiceUrl: "https://example.com",
+                emergencyStatus: example.argument("emergencyStatus"),
+                emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                trunkSid: example.argument("trunkSid"),
+                identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                voiceReceiveMode: example.argument("trunkSid"),
+                bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                phoneNumber: "+18089255327",
+                areaCode: "area_code"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -45,33 +45,33 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createIncomingPhoneNumbersLocal")
         let actual = try await client.incomingPhoneNumbers.createLocal(
-                    options: IncomingPhoneNumbersMethods.CreateIncomingPhoneNumbersLocalOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        phoneNumber: "+18089255327",
-                        apiVersion: "api_version",
-                        friendlyName: "friendly_name",
-                        smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        smsFallbackMethod: example.argument("smsFallbackMethod"),
-                        smsFallbackUrl: "https://example.com",
-                        smsMethod: example.argument("smsFallbackMethod"),
-                        smsUrl: "https://example.com",
-                        statusCallback: "https://example.com",
-                        statusCallbackMethod: example.argument("smsFallbackMethod"),
-                        voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        voiceCallerIdLookup: false,
-                        voiceFallbackMethod: example.argument("smsFallbackMethod"),
-                        voiceFallbackUrl: "https://example.com",
-                        voiceMethod: example.argument("smsFallbackMethod"),
-                        voiceUrl: "https://example.com",
-                        identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        emergencyStatus: example.argument("emergencyStatus"),
-                        emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        trunkSid: example.argument("trunkSid"),
-                        voiceReceiveMode: example.argument("trunkSid"),
-                        bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                    )
-                )
+            options: IncomingPhoneNumbersMethods.CreateIncomingPhoneNumbersLocalOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                phoneNumber: "+18089255327",
+                apiVersion: "api_version",
+                friendlyName: "friendly_name",
+                smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                smsFallbackMethod: example.argument("smsFallbackMethod"),
+                smsFallbackUrl: "https://example.com",
+                smsMethod: example.argument("smsFallbackMethod"),
+                smsUrl: "https://example.com",
+                statusCallback: "https://example.com",
+                statusCallbackMethod: example.argument("smsFallbackMethod"),
+                voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                voiceCallerIdLookup: false,
+                voiceFallbackMethod: example.argument("smsFallbackMethod"),
+                voiceFallbackUrl: "https://example.com",
+                voiceMethod: example.argument("smsFallbackMethod"),
+                voiceUrl: "https://example.com",
+                identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                emergencyStatus: example.argument("emergencyStatus"),
+                emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                trunkSid: example.argument("trunkSid"),
+                voiceReceiveMode: example.argument("trunkSid"),
+                bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -79,33 +79,33 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createIncomingPhoneNumbersMobile")
         let actual = try await client.incomingPhoneNumbers.createMobile(
-                    options: IncomingPhoneNumbersMethods.CreateIncomingPhoneNumbersMobileOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        phoneNumber: "+18089255327",
-                        apiVersion: "api_version",
-                        friendlyName: "friendly_name",
-                        smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        smsFallbackMethod: example.argument("smsFallbackMethod"),
-                        smsFallbackUrl: "https://example.com",
-                        smsMethod: example.argument("smsFallbackMethod"),
-                        smsUrl: "https://example.com",
-                        statusCallback: "https://example.com",
-                        statusCallbackMethod: example.argument("smsFallbackMethod"),
-                        voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        voiceCallerIdLookup: false,
-                        voiceFallbackMethod: example.argument("smsFallbackMethod"),
-                        voiceFallbackUrl: "https://example.com",
-                        voiceMethod: example.argument("smsFallbackMethod"),
-                        voiceUrl: "https://example.com",
-                        identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        emergencyStatus: example.argument("emergencyStatus"),
-                        emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        trunkSid: example.argument("trunkSid"),
-                        voiceReceiveMode: example.argument("trunkSid"),
-                        bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                    )
-                )
+            options: IncomingPhoneNumbersMethods.CreateIncomingPhoneNumbersMobileOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                phoneNumber: "+18089255327",
+                apiVersion: "api_version",
+                friendlyName: "friendly_name",
+                smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                smsFallbackMethod: example.argument("smsFallbackMethod"),
+                smsFallbackUrl: "https://example.com",
+                smsMethod: example.argument("smsFallbackMethod"),
+                smsUrl: "https://example.com",
+                statusCallback: "https://example.com",
+                statusCallbackMethod: example.argument("smsFallbackMethod"),
+                voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                voiceCallerIdLookup: false,
+                voiceFallbackMethod: example.argument("smsFallbackMethod"),
+                voiceFallbackUrl: "https://example.com",
+                voiceMethod: example.argument("smsFallbackMethod"),
+                voiceUrl: "https://example.com",
+                identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                emergencyStatus: example.argument("emergencyStatus"),
+                emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                trunkSid: example.argument("trunkSid"),
+                voiceReceiveMode: example.argument("trunkSid"),
+                bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -113,51 +113,51 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createIncomingPhoneNumbersTollFree")
         let actual = try await client.incomingPhoneNumbers.createTollFree(
-                    options: IncomingPhoneNumbersMethods.CreateIncomingPhoneNumbersTollFreeOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        phoneNumber: "+18089255327",
-                        apiVersion: "api_version",
-                        friendlyName: "friendly_name",
-                        smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        smsFallbackMethod: example.argument("smsFallbackMethod"),
-                        smsFallbackUrl: "https://example.com",
-                        smsMethod: example.argument("smsFallbackMethod"),
-                        smsUrl: "https://example.com",
-                        statusCallback: "https://example.com",
-                        statusCallbackMethod: example.argument("smsFallbackMethod"),
-                        voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        voiceCallerIdLookup: false,
-                        voiceFallbackMethod: example.argument("smsFallbackMethod"),
-                        voiceFallbackUrl: "https://example.com",
-                        voiceMethod: example.argument("smsFallbackMethod"),
-                        voiceUrl: "https://example.com",
-                        identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        emergencyStatus: example.argument("emergencyStatus"),
-                        emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        trunkSid: example.argument("trunkSid"),
-                        voiceReceiveMode: example.argument("trunkSid"),
-                        bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                    )
-                )
+            options: IncomingPhoneNumbersMethods.CreateIncomingPhoneNumbersTollFreeOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                phoneNumber: "+18089255327",
+                apiVersion: "api_version",
+                friendlyName: "friendly_name",
+                smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                smsFallbackMethod: example.argument("smsFallbackMethod"),
+                smsFallbackUrl: "https://example.com",
+                smsMethod: example.argument("smsFallbackMethod"),
+                smsUrl: "https://example.com",
+                statusCallback: "https://example.com",
+                statusCallbackMethod: example.argument("smsFallbackMethod"),
+                voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                voiceCallerIdLookup: false,
+                voiceFallbackMethod: example.argument("smsFallbackMethod"),
+                voiceFallbackUrl: "https://example.com",
+                voiceMethod: example.argument("smsFallbackMethod"),
+                voiceUrl: "https://example.com",
+                identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                emergencyStatus: example.argument("emergencyStatus"),
+                emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                trunkSid: example.argument("trunkSid"),
+                voiceReceiveMode: example.argument("trunkSid"),
+                bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            )
+        )
         try example.expect(actual)
     }
 
     func testDeleteIncomingPhoneNumbers() async throws {
         let client = try mockClient()
         _ = try await client.incomingPhoneNumbers.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 
     func testFetchIncomingPhoneNumbers() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchIncomingPhoneNumbers")
         let actual = try await client.incomingPhoneNumbers.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -165,17 +165,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listIncomingPhoneNumbers")
         let actual = try await client.incomingPhoneNumbers.list(
-                    options: IncomingPhoneNumbersMethods.ListIncomingPhoneNumbersOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        beta: false,
-                        friendlyName: "friendly_name",
-                        phoneNumber: "+19876543210",
-                        origin: "Origin",
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: IncomingPhoneNumbersMethods.ListIncomingPhoneNumbersOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                beta: false,
+                friendlyName: "friendly_name",
+                phoneNumber: "+19876543210",
+                origin: "Origin",
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -183,17 +183,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listIncomingPhoneNumbersLocal")
         let actual = try await client.incomingPhoneNumbers.listLocal(
-                    options: IncomingPhoneNumbersMethods.ListIncomingPhoneNumbersLocalOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        beta: false,
-                        friendlyName: "friendly_name",
-                        phoneNumber: "+19876543210",
-                        origin: "Origin",
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: IncomingPhoneNumbersMethods.ListIncomingPhoneNumbersLocalOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                beta: false,
+                friendlyName: "friendly_name",
+                phoneNumber: "+19876543210",
+                origin: "Origin",
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -201,17 +201,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listIncomingPhoneNumbersMobile")
         let actual = try await client.incomingPhoneNumbers.listMobile(
-                    options: IncomingPhoneNumbersMethods.ListIncomingPhoneNumbersMobileOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        beta: false,
-                        friendlyName: "friendly_name",
-                        phoneNumber: "+19876543210",
-                        origin: "Origin",
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: IncomingPhoneNumbersMethods.ListIncomingPhoneNumbersMobileOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                beta: false,
+                friendlyName: "friendly_name",
+                phoneNumber: "+19876543210",
+                origin: "Origin",
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -219,17 +219,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listIncomingPhoneNumbersTollFree")
         let actual = try await client.incomingPhoneNumbers.listTollFree(
-                    options: IncomingPhoneNumbersMethods.ListIncomingPhoneNumbersTollFreeOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        beta: false,
-                        friendlyName: "friendly_name",
-                        phoneNumber: "+19876543210",
-                        origin: "Origin",
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: IncomingPhoneNumbersMethods.ListIncomingPhoneNumbersTollFreeOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                beta: false,
+                friendlyName: "friendly_name",
+                phoneNumber: "+19876543210",
+                origin: "Origin",
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -237,34 +237,34 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateIncomingPhoneNumbers")
         let actual = try await client.incomingPhoneNumbers.update(
-                    options: IncomingPhoneNumbersMethods.UpdateIncomingPhoneNumbersOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        sid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        accountSid2: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        apiVersion: "api_version",
-                        friendlyName: "friendly_name",
-                        smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        smsFallbackMethod: example.argument("smsFallbackMethod"),
-                        smsFallbackUrl: "https://example.com",
-                        smsMethod: example.argument("smsFallbackMethod"),
-                        smsUrl: "https://example.com",
-                        statusCallback: "https://example.com",
-                        statusCallbackMethod: example.argument("smsFallbackMethod"),
-                        voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        voiceCallerIdLookup: false,
-                        voiceFallbackMethod: example.argument("smsFallbackMethod"),
-                        voiceFallbackUrl: "https://example.com",
-                        voiceMethod: example.argument("smsFallbackMethod"),
-                        voiceUrl: "https://example.com",
-                        emergencyStatus: example.argument("emergencyStatus"),
-                        emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        trunkSid: example.argument("trunkSid"),
-                        voiceReceiveMode: example.argument("voiceReceiveMode"),
-                        identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                    )
-                )
+            options: IncomingPhoneNumbersMethods.UpdateIncomingPhoneNumbersOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                sid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                accountSid2: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                apiVersion: "api_version",
+                friendlyName: "friendly_name",
+                smsApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                smsFallbackMethod: example.argument("smsFallbackMethod"),
+                smsFallbackUrl: "https://example.com",
+                smsMethod: example.argument("smsFallbackMethod"),
+                smsUrl: "https://example.com",
+                statusCallback: "https://example.com",
+                statusCallbackMethod: example.argument("smsFallbackMethod"),
+                voiceApplicationSid: "APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                voiceCallerIdLookup: false,
+                voiceFallbackMethod: example.argument("smsFallbackMethod"),
+                voiceFallbackUrl: "https://example.com",
+                voiceMethod: example.argument("smsFallbackMethod"),
+                voiceUrl: "https://example.com",
+                emergencyStatus: example.argument("emergencyStatus"),
+                emergencyAddressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                trunkSid: example.argument("trunkSid"),
+                voiceReceiveMode: example.argument("voiceReceiveMode"),
+                identitySid: "RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                addressSid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                bundleSid: "BUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            )
+        )
         try example.expect(actual)
     }
 }

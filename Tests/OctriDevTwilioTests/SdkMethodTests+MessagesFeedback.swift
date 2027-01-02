@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createMessagesFeedback")
         let actual = try await client.messages.feedback.create(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    messageSid: "SMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    outcome: example.argument("outcome")
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            messageSid: "SMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            outcome: example.argument("outcome")
+        )
         try example.expect(actual)
     }
 }

@@ -26,7 +26,7 @@ public final class ConferencesNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountConference {
-        return try await ConferencesMethods.fetchConferences(
+        try await ConferencesMethods.fetchConferences(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -44,7 +44,7 @@ public final class ConferencesNamespace: Sendable {
         announceMethod: UpdateConferencesRequestBodyAnnounceMethod? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountConference {
-        return try await ConferencesMethods.updateConferences(
+        try await ConferencesMethods.updateConferences(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -63,7 +63,7 @@ public final class ConferencesNamespace: Sendable {
         options: ConferencesMethods.ListConferencesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListConferencesResponse {
-        return try await ConferencesMethods.listConferences(
+        try await ConferencesMethods.listConferences(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -78,7 +78,7 @@ public final class ConferencesNamespace: Sendable {
         options: ConferencesMethods.ListConferencesOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountConference, Swift.Error> {
-        return ConferencesMethods.listConferencesPaginated(
+        ConferencesMethods.listConferencesPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

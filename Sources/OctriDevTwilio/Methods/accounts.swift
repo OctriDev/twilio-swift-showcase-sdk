@@ -9,7 +9,7 @@ import Foundation
 
 public enum AccountsMethods {}
 
-extension AccountsMethods {
+public extension AccountsMethods {
     /// Retrieves a specific account by its Account SID. Supply `Sid` as a 34-character account identifier beginning
     /// with `AC` followed by 32 hexadecimal characters.
     ///
@@ -17,7 +17,7 @@ extension AccountsMethods {
     ///
     /// - Parameters:
     ///   - sid: The Account Sid that uniquely identifies the account to fetch
-    public static func fetchAccounts(
+    static func fetchAccounts(
         config: ClientConfig,
         sid: String,
         requestOptions: RequestOptions? = nil
@@ -46,7 +46,7 @@ extension AccountsMethods {
     ///   - friendlyName: Update the human-readable description of this Account
     ///   - status: The status of this account. Usually `active`, but can be
     ///     `suspended` or `closed`.
-    public static func updateAccounts(
+    static func updateAccounts(
         config: ClientConfig,
         sid: String,
         friendlyName: String? = nil,
@@ -79,7 +79,7 @@ struct UpdateAccountsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
-        try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("Status"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("Status"))
     }
 }

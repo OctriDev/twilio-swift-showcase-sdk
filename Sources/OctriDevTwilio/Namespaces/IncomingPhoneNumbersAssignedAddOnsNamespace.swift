@@ -25,7 +25,7 @@ public final class IncomingPhoneNumbersAssignedAddOnsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn {
-        return try await IncomingPhoneNumbersAssignedAddOnsMethods.fetchIncomingPhoneNumbersAssignedAddOns(
+        try await IncomingPhoneNumbersAssignedAddOnsMethods.fetchIncomingPhoneNumbersAssignedAddOns(
             config: config,
             accountSid: accountSid,
             resourceSid: resourceSid,
@@ -42,7 +42,7 @@ public final class IncomingPhoneNumbersAssignedAddOnsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await IncomingPhoneNumbersAssignedAddOnsMethods.deleteIncomingPhoneNumbersAssignedAddOns(
+        try await IncomingPhoneNumbersAssignedAddOnsMethods.deleteIncomingPhoneNumbersAssignedAddOns(
             config: config,
             accountSid: accountSid,
             resourceSid: resourceSid,
@@ -63,7 +63,7 @@ public final class IncomingPhoneNumbersAssignedAddOnsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListIncomingPhoneNumbersAssignedAddOnsResponse {
-        return try await IncomingPhoneNumbersAssignedAddOnsMethods.listIncomingPhoneNumbersAssignedAddOns(
+        try await IncomingPhoneNumbersAssignedAddOnsMethods.listIncomingPhoneNumbersAssignedAddOns(
             config: config,
             accountSid: accountSid,
             resourceSid: resourceSid,
@@ -86,7 +86,7 @@ public final class IncomingPhoneNumbersAssignedAddOnsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn, Swift.Error> {
-        return IncomingPhoneNumbersAssignedAddOnsMethods.listIncomingPhoneNumbersAssignedAddOnsPaginated(
+        IncomingPhoneNumbersAssignedAddOnsMethods.listIncomingPhoneNumbersAssignedAddOnsPaginated(
             config: config,
             accountSid: accountSid,
             resourceSid: resourceSid,
@@ -104,7 +104,7 @@ public final class IncomingPhoneNumbersAssignedAddOnsNamespace: Sendable {
         installedAddOnSid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn {
-        return try await IncomingPhoneNumbersAssignedAddOnsMethods.createIncomingPhoneNumbersAssignedAddOns(
+        try await IncomingPhoneNumbersAssignedAddOnsMethods.createIncomingPhoneNumbersAssignedAddOns(
             config: config,
             accountSid: accountSid,
             resourceSid: resourceSid,

@@ -9,7 +9,7 @@ import Foundation
 
 public enum TranscriptionsMethods {}
 
-extension TranscriptionsMethods {
+public extension TranscriptionsMethods {
     /// Retrieves a transcription resource belonging to an account. Use the account and transcription SIDs to identify
     /// the resource and review its status, transcript text, and associated recording.
     ///
@@ -21,7 +21,7 @@ extension TranscriptionsMethods {
     ///     Transcription resource to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the Transcription
     ///     resource to fetch.
-    public static func fetchTranscriptions(
+    static func fetchTranscriptions(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -40,7 +40,7 @@ extension TranscriptionsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Transcriptions/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,
@@ -58,7 +58,7 @@ extension TranscriptionsMethods {
     ///     Transcription resources to delete.
     ///   - sid: The Twilio-provided string that uniquely identifies the Transcription
     ///     resource to delete.
-    public static func deleteTranscriptions(
+    static func deleteTranscriptions(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -77,7 +77,7 @@ extension TranscriptionsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Transcriptions/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

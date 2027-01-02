@@ -9,7 +9,7 @@ import Foundation
 
 public enum SipIpAccessControlListsIpAddressesMethods {}
 
-extension SipIpAccessControlListsIpAddressesMethods {
+public extension SipIpAccessControlListsIpAddressesMethods {
     /// Retrieves a specific IP address resource from an IP access control list. Use `AccountSid`,
     /// `IpAccessControlListSid`, and `Sid` to identify the account, list, and address. Each identifier must match its
     /// resource-specific 34-character format.
@@ -24,7 +24,7 @@ extension SipIpAccessControlListsIpAddressesMethods {
     ///     IpAddress resources to fetch.
     ///   - sid: A 34 character string that uniquely identifies the IpAddress resource
     ///     to fetch.
-    public static func fetchSipIpAccessControlListsIpAddresses(
+    static func fetchSipIpAccessControlListsIpAddresses(
         config: ClientConfig,
         accountSid: String,
         ipAccessControlListSid: String,
@@ -49,7 +49,7 @@ extension SipIpAccessControlListsIpAddressesMethods {
                 sdkPathParameter("IpAccessControlListSid", ipAccessControlListSid),
                 "/IpAddresses/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

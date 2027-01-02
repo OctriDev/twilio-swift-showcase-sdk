@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipIpAccessControlListsIpAddressesMethods {
+public extension SipIpAccessControlListsIpAddressesMethods {
     /// Lists the IP addresses associated with an IP access control list. Use the account and list identifiers to select
     /// the list, and the pagination parameters to navigate its associated addresses. The response includes address
     /// resources and pagination metadata.
@@ -24,7 +24,7 @@ extension SipIpAccessControlListsIpAddressesMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listSipIpAccessControlListsIpAddresses(
+    static func listSipIpAccessControlListsIpAddresses(
         config: ClientConfig,
         accountSid: String,
         ipAccessControlListSid: String,
@@ -39,11 +39,11 @@ extension SipIpAccessControlListsIpAddressesMethods {
         try validateLength("IpAccessControlListSid", ipAccessControlListSid, min: 34, max: 34)
         try sdkValidatePattern("IpAccessControlListSid", ipAccessControlListSid, #"^AL[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -54,14 +54,15 @@ extension SipIpAccessControlListsIpAddressesMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/SIP/IpAccessControlLists/",
                 sdkPathParameter("IpAccessControlListSid", ipAccessControlListSid),
-                "/IpAddresses.json"
+                "/IpAddresses.json",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listSipIpAccessControlListsIpAddresses", options: requestOptions)
+            ], decoder: .json, operationId: "listSipIpAccessControlListsIpAddresses", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -81,7 +82,7 @@ extension SipIpAccessControlListsIpAddressesMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listSipIpAccessControlListsIpAddressesPaginated(
+    static func listSipIpAccessControlListsIpAddressesPaginated(
         config: ClientConfig,
         accountSid: String,
         ipAccessControlListSid: String,
@@ -103,13 +104,13 @@ extension SipIpAccessControlListsIpAddressesMethods {
         ) { $0.items }
     }
 
-    public struct ListSipIpAccessControlListsIpAddressesPage: Sendable {
+    struct ListSipIpAccessControlListsIpAddressesPage: Sendable {
         public let data: ListSipIpAccessControlListsIpAddressesResponse
         public let items: [ApiV2010AccountSipSipIpAccessControlListSipIpAddress]
         public let hasMore: Bool
     }
 
-    public static func listSipIpAccessControlListsIpAddressesPages(
+    static func listSipIpAccessControlListsIpAddressesPages(
         config: ClientConfig,
         accountSid: String,
         ipAccessControlListSid: String,
@@ -118,7 +119,7 @@ extension SipIpAccessControlListsIpAddressesMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListSipIpAccessControlListsIpAddressesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListSipIpAccessControlListsIpAddressesResponse> = try await withRawResponse {
                 try await listSipIpAccessControlListsIpAddresses(
                     config: config,
@@ -137,8 +138,12 @@ extension SipIpAccessControlListsIpAddressesMethods {
                 pageContinuation.yield(
                     ListSipIpAccessControlListsIpAddressesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

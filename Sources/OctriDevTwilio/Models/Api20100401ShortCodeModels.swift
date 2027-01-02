@@ -88,33 +88,33 @@ public struct ApiV2010AccountShortCode: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiV2010AccountShortCode {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountShortCode {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
-        self.shortCode = try container.sdkDecodeIfPresent(.shortCode)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.smsFallbackMethod = try container.sdkDecodeIfPresent(.smsFallbackMethod)
-        self.smsFallbackUrl = try container.sdkDecodeIfPresent(.smsFallbackUrl)
-        self.smsMethod = try container.sdkDecodeIfPresent(.smsMethod)
-        self.smsUrl = try container.sdkDecodeIfPresent(.smsUrl)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        if let value = self.accountSid {
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
+        shortCode = try container.sdkDecodeIfPresent(.shortCode)
+        sid = try container.sdkDecodeIfPresent(.sid)
+        smsFallbackMethod = try container.sdkDecodeIfPresent(.smsFallbackMethod)
+        smsFallbackUrl = try container.sdkDecodeIfPresent(.smsFallbackUrl)
+        smsMethod = try container.sdkDecodeIfPresent(.smsMethod)
+        smsUrl = try container.sdkDecodeIfPresent(.smsUrl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.sid {
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^SC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.smsFallbackUrl {
+        if let value = smsFallbackUrl {
             try sdkValidateUri("sms_fallback_url", value)
         }
-        if let value = self.smsUrl {
+        if let value = smsUrl {
             try sdkValidateUri("sms_url", value)
         }
     }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IncomingPhoneNumbersAssignedAddOnsMethods {
+public extension IncomingPhoneNumbersAssignedAddOnsMethods {
     /// Remove the assignment of an Add-on installation from the Number specified.
     ///
     /// - Parameters:
@@ -17,7 +17,7 @@ extension IncomingPhoneNumbersAssignedAddOnsMethods {
     ///   - resourceSid: The SID of the Phone Number to which the Add-on is assigned.
     ///   - sid: The Twilio-provided string that uniquely identifies the resource to
     ///     delete.
-    public static func deleteIncomingPhoneNumbersAssignedAddOns(
+    static func deleteIncomingPhoneNumbersAssignedAddOns(
         config: ClientConfig,
         accountSid: String,
         resourceSid: String,
@@ -42,7 +42,7 @@ extension IncomingPhoneNumbersAssignedAddOnsMethods {
                 sdkPathParameter("ResourceSid", resourceSid),
                 "/AssignedAddOns/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

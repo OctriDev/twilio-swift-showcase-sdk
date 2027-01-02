@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipDomainsAuthRegistrationsCredentialListMappingsMethods {
+public extension SipDomainsAuthRegistrationsCredentialListMappingsMethods {
     /// Creates a credential list mapping for a SIP domain. Submit the `CredentialListSid` of the credential list to
     /// associate with the domain, using form-encoded request data.
     ///
@@ -20,7 +20,7 @@ extension SipDomainsAuthRegistrationsCredentialListMappingsMethods {
     ///   - domainSid: The SID of the SIP domain that will contain the new resource.
     ///   - credentialListSid: The SID of the CredentialList resource to map to the
     ///     SIP domain.
-    public static func createSipDomainsAuthRegistrationsCredentialListMappings(
+    static func createSipDomainsAuthRegistrationsCredentialListMappings(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -36,25 +36,28 @@ extension SipDomainsAuthRegistrationsCredentialListMappingsMethods {
         try validateLength("CredentialListSid", credentialListSid, min: 34, max: 34)
         try sdkValidatePattern("CredentialListSid", credentialListSid, #"^CL[0-9a-fA-F]{32}$"#)
 
-        let requestBody = CreateSipDomainsAuthRegistrationsCredentialListMappingsRequestBody(credentialListSid: credentialListSid)
+        let requestBody =
+            CreateSipDomainsAuthRegistrationsCredentialListMappingsRequestBody(credentialListSid: credentialListSid)
 
-        let responseEnvelope: SdkResponse<ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping> =
+        let responseEnvelope: SdkResponse<
+            ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping
+        > =
             try await sdkRequest(
-            "POST",
-            [
-                "/2010-04-01/Accounts/",
-                sdkPathParameter("AccountSid", accountSid),
-                "/SIP/Domains/",
-                sdkPathParameter("DomainSid", domainSid),
-                "/Auth/Registrations/CredentialListMappings.json"
-            ].joined(),
-            config: config,
-            body: requestBody,
-            contentType: "application/x-www-form-urlencoded",
-            decoder: .json,
-            operationId: "createSipDomainsAuthRegistrationsCredentialListMappings",
-            options: requestOptions
-        )
+                "POST",
+                [
+                    "/2010-04-01/Accounts/",
+                    sdkPathParameter("AccountSid", accountSid),
+                    "/SIP/Domains/",
+                    sdkPathParameter("DomainSid", domainSid),
+                    "/Auth/Registrations/CredentialListMappings.json",
+                ].joined(),
+                config: config,
+                body: requestBody,
+                contentType: "application/x-www-form-urlencoded",
+                decoder: .json,
+                operationId: "createSipDomainsAuthRegistrationsCredentialListMappings",
+                options: requestOptions
+            )
         return responseEnvelope.sdkResource()
     }
 }
@@ -64,6 +67,6 @@ struct CreateSipDomainsAuthRegistrationsCredentialListMappingsRequestBody: Encod
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.credentialListSid, forKey: SdkCodingKey("CredentialListSid"))
+        try keyedContainer.encode(credentialListSid, forKey: SdkCodingKey("CredentialListSid"))
     }
 }

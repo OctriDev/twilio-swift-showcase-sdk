@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MessagesMethods {
-    public struct CreateMessagesOptions: Codable, Sendable {
+public extension MessagesMethods {
+    struct CreateMessagesOptions: Codable, Sendable {
         public var accountSid: String
         public var to: String
         public var statusCallback: String?
@@ -222,7 +222,7 @@ extension MessagesMethods {
     ///     Content Template is not used. Find the SID in the Console on the Content
     ///     Editor page. For Content API users, the SID is found in Twilio's response
     ///     when creating the Template or by fetching your Templates.
-    public static func createMessages(
+    static func createMessages(
         config: ClientConfig,
         options: CreateMessagesOptions,
         requestOptions: RequestOptions? = nil
@@ -299,60 +299,60 @@ struct CreateMessagesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.to, forKey: SdkCodingKey("To"))
-        try keyedContainer.encodeIfPresent(self.statusCallback, forKey: SdkCodingKey("StatusCallback"))
-        try keyedContainer.encodeIfPresent(self.applicationSid, forKey: SdkCodingKey("ApplicationSid"))
-        try keyedContainer.encodeIfPresent(self.maxPrice, forKey: SdkCodingKey("MaxPrice"))
-        try keyedContainer.encodeIfPresent(self.provideFeedback, forKey: SdkCodingKey("ProvideFeedback"))
-        try keyedContainer.encodeIfPresent(self.attempt, forKey: SdkCodingKey("Attempt"))
-        try keyedContainer.encodeIfPresent(self.validityPeriod, forKey: SdkCodingKey("ValidityPeriod"))
-        try keyedContainer.encodeIfPresent(self.forceDelivery, forKey: SdkCodingKey("ForceDelivery"))
-        try keyedContainer.encodeIfPresent(self.contentRetention, forKey: SdkCodingKey("ContentRetention"))
-        try keyedContainer.encodeIfPresent(self.addressRetention, forKey: SdkCodingKey("AddressRetention"))
-        try keyedContainer.encodeIfPresent(self.smartEncoded, forKey: SdkCodingKey("SmartEncoded"))
-        try keyedContainer.encodeIfPresent(self.persistentAction, forKey: SdkCodingKey("PersistentAction"))
-        try keyedContainer.encodeIfPresent(self.trafficType, forKey: SdkCodingKey("TrafficType"))
-        try keyedContainer.encodeIfPresent(self.shortenUrls, forKey: SdkCodingKey("ShortenUrls"))
-        try keyedContainer.encodeIfPresent(self.scheduleType, forKey: SdkCodingKey("ScheduleType"))
-        try keyedContainer.encodeIfPresent(self.sendAt, forKey: SdkCodingKey("SendAt"))
-        try keyedContainer.encodeIfPresent(self.sendAsMms, forKey: SdkCodingKey("SendAsMms"))
-        try keyedContainer.encodeIfPresent(self.contentVariables, forKey: SdkCodingKey("ContentVariables"))
-        try keyedContainer.encodeIfPresent(self.messageIntent, forKey: SdkCodingKey("MessageIntent"))
-        try keyedContainer.encodeIfPresent(self.riskCheck, forKey: SdkCodingKey("RiskCheck"))
-        try keyedContainer.encodeIfPresent(self.from, forKey: SdkCodingKey("From"))
-        try keyedContainer.encodeIfPresent(self.fallbackFrom, forKey: SdkCodingKey("FallbackFrom"))
-        try keyedContainer.encodeIfPresent(self.messagingServiceSid, forKey: SdkCodingKey("MessagingServiceSid"))
-        try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("Body"))
-        try keyedContainer.encodeIfPresent(self.mediaUrl, forKey: SdkCodingKey("MediaUrl"))
-        try keyedContainer.encodeIfPresent(self.contentSid, forKey: SdkCodingKey("ContentSid"))
+        try keyedContainer.encode(to, forKey: SdkCodingKey("To"))
+        try keyedContainer.encodeIfPresent(statusCallback, forKey: SdkCodingKey("StatusCallback"))
+        try keyedContainer.encodeIfPresent(applicationSid, forKey: SdkCodingKey("ApplicationSid"))
+        try keyedContainer.encodeIfPresent(maxPrice, forKey: SdkCodingKey("MaxPrice"))
+        try keyedContainer.encodeIfPresent(provideFeedback, forKey: SdkCodingKey("ProvideFeedback"))
+        try keyedContainer.encodeIfPresent(attempt, forKey: SdkCodingKey("Attempt"))
+        try keyedContainer.encodeIfPresent(validityPeriod, forKey: SdkCodingKey("ValidityPeriod"))
+        try keyedContainer.encodeIfPresent(forceDelivery, forKey: SdkCodingKey("ForceDelivery"))
+        try keyedContainer.encodeIfPresent(contentRetention, forKey: SdkCodingKey("ContentRetention"))
+        try keyedContainer.encodeIfPresent(addressRetention, forKey: SdkCodingKey("AddressRetention"))
+        try keyedContainer.encodeIfPresent(smartEncoded, forKey: SdkCodingKey("SmartEncoded"))
+        try keyedContainer.encodeIfPresent(persistentAction, forKey: SdkCodingKey("PersistentAction"))
+        try keyedContainer.encodeIfPresent(trafficType, forKey: SdkCodingKey("TrafficType"))
+        try keyedContainer.encodeIfPresent(shortenUrls, forKey: SdkCodingKey("ShortenUrls"))
+        try keyedContainer.encodeIfPresent(scheduleType, forKey: SdkCodingKey("ScheduleType"))
+        try keyedContainer.encodeIfPresent(sendAt, forKey: SdkCodingKey("SendAt"))
+        try keyedContainer.encodeIfPresent(sendAsMms, forKey: SdkCodingKey("SendAsMms"))
+        try keyedContainer.encodeIfPresent(contentVariables, forKey: SdkCodingKey("ContentVariables"))
+        try keyedContainer.encodeIfPresent(messageIntent, forKey: SdkCodingKey("MessageIntent"))
+        try keyedContainer.encodeIfPresent(riskCheck, forKey: SdkCodingKey("RiskCheck"))
+        try keyedContainer.encodeIfPresent(from, forKey: SdkCodingKey("From"))
+        try keyedContainer.encodeIfPresent(fallbackFrom, forKey: SdkCodingKey("FallbackFrom"))
+        try keyedContainer.encodeIfPresent(messagingServiceSid, forKey: SdkCodingKey("MessagingServiceSid"))
+        try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("Body"))
+        try keyedContainer.encodeIfPresent(mediaUrl, forKey: SdkCodingKey("MediaUrl"))
+        try keyedContainer.encodeIfPresent(contentSid, forKey: SdkCodingKey("ContentSid"))
     }
 
     init(options: MessagesMethods.CreateMessagesOptions) {
-        self.to = options.to
-        self.statusCallback = options.statusCallback
-        self.applicationSid = options.applicationSid
-        self.maxPrice = options.maxPrice
-        self.provideFeedback = options.provideFeedback
-        self.attempt = options.attempt
-        self.validityPeriod = options.validityPeriod
-        self.forceDelivery = options.forceDelivery
-        self.contentRetention = options.contentRetention
-        self.addressRetention = options.addressRetention
-        self.smartEncoded = options.smartEncoded
-        self.persistentAction = options.persistentAction
-        self.trafficType = options.trafficType
-        self.shortenUrls = options.shortenUrls
-        self.scheduleType = options.scheduleType
-        self.sendAt = options.sendAt
-        self.sendAsMms = options.sendAsMms
-        self.contentVariables = options.contentVariables
-        self.messageIntent = options.messageIntent
-        self.riskCheck = options.riskCheck
-        self.from = options.from
-        self.fallbackFrom = options.fallbackFrom
-        self.messagingServiceSid = options.messagingServiceSid
-        self.body = options.body
-        self.mediaUrl = options.mediaUrl
-        self.contentSid = options.contentSid
+        to = options.to
+        statusCallback = options.statusCallback
+        applicationSid = options.applicationSid
+        maxPrice = options.maxPrice
+        provideFeedback = options.provideFeedback
+        attempt = options.attempt
+        validityPeriod = options.validityPeriod
+        forceDelivery = options.forceDelivery
+        contentRetention = options.contentRetention
+        addressRetention = options.addressRetention
+        smartEncoded = options.smartEncoded
+        persistentAction = options.persistentAction
+        trafficType = options.trafficType
+        shortenUrls = options.shortenUrls
+        scheduleType = options.scheduleType
+        sendAt = options.sendAt
+        sendAsMms = options.sendAsMms
+        contentVariables = options.contentVariables
+        messageIntent = options.messageIntent
+        riskCheck = options.riskCheck
+        from = options.from
+        fallbackFrom = options.fallbackFrom
+        messagingServiceSid = options.messagingServiceSid
+        body = options.body
+        mediaUrl = options.mediaUrl
+        contentSid = options.contentSid
     }
 }

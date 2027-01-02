@@ -9,7 +9,7 @@ import Foundation
 
 public enum IncomingPhoneNumbersAssignedAddOnsExtensionsMethods {}
 
-extension IncomingPhoneNumbersAssignedAddOnsExtensionsMethods {
+public extension IncomingPhoneNumbersAssignedAddOnsExtensionsMethods {
     /// Retrieves an Extension for an assigned Add-on on an incoming phone number. Use the account, phone number,
     /// assigned Add-on, and Extension SIDs to identify the resource.
     ///
@@ -24,7 +24,7 @@ extension IncomingPhoneNumbersAssignedAddOnsExtensionsMethods {
     ///     installation.
     ///   - sid: The Twilio-provided string that uniquely identifies the resource to
     ///     fetch.
-    public static func fetchIncomingPhoneNumbersAssignedAddOnsExtensions(
+    static func fetchIncomingPhoneNumbersAssignedAddOnsExtensions(
         config: ClientConfig,
         accountSid: String,
         resourceSid: String,
@@ -32,7 +32,8 @@ extension IncomingPhoneNumbersAssignedAddOnsExtensionsMethods {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async
-        throws -> ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension {
+        throws
+        -> ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension {
         try validateLength("AccountSid", accountSid, min: 34, max: 34)
         try sdkValidatePattern("AccountSid", accountSid, #"^AC[0-9a-fA-F]{32}$"#)
 
@@ -45,25 +46,27 @@ extension IncomingPhoneNumbersAssignedAddOnsExtensionsMethods {
         try validateLength("Sid", sid, min: 34, max: 34)
         try sdkValidatePattern("Sid", sid, #"^XF[0-9a-fA-F]{32}$"#)
 
-        let responseEnvelope: SdkResponse<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension> =
+        let responseEnvelope: SdkResponse<
+            ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension
+        > =
             try await sdkRequest(
-            "GET",
-            [
-                "/2010-04-01/Accounts/",
-                sdkPathParameter("AccountSid", accountSid),
-                "/IncomingPhoneNumbers/",
-                sdkPathParameter("ResourceSid", resourceSid),
-                "/AssignedAddOns/",
-                sdkPathParameter("AssignedAddOnSid", assignedAddOnSid),
-                "/Extensions/",
-                sdkPathParameter("Sid", sid),
-                ".json"
-            ].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "fetchIncomingPhoneNumbersAssignedAddOnsExtensions",
-            options: requestOptions
-        )
+                "GET",
+                [
+                    "/2010-04-01/Accounts/",
+                    sdkPathParameter("AccountSid", accountSid),
+                    "/IncomingPhoneNumbers/",
+                    sdkPathParameter("ResourceSid", resourceSid),
+                    "/AssignedAddOns/",
+                    sdkPathParameter("AssignedAddOnSid", assignedAddOnSid),
+                    "/Extensions/",
+                    sdkPathParameter("Sid", sid),
+                    ".json",
+                ].joined(),
+                config: config,
+                decoder: .json,
+                operationId: "fetchIncomingPhoneNumbersAssignedAddOnsExtensions",
+                options: requestOptions
+            )
         return responseEnvelope.sdkResource()
     }
 }

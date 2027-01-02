@@ -24,7 +24,7 @@ public final class ConferencesParticipantsNamespace: Sendable {
         callSid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountConferenceParticipant {
-        return try await ConferencesParticipantsMethods.fetchConferencesParticipants(
+        try await ConferencesParticipantsMethods.fetchConferencesParticipants(
             config: config,
             accountSid: accountSid,
             conferenceSid: conferenceSid,
@@ -42,7 +42,7 @@ public final class ConferencesParticipantsNamespace: Sendable {
         options: ConferencesParticipantsMethods.UpdateConferencesParticipantsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountConferenceParticipant {
-        return try await ConferencesParticipantsMethods.updateConferencesParticipants(
+        try await ConferencesParticipantsMethods.updateConferencesParticipants(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -61,7 +61,7 @@ public final class ConferencesParticipantsNamespace: Sendable {
         callSid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ConferencesParticipantsMethods.deleteConferencesParticipants(
+        try await ConferencesParticipantsMethods.deleteConferencesParticipants(
             config: config,
             accountSid: accountSid,
             conferenceSid: conferenceSid,
@@ -77,7 +77,7 @@ public final class ConferencesParticipantsNamespace: Sendable {
         options: ConferencesParticipantsMethods.CreateConferencesParticipantsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountConferenceParticipant {
-        return try await ConferencesParticipantsMethods.createConferencesParticipants(
+        try await ConferencesParticipantsMethods.createConferencesParticipants(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -92,7 +92,7 @@ public final class ConferencesParticipantsNamespace: Sendable {
         options: ConferencesParticipantsMethods.ListConferencesParticipantsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListConferencesParticipantsResponse {
-        return try await ConferencesParticipantsMethods.listConferencesParticipants(
+        try await ConferencesParticipantsMethods.listConferencesParticipants(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -107,7 +107,7 @@ public final class ConferencesParticipantsNamespace: Sendable {
         options: ConferencesParticipantsMethods.ListConferencesParticipantsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountConferenceParticipant, Swift.Error> {
-        return ConferencesParticipantsMethods.listConferencesParticipantsPaginated(
+        ConferencesParticipantsMethods.listConferencesParticipantsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

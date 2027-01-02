@@ -9,7 +9,7 @@ import Foundation
 
 public enum RecordingsTranscriptionsMethods {}
 
-extension RecordingsTranscriptionsMethods {
+public extension RecordingsTranscriptionsMethods {
     /// Retrieves a transcription created from a recording. Use the account, recording, and transcription SIDs to
     /// identify it, then inspect its status and transcription text when available.
     ///
@@ -22,7 +22,7 @@ extension RecordingsTranscriptionsMethods {
     ///     the transcription to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the Transcription
     ///     resource to fetch.
-    public static func fetchRecordingsTranscriptions(
+    static func fetchRecordingsTranscriptions(
         config: ClientConfig,
         accountSid: String,
         recordingSid: String,
@@ -47,7 +47,7 @@ extension RecordingsTranscriptionsMethods {
                 sdkPathParameter("RecordingSid", recordingSid),
                 "/Transcriptions/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

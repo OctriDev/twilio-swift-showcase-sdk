@@ -26,13 +26,13 @@ public struct ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFreeCapab
     }
 }
 
-extension ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFreeCapabilities {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFreeCapabilities {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mms = try container.sdkDecodeIfPresent(.mms)
-        self.sms = try container.sdkDecodeIfPresent(.sms)
-        self.voice = try container.sdkDecodeIfPresent(.voice)
-        self.fax = try container.sdkDecodeIfPresent(.fax)
+        mms = try container.sdkDecodeIfPresent(.mms)
+        sms = try container.sdkDecodeIfPresent(.sms)
+        voice = try container.sdkDecodeIfPresent(.voice)
+        fax = try container.sdkDecodeIfPresent(.fax)
     }
 }
 
@@ -231,43 +231,43 @@ public struct ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree: Cod
     }
 }
 
-extension ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.addressSid = try container.sdkDecodeIfPresent(.addressSid)
-        self.addressRequirements = try container.sdkDecodeIfPresent(.addressRequirements)
-        self.apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
-        self.beta = try container.sdkDecodeIfPresent(.beta)
-        self.capabilities = try container.sdkDecodeIfPresent(.capabilities)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
-        self.identitySid = try container.sdkDecodeIfPresent(.identitySid)
-        self.phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
-        self.origin = try container.sdkDecodeIfPresent(.origin)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.smsApplicationSid = try container.sdkDecodeIfPresent(.smsApplicationSid)
-        self.smsFallbackMethod = try container.sdkDecodeIfPresent(.smsFallbackMethod)
-        self.smsFallbackUrl = try container.sdkDecodeIfPresent(.smsFallbackUrl)
-        self.smsMethod = try container.sdkDecodeIfPresent(.smsMethod)
-        self.smsUrl = try container.sdkDecodeIfPresent(.smsUrl)
-        self.statusCallback = try container.sdkDecodeIfPresent(.statusCallback)
-        self.statusCallbackMethod = try container.sdkDecodeIfPresent(.statusCallbackMethod)
-        self.trunkSid = try container.sdkDecodeIfPresent(.trunkSid)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.voiceReceiveMode = try container.sdkDecodeIfPresent(.voiceReceiveMode)
-        self.voiceApplicationSid = try container.sdkDecodeIfPresent(.voiceApplicationSid)
-        self.voiceCallerIdLookup = try container.sdkDecodeIfPresent(.voiceCallerIdLookup)
-        self.voiceFallbackMethod = try container.sdkDecodeIfPresent(.voiceFallbackMethod)
-        self.voiceFallbackUrl = try container.sdkDecodeIfPresent(.voiceFallbackUrl)
-        self.voiceMethod = try container.sdkDecodeIfPresent(.voiceMethod)
-        self.voiceUrl = try container.sdkDecodeIfPresent(.voiceUrl)
-        self.emergencyStatus = try container.sdkDecodeIfPresent(.emergencyStatus)
-        self.emergencyAddressSid = try container.sdkDecodeIfPresent(.emergencyAddressSid)
-        self.emergencyAddressStatus = try container.sdkDecodeIfPresent(.emergencyAddressStatus)
-        self.bundleSid = try container.sdkDecodeIfPresent(.bundleSid)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        addressSid = try container.sdkDecodeIfPresent(.addressSid)
+        addressRequirements = try container.sdkDecodeIfPresent(.addressRequirements)
+        apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
+        beta = try container.sdkDecodeIfPresent(.beta)
+        capabilities = try container.sdkDecodeIfPresent(.capabilities)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
+        identitySid = try container.sdkDecodeIfPresent(.identitySid)
+        phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
+        origin = try container.sdkDecodeIfPresent(.origin)
+        sid = try container.sdkDecodeIfPresent(.sid)
+        smsApplicationSid = try container.sdkDecodeIfPresent(.smsApplicationSid)
+        smsFallbackMethod = try container.sdkDecodeIfPresent(.smsFallbackMethod)
+        smsFallbackUrl = try container.sdkDecodeIfPresent(.smsFallbackUrl)
+        smsMethod = try container.sdkDecodeIfPresent(.smsMethod)
+        smsUrl = try container.sdkDecodeIfPresent(.smsUrl)
+        statusCallback = try container.sdkDecodeIfPresent(.statusCallback)
+        statusCallbackMethod = try container.sdkDecodeIfPresent(.statusCallbackMethod)
+        trunkSid = try container.sdkDecodeIfPresent(.trunkSid)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        voiceReceiveMode = try container.sdkDecodeIfPresent(.voiceReceiveMode)
+        voiceApplicationSid = try container.sdkDecodeIfPresent(.voiceApplicationSid)
+        voiceCallerIdLookup = try container.sdkDecodeIfPresent(.voiceCallerIdLookup)
+        voiceFallbackMethod = try container.sdkDecodeIfPresent(.voiceFallbackMethod)
+        voiceFallbackUrl = try container.sdkDecodeIfPresent(.voiceFallbackUrl)
+        voiceMethod = try container.sdkDecodeIfPresent(.voiceMethod)
+        voiceUrl = try container.sdkDecodeIfPresent(.voiceUrl)
+        emergencyStatus = try container.sdkDecodeIfPresent(.emergencyStatus)
+        emergencyAddressSid = try container.sdkDecodeIfPresent(.emergencyAddressSid)
+        emergencyAddressStatus = try container.sdkDecodeIfPresent(.emergencyAddressStatus)
+        bundleSid = try container.sdkDecodeIfPresent(.bundleSid)
+        status = try container.sdkDecodeIfPresent(.status)
         try sdkValidateConstraintsFromAccountSid()
         try sdkValidateConstraintsFromEmergencyAddressSid()
     }
@@ -275,47 +275,47 @@ extension ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree {
 
 extension ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree {
     func sdkValidateConstraintsFromAccountSid() throws {
-        if let value = self.accountSid {
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.addressSid {
+        if let value = addressSid {
             try validateLength("address_sid", value, min: 34, max: 34)
             try sdkValidatePattern("address_sid", value, #"^AD[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.identitySid {
+        if let value = identitySid {
             try validateLength("identity_sid", value, min: 34, max: 34)
             try sdkValidatePattern("identity_sid", value, #"^RI[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.sid {
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^PN[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.smsApplicationSid {
+        if let value = smsApplicationSid {
             try validateLength("sms_application_sid", value, min: 34, max: 34)
             try sdkValidatePattern("sms_application_sid", value, #"^AP[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.smsFallbackUrl {
+        if let value = smsFallbackUrl {
             try sdkValidateUri("sms_fallback_url", value)
         }
-        if let value = self.smsUrl {
+        if let value = smsUrl {
             try sdkValidateUri("sms_url", value)
         }
-        if let value = self.statusCallback {
+        if let value = statusCallback {
             try sdkValidateUri("status_callback", value)
         }
-        if let value = self.trunkSid {
+        if let value = trunkSid {
             try validateLength("trunk_sid", value, min: 34, max: 34)
             try sdkValidatePattern("trunk_sid", value, #"^TK[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.voiceApplicationSid {
+        if let value = voiceApplicationSid {
             try validateLength("voice_application_sid", value, min: 34, max: 34)
             try sdkValidatePattern("voice_application_sid", value, #"^AP[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.voiceFallbackUrl {
+        if let value = voiceFallbackUrl {
             try sdkValidateUri("voice_fallback_url", value)
         }
-        if let value = self.voiceUrl {
+        if let value = voiceUrl {
             try sdkValidateUri("voice_url", value)
         }
     }
@@ -323,11 +323,11 @@ extension ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree {
 
 extension ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree {
     func sdkValidateConstraintsFromEmergencyAddressSid() throws {
-        if let value = self.emergencyAddressSid {
+        if let value = emergencyAddressSid {
             try validateLength("emergency_address_sid", value, min: 34, max: 34)
             try sdkValidatePattern("emergency_address_sid", value, #"^AD[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.bundleSid {
+        if let value = bundleSid {
             try validateLength("bundle_sid", value, min: 34, max: 34)
             try sdkValidatePattern("bundle_sid", value, #"^BU[0-9a-fA-F]{32}$"#)
         }

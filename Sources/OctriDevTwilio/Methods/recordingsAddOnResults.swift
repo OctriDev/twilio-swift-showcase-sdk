@@ -9,7 +9,7 @@ import Foundation
 
 public enum RecordingsAddOnResultsMethods {}
 
-extension RecordingsAddOnResultsMethods {
+public extension RecordingsAddOnResultsMethods {
     /// Retrieves an AddOnResult belonging to a recording. Use the account, recording, and result SIDs to identify the
     /// resource and inspect its status, timestamps, and related resource URIs.
     ///
@@ -23,7 +23,7 @@ extension RecordingsAddOnResultsMethods {
     ///     belongs.
     ///   - sid: The Twilio-provided string that uniquely identifies the Recording
     ///     AddOnResult resource to fetch.
-    public static func fetchRecordingsAddOnResults(
+    static func fetchRecordingsAddOnResults(
         config: ClientConfig,
         accountSid: String,
         referenceSid: String,
@@ -48,7 +48,7 @@ extension RecordingsAddOnResultsMethods {
                 sdkPathParameter("ReferenceSid", referenceSid),
                 "/AddOnResults/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

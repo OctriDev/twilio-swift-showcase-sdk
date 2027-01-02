@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipCredentialListsCredentialsMethods {
+public extension SipCredentialListsCredentialsMethods {
     /// Updates the password for a credential in a specified credential list. Provide the account, credential list, and
     /// credential identifiers, then send the new password in the request body. The password must be at least 12
     /// characters and contain at least one digit and mixed case.
@@ -23,7 +23,7 @@ extension SipCredentialListsCredentialsMethods {
     ///   - password: The password that the username will use when authenticating SIP
     ///     requests. The password must be a minimum of 12 characters, contain at least
     ///     1 digit, and have mixed case. (eg `IWasAtSignal2018`)
-    public static func updateSipCredentialListsCredentials(
+    static func updateSipCredentialListsCredentials(
         config: ClientConfig,
         accountSid: String,
         credentialListSid: String,
@@ -51,7 +51,7 @@ extension SipCredentialListsCredentialsMethods {
                 sdkPathParameter("CredentialListSid", credentialListSid),
                 "/Credentials/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -69,6 +69,6 @@ struct UpdateSipCredentialListsCredentialsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.password, forKey: SdkCodingKey("Password"))
+        try keyedContainer.encodeIfPresent(password, forKey: SdkCodingKey("Password"))
     }
 }

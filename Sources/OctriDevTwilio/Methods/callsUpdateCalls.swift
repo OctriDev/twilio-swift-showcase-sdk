@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CallsMethods {
-    public struct UpdateCallsOptions: Codable, Sendable {
+public extension CallsMethods {
+    struct UpdateCallsOptions: Codable, Sendable {
         public var accountSid: String
         public var sid: String
         public var url: String?
@@ -86,7 +86,7 @@ extension CallsMethods {
     ///     Twiml from url. Twiml and url parameters are mutually exclusive
     ///   - timeLimit: The maximum duration of the call in seconds. Constraints depend
     ///     on account and configuration.
-    public static func updateCalls(
+    static func updateCalls(
         config: ClientConfig,
         options: UpdateCallsOptions,
         requestOptions: RequestOptions? = nil
@@ -118,7 +118,7 @@ extension CallsMethods {
                 sdkPathParameter("AccountSid", options.accountSid),
                 "/Calls/",
                 sdkPathParameter("Sid", options.sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -177,26 +177,26 @@ struct UpdateCallsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.url, forKey: SdkCodingKey("Url"))
-        try keyedContainer.encodeIfPresent(self.method, forKey: SdkCodingKey("Method"))
-        try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("Status"))
-        try keyedContainer.encodeIfPresent(self.fallbackUrl, forKey: SdkCodingKey("FallbackUrl"))
-        try keyedContainer.encodeIfPresent(self.fallbackMethod, forKey: SdkCodingKey("FallbackMethod"))
-        try keyedContainer.encodeIfPresent(self.statusCallback, forKey: SdkCodingKey("StatusCallback"))
-        try keyedContainer.encodeIfPresent(self.statusCallbackMethod, forKey: SdkCodingKey("StatusCallbackMethod"))
-        try keyedContainer.encodeIfPresent(self.twiml, forKey: SdkCodingKey("Twiml"))
-        try keyedContainer.encodeIfPresent(self.timeLimit, forKey: SdkCodingKey("TimeLimit"))
+        try keyedContainer.encodeIfPresent(url, forKey: SdkCodingKey("Url"))
+        try keyedContainer.encodeIfPresent(method, forKey: SdkCodingKey("Method"))
+        try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("Status"))
+        try keyedContainer.encodeIfPresent(fallbackUrl, forKey: SdkCodingKey("FallbackUrl"))
+        try keyedContainer.encodeIfPresent(fallbackMethod, forKey: SdkCodingKey("FallbackMethod"))
+        try keyedContainer.encodeIfPresent(statusCallback, forKey: SdkCodingKey("StatusCallback"))
+        try keyedContainer.encodeIfPresent(statusCallbackMethod, forKey: SdkCodingKey("StatusCallbackMethod"))
+        try keyedContainer.encodeIfPresent(twiml, forKey: SdkCodingKey("Twiml"))
+        try keyedContainer.encodeIfPresent(timeLimit, forKey: SdkCodingKey("TimeLimit"))
     }
 
     init(options: CallsMethods.UpdateCallsOptions) {
-        self.url = options.url
-        self.method = options.method
-        self.status = options.status
-        self.fallbackUrl = options.fallbackUrl
-        self.fallbackMethod = options.fallbackMethod
-        self.statusCallback = options.statusCallback
-        self.statusCallbackMethod = options.statusCallbackMethod
-        self.twiml = options.twiml
-        self.timeLimit = options.timeLimit
+        url = options.url
+        method = options.method
+        status = options.status
+        fallbackUrl = options.fallbackUrl
+        fallbackMethod = options.fallbackMethod
+        statusCallback = options.statusCallback
+        statusCallbackMethod = options.statusCallbackMethod
+        twiml = options.twiml
+        timeLimit = options.timeLimit
     }
 }

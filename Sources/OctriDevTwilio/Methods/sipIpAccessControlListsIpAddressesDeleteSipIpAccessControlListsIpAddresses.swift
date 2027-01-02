@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipIpAccessControlListsIpAddressesMethods {
+public extension SipIpAccessControlListsIpAddressesMethods {
     /// Deletes an IP address entry from a SIP IP access control list. Identify the account, list, and address resource
     /// using their SIDs.
     ///
@@ -21,7 +21,7 @@ extension SipIpAccessControlListsIpAddressesMethods {
     ///     IpAddress resources to delete.
     ///   - sid: A 34 character string that uniquely identifies the resource to
     ///     delete.
-    public static func deleteSipIpAccessControlListsIpAddresses(
+    static func deleteSipIpAccessControlListsIpAddresses(
         config: ClientConfig,
         accountSid: String,
         ipAccessControlListSid: String,
@@ -46,7 +46,7 @@ extension SipIpAccessControlListsIpAddressesMethods {
                 sdkPathParameter("IpAccessControlListSid", ipAccessControlListSid),
                 "/IpAddresses/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

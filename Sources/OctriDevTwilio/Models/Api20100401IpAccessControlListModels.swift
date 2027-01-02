@@ -57,21 +57,21 @@ public struct ApiV2010AccountSipSipIpAccessControlList: Codable, Sendable, SdkRe
     }
 }
 
-extension ApiV2010AccountSipSipIpAccessControlList {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountSipSipIpAccessControlList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        if let value = self.sid {
+        sid = try container.sdkDecodeIfPresent(.sid)
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^AL[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.accountSid {
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }

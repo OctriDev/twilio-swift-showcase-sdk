@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createCallsUserDefinedMessages")
         let actual = try await client.calls.userDefinedMessages.create(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    content: "{\"key\":\"value\"}",
-                    idempotencyKey: "1"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            content: "{\"key\":\"value\"}",
+            idempotencyKey: "1"
+        )
         try example.expect(actual)
     }
 }

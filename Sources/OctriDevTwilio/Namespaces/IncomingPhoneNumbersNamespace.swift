@@ -24,7 +24,7 @@ public final class IncomingPhoneNumbersNamespace: Sendable {
         options: IncomingPhoneNumbersMethods.UpdateIncomingPhoneNumbersOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountIncomingPhoneNumber {
-        return try await IncomingPhoneNumbersMethods.updateIncomingPhoneNumbers(
+        try await IncomingPhoneNumbersMethods.updateIncomingPhoneNumbers(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -40,7 +40,7 @@ public final class IncomingPhoneNumbersNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountIncomingPhoneNumber {
-        return try await IncomingPhoneNumbersMethods.fetchIncomingPhoneNumbers(
+        try await IncomingPhoneNumbersMethods.fetchIncomingPhoneNumbers(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -55,7 +55,7 @@ public final class IncomingPhoneNumbersNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await IncomingPhoneNumbersMethods.deleteIncomingPhoneNumbers(
+        try await IncomingPhoneNumbersMethods.deleteIncomingPhoneNumbers(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -71,7 +71,7 @@ public final class IncomingPhoneNumbersNamespace: Sendable {
         options: IncomingPhoneNumbersMethods.ListIncomingPhoneNumbersOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListIncomingPhoneNumbersResponse {
-        return try await IncomingPhoneNumbersMethods.listIncomingPhoneNumbers(
+        try await IncomingPhoneNumbersMethods.listIncomingPhoneNumbers(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -86,7 +86,7 @@ public final class IncomingPhoneNumbersNamespace: Sendable {
         options: IncomingPhoneNumbersMethods.ListIncomingPhoneNumbersOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountIncomingPhoneNumber, Swift.Error> {
-        return IncomingPhoneNumbersMethods.listIncomingPhoneNumbersPaginated(
+        IncomingPhoneNumbersMethods.listIncomingPhoneNumbersPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -101,7 +101,7 @@ public final class IncomingPhoneNumbersNamespace: Sendable {
         options: IncomingPhoneNumbersMethods.CreateIncomingPhoneNumbersOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountIncomingPhoneNumber {
-        return try await IncomingPhoneNumbersMethods.createIncomingPhoneNumbers(
+        try await IncomingPhoneNumbersMethods.createIncomingPhoneNumbers(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -114,7 +114,7 @@ public final class IncomingPhoneNumbersNamespace: Sendable {
         options: IncomingPhoneNumbersMethods.ListIncomingPhoneNumbersLocalOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListIncomingPhoneNumbersLocalResponse {
-        return try await IncomingPhoneNumbersMethods.listIncomingPhoneNumbersLocal(
+        try await IncomingPhoneNumbersMethods.listIncomingPhoneNumbersLocal(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -127,7 +127,7 @@ public final class IncomingPhoneNumbersNamespace: Sendable {
         options: IncomingPhoneNumbersMethods.ListIncomingPhoneNumbersLocalOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal, Swift.Error> {
-        return IncomingPhoneNumbersMethods.listIncomingPhoneNumbersLocalPaginated(
+        IncomingPhoneNumbersMethods.listIncomingPhoneNumbersLocalPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -135,15 +135,15 @@ public final class IncomingPhoneNumbersNamespace: Sendable {
     }
 }
 
-extension IncomingPhoneNumbersNamespace {
+public extension IncomingPhoneNumbersNamespace {
     /// Creates a local incoming phone number for an account. Supply `PhoneNumber` in E.164 format and configure
     /// optional voice, SMS, and callback settings as needed. The response includes the created phone number resource
     /// and its SID.
-    public func createLocal(
+    func createLocal(
         options: IncomingPhoneNumbersMethods.CreateIncomingPhoneNumbersLocalOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal {
-        return try await IncomingPhoneNumbersMethods.createIncomingPhoneNumbersLocal(
+        try await IncomingPhoneNumbersMethods.createIncomingPhoneNumbersLocal(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -152,11 +152,11 @@ extension IncomingPhoneNumbersNamespace {
 
     /// Lists mobile incoming phone numbers available to an account. Use the filters to narrow results by name, phone
     /// number, or origin, and the paging parameters to select a page of results.
-    public func listMobile(
+    func listMobile(
         options: IncomingPhoneNumbersMethods.ListIncomingPhoneNumbersMobileOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListIncomingPhoneNumbersMobileResponse {
-        return try await IncomingPhoneNumbersMethods.listIncomingPhoneNumbersMobile(
+        try await IncomingPhoneNumbersMethods.listIncomingPhoneNumbersMobile(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -165,11 +165,11 @@ extension IncomingPhoneNumbersNamespace {
 
     /// Lists mobile incoming phone numbers available to an account. Use the filters to narrow results by name, phone
     /// number, or origin, and the paging parameters to select a page of results.
-    public func listMobilePaginated(
+    func listMobilePaginated(
         options: IncomingPhoneNumbersMethods.ListIncomingPhoneNumbersMobileOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile, Swift.Error> {
-        return IncomingPhoneNumbersMethods.listIncomingPhoneNumbersMobilePaginated(
+        IncomingPhoneNumbersMethods.listIncomingPhoneNumbersMobilePaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -179,11 +179,11 @@ extension IncomingPhoneNumbersNamespace {
     /// Creates a mobile incoming phone number for an account. Supply `PhoneNumber` in E.164 format and configure
     /// optional voice, SMS, and callback settings as needed. The response includes the created phone number resource
     /// and its SID.
-    public func createMobile(
+    func createMobile(
         options: IncomingPhoneNumbersMethods.CreateIncomingPhoneNumbersMobileOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile {
-        return try await IncomingPhoneNumbersMethods.createIncomingPhoneNumbersMobile(
+        try await IncomingPhoneNumbersMethods.createIncomingPhoneNumbersMobile(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -192,11 +192,11 @@ extension IncomingPhoneNumbersNamespace {
 
     /// Lists toll-free incoming phone numbers available to an account. Use the filters to narrow results by name, phone
     /// number, or origin, and the paging parameters to select a page of results.
-    public func listTollFree(
+    func listTollFree(
         options: IncomingPhoneNumbersMethods.ListIncomingPhoneNumbersTollFreeOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListIncomingPhoneNumbersTollFreeResponse {
-        return try await IncomingPhoneNumbersMethods.listIncomingPhoneNumbersTollFree(
+        try await IncomingPhoneNumbersMethods.listIncomingPhoneNumbersTollFree(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -205,11 +205,11 @@ extension IncomingPhoneNumbersNamespace {
 
     /// Lists toll-free incoming phone numbers available to an account. Use the filters to narrow results by name, phone
     /// number, or origin, and the paging parameters to select a page of results.
-    public func listTollFreePaginated(
+    func listTollFreePaginated(
         options: IncomingPhoneNumbersMethods.ListIncomingPhoneNumbersTollFreeOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree, Swift.Error> {
-        return IncomingPhoneNumbersMethods.listIncomingPhoneNumbersTollFreePaginated(
+        IncomingPhoneNumbersMethods.listIncomingPhoneNumbersTollFreePaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -219,11 +219,11 @@ extension IncomingPhoneNumbersNamespace {
     /// Creates a toll-free incoming phone number for an account. Supply `PhoneNumber` in E.164 format and configure
     /// optional voice, SMS, and callback settings as needed. The response includes the created phone number resource
     /// and its SID.
-    public func createTollFree(
+    func createTollFree(
         options: IncomingPhoneNumbersMethods.CreateIncomingPhoneNumbersTollFreeOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree {
-        return try await IncomingPhoneNumbersMethods.createIncomingPhoneNumbersTollFree(
+        try await IncomingPhoneNumbersMethods.createIncomingPhoneNumbersTollFree(
             config: config,
             options: options,
             requestOptions: requestOptions

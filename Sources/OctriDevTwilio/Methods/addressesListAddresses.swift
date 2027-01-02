@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AddressesMethods {
-    public struct ListAddressesOptions: Codable, Sendable {
+public extension AddressesMethods {
+    struct ListAddressesOptions: Codable, Sendable {
         public var accountSid: String
         public var customerName: String?
         public var friendlyName: String?
@@ -55,7 +55,7 @@ extension AddressesMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listAddresses(
+    static func listAddresses(
         config: ClientConfig,
         options: ListAddressesOptions,
         requestOptions: RequestOptions? = nil
@@ -83,7 +83,8 @@ extension AddressesMethods {
                 SdkQueryParameter("PageSize", value: options.pageSize),
                 SdkQueryParameter("Page", value: options.page),
                 SdkQueryParameter("PageToken", value: options.pageToken),
-            ], decoder: .json, operationId: "listAddresses", options: requestOptions)
+            ], decoder: .json, operationId: "listAddresses", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -103,7 +104,7 @@ extension AddressesMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listAddressesPaginated(
+    static func listAddressesPaginated(
         config: ClientConfig,
         options: ListAddressesOptions,
         requestOptions: RequestOptions? = nil
@@ -111,18 +112,18 @@ extension AddressesMethods {
         sdkItems(listAddressesPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ListAddressesPage: Sendable {
+    struct ListAddressesPage: Sendable {
         public let data: ListAddressesResponse
         public let items: [ApiV2010AccountAddress]
         public let hasMore: Bool
     }
 
-    public static func listAddressesPages(
+    static func listAddressesPages(
         config: ClientConfig,
         options: ListAddressesOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListAddressesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListAddressesResponse> = try await withRawResponse {
                 try await listAddresses(config: config, options: options, requestOptions: requestOptions)
             }
@@ -131,8 +132,12 @@ extension AddressesMethods {
                 let pageItems = (pageResponse.addresses ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListAddressesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

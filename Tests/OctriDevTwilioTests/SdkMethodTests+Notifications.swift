@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("fetchNotifications")
         let actual = try await client.notifications.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "NOaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "NOaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -20,17 +20,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listNotifications")
         let actual = try await client.notifications.list(
-                    options: NotificationsMethods.ListNotificationsOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        log: 1,
-                        messageDate: "2008-01-02",
-                        messageDate2: "2024-01-01",
-                        messageDate3: "2024-01-01",
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: NotificationsMethods.ListNotificationsOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                log: 1,
+                messageDate: "2008-01-02",
+                messageDate2: "2024-01-01",
+                messageDate3: "2024-01-01",
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 }

@@ -87,34 +87,34 @@ public struct ApiV2010AccountConnectApp: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiV2010AccountConnectApp {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountConnectApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.authorizeRedirectUrl = try container.sdkDecodeIfPresent(.authorizeRedirectUrl)
-        self.companyName = try container.sdkDecodeIfPresent(.companyName)
-        self.deauthorizeCallbackMethod = try container.sdkDecodeIfPresent(.deauthorizeCallbackMethod)
-        self.deauthorizeCallbackUrl = try container.sdkDecodeIfPresent(.deauthorizeCallbackUrl)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
-        self.homepageUrl = try container.sdkDecodeIfPresent(.homepageUrl)
-        self.permissions = try container.sdkDecodeIfPresent(.permissions)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        if let value = self.accountSid {
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        authorizeRedirectUrl = try container.sdkDecodeIfPresent(.authorizeRedirectUrl)
+        companyName = try container.sdkDecodeIfPresent(.companyName)
+        deauthorizeCallbackMethod = try container.sdkDecodeIfPresent(.deauthorizeCallbackMethod)
+        deauthorizeCallbackUrl = try container.sdkDecodeIfPresent(.deauthorizeCallbackUrl)
+        description = try container.sdkDecodeIfPresent(.description)
+        friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
+        homepageUrl = try container.sdkDecodeIfPresent(.homepageUrl)
+        permissions = try container.sdkDecodeIfPresent(.permissions)
+        sid = try container.sdkDecodeIfPresent(.sid)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.authorizeRedirectUrl {
+        if let value = authorizeRedirectUrl {
             try sdkValidateUri("authorize_redirect_url", value)
         }
-        if let value = self.deauthorizeCallbackUrl {
+        if let value = deauthorizeCallbackUrl {
             try sdkValidateUri("deauthorize_callback_url", value)
         }
-        if let value = self.homepageUrl {
+        if let value = homepageUrl {
             try sdkValidateUri("homepage_url", value)
         }
-        if let value = self.sid {
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^CN[0-9a-fA-F]{32}$"#)
         }

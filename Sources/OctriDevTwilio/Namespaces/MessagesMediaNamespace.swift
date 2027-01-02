@@ -24,7 +24,7 @@ public final class MessagesMediaNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MessagesMediaMethods.deleteMessagesMedia(
+        try await MessagesMediaMethods.deleteMessagesMedia(
             config: config,
             accountSid: accountSid,
             messageSid: messageSid,
@@ -43,7 +43,7 @@ public final class MessagesMediaNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountMessageMedia {
-        return try await MessagesMediaMethods.fetchMessagesMedia(
+        try await MessagesMediaMethods.fetchMessagesMedia(
             config: config,
             accountSid: accountSid,
             messageSid: messageSid,
@@ -60,7 +60,7 @@ public final class MessagesMediaNamespace: Sendable {
         options: MessagesMediaMethods.ListMessagesMediaOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListMessagesMediaResponse {
-        return try await MessagesMediaMethods.listMessagesMedia(
+        try await MessagesMediaMethods.listMessagesMedia(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -75,7 +75,7 @@ public final class MessagesMediaNamespace: Sendable {
         options: MessagesMediaMethods.ListMessagesMediaOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountMessageMedia, Swift.Error> {
-        return MessagesMediaMethods.listMessagesMediaPaginated(
+        MessagesMediaMethods.listMessagesMediaPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

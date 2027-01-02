@@ -9,7 +9,7 @@ import Foundation
 
 public enum SipCredentialListsMethods {}
 
-extension SipCredentialListsMethods {
+public extension SipCredentialListsMethods {
     /// Retrieves a SIP credential list for the specified account. Provide the account identifier and credential list
     /// identifier to select the resource. The response includes the list's friendly name, subresource URIs, and other
     /// resource metadata.
@@ -20,7 +20,7 @@ extension SipCredentialListsMethods {
     ///   - accountSid: The unique id of the Account that is responsible for this
     ///     resource.
     ///   - sid: The credential list Sid that uniquely identifies this resource
-    public static func fetchSipCredentialLists(
+    static func fetchSipCredentialLists(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -39,7 +39,7 @@ extension SipCredentialListsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/SIP/CredentialLists/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,
@@ -61,7 +61,7 @@ extension SipCredentialListsMethods {
     ///   - sid: The credential list Sid that uniquely identifies this resource
     ///   - friendlyName: A human readable descriptive text for a CredentialList, up
     ///     to 64 characters long.
-    public static func updateSipCredentialLists(
+    static func updateSipCredentialLists(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -83,7 +83,7 @@ extension SipCredentialListsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/SIP/CredentialLists/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -101,6 +101,6 @@ struct UpdateSipCredentialListsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encode(friendlyName, forKey: SdkCodingKey("FriendlyName"))
     }
 }

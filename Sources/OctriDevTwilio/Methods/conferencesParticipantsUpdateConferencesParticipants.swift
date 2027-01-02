@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConferencesParticipantsMethods {
-    public struct UpdateConferencesParticipantsOptions: Codable, Sendable {
+public extension ConferencesParticipantsMethods {
+    struct UpdateConferencesParticipantsOptions: Codable, Sendable {
         public var accountSid: String
         public var conferenceSid: String
         public var callSid: String
@@ -114,7 +114,7 @@ extension ConferencesParticipantsMethods {
     ///   - callSidToCoach: The SID of the participant who is being `coached`. The
     ///     participant being coached is the only participant who can hear the
     ///     participant who is `coaching`.
-    public static func updateConferencesParticipants(
+    static func updateConferencesParticipants(
         config: ClientConfig,
         options: UpdateConferencesParticipantsOptions,
         requestOptions: RequestOptions? = nil
@@ -153,7 +153,7 @@ extension ConferencesParticipantsMethods {
                 sdkPathParameter("ConferenceSid", options.conferenceSid),
                 "/Participants/",
                 sdkPathParameter("CallSid", options.callSid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -213,32 +213,32 @@ struct UpdateConferencesParticipantsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.muted, forKey: SdkCodingKey("Muted"))
-        try keyedContainer.encodeIfPresent(self.hold, forKey: SdkCodingKey("Hold"))
-        try keyedContainer.encodeIfPresent(self.holdUrl, forKey: SdkCodingKey("HoldUrl"))
-        try keyedContainer.encodeIfPresent(self.holdMethod, forKey: SdkCodingKey("HoldMethod"))
-        try keyedContainer.encodeIfPresent(self.announceUrl, forKey: SdkCodingKey("AnnounceUrl"))
-        try keyedContainer.encodeIfPresent(self.announceMethod, forKey: SdkCodingKey("AnnounceMethod"))
-        try keyedContainer.encodeIfPresent(self.waitUrl, forKey: SdkCodingKey("WaitUrl"))
-        try keyedContainer.encodeIfPresent(self.waitMethod, forKey: SdkCodingKey("WaitMethod"))
-        try keyedContainer.encodeIfPresent(self.beepOnExit, forKey: SdkCodingKey("BeepOnExit"))
-        try keyedContainer.encodeIfPresent(self.endConferenceOnExit, forKey: SdkCodingKey("EndConferenceOnExit"))
-        try keyedContainer.encodeIfPresent(self.coaching, forKey: SdkCodingKey("Coaching"))
-        try keyedContainer.encodeIfPresent(self.callSidToCoach, forKey: SdkCodingKey("CallSidToCoach"))
+        try keyedContainer.encodeIfPresent(muted, forKey: SdkCodingKey("Muted"))
+        try keyedContainer.encodeIfPresent(hold, forKey: SdkCodingKey("Hold"))
+        try keyedContainer.encodeIfPresent(holdUrl, forKey: SdkCodingKey("HoldUrl"))
+        try keyedContainer.encodeIfPresent(holdMethod, forKey: SdkCodingKey("HoldMethod"))
+        try keyedContainer.encodeIfPresent(announceUrl, forKey: SdkCodingKey("AnnounceUrl"))
+        try keyedContainer.encodeIfPresent(announceMethod, forKey: SdkCodingKey("AnnounceMethod"))
+        try keyedContainer.encodeIfPresent(waitUrl, forKey: SdkCodingKey("WaitUrl"))
+        try keyedContainer.encodeIfPresent(waitMethod, forKey: SdkCodingKey("WaitMethod"))
+        try keyedContainer.encodeIfPresent(beepOnExit, forKey: SdkCodingKey("BeepOnExit"))
+        try keyedContainer.encodeIfPresent(endConferenceOnExit, forKey: SdkCodingKey("EndConferenceOnExit"))
+        try keyedContainer.encodeIfPresent(coaching, forKey: SdkCodingKey("Coaching"))
+        try keyedContainer.encodeIfPresent(callSidToCoach, forKey: SdkCodingKey("CallSidToCoach"))
     }
 
     init(options: ConferencesParticipantsMethods.UpdateConferencesParticipantsOptions) {
-        self.muted = options.muted
-        self.hold = options.hold
-        self.holdUrl = options.holdUrl
-        self.holdMethod = options.holdMethod
-        self.announceUrl = options.announceUrl
-        self.announceMethod = options.announceMethod
-        self.waitUrl = options.waitUrl
-        self.waitMethod = options.waitMethod
-        self.beepOnExit = options.beepOnExit
-        self.endConferenceOnExit = options.endConferenceOnExit
-        self.coaching = options.coaching
-        self.callSidToCoach = options.callSidToCoach
+        muted = options.muted
+        hold = options.hold
+        holdUrl = options.holdUrl
+        holdMethod = options.holdMethod
+        announceUrl = options.announceUrl
+        announceMethod = options.announceMethod
+        waitUrl = options.waitUrl
+        waitMethod = options.waitMethod
+        beepOnExit = options.beepOnExit
+        endConferenceOnExit = options.endConferenceOnExit
+        coaching = options.coaching
+        callSidToCoach = options.callSidToCoach
     }
 }

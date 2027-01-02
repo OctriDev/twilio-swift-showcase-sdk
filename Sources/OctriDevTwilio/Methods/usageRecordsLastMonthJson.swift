@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsageRecordsMethods {
-    public struct ListUsageRecordsLastMonthOptions: Codable, Sendable {
+public extension UsageRecordsMethods {
+    struct ListUsageRecordsLastMonthOptions: Codable, Sendable {
         public var accountSid: String
         public var category: String?
         public var startDate: String?
@@ -67,7 +67,7 @@ extension UsageRecordsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listUsageRecordsLastMonth(
+    static func listUsageRecordsLastMonth(
         config: ClientConfig,
         options: ListUsageRecordsLastMonthOptions,
         requestOptions: RequestOptions? = nil
@@ -96,7 +96,7 @@ extension UsageRecordsMethods {
             [
                 "/2010-04-01/Accounts/",
                 sdkPathParameter("AccountSid", options.accountSid),
-                "/Usage/Records/LastMonth.json"
+                "/Usage/Records/LastMonth.json",
             ].joined(),
             config: config,
             query: [
@@ -107,7 +107,8 @@ extension UsageRecordsMethods {
                 SdkQueryParameter("PageSize", value: options.pageSize),
                 SdkQueryParameter("Page", value: options.page),
                 SdkQueryParameter("PageToken", value: options.pageToken),
-            ], decoder: .json, operationId: "listUsageRecordsLastMonth", options: requestOptions)
+            ], decoder: .json, operationId: "listUsageRecordsLastMonth", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -139,7 +140,7 @@ extension UsageRecordsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listUsageRecordsLastMonthPaginated(
+    static func listUsageRecordsLastMonthPaginated(
         config: ClientConfig,
         options: ListUsageRecordsLastMonthOptions,
         requestOptions: RequestOptions? = nil
@@ -149,18 +150,18 @@ extension UsageRecordsMethods {
         ) { $0.items }
     }
 
-    public struct ListUsageRecordsLastMonthPage: Sendable {
+    struct ListUsageRecordsLastMonthPage: Sendable {
         public let data: ListUsageRecordsLastMonthResponse
         public let items: [ApiV2010AccountUsageUsageRecordUsageRecordLastMonth]
         public let hasMore: Bool
     }
 
-    public static func listUsageRecordsLastMonthPages(
+    static func listUsageRecordsLastMonthPages(
         config: ClientConfig,
         options: ListUsageRecordsLastMonthOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListUsageRecordsLastMonthPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListUsageRecordsLastMonthResponse> = try await withRawResponse {
                 try await listUsageRecordsLastMonth(config: config, options: options, requestOptions: requestOptions)
             }
@@ -171,8 +172,12 @@ extension UsageRecordsMethods {
                 pageContinuation.yield(
                     ListUsageRecordsLastMonthPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

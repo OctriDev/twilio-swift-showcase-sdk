@@ -20,11 +20,11 @@ public struct ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPa
     }
 }
 
-extension ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.redirectTo = try container.sdkDecodeIfPresent(.redirectTo)
-        if let value = self.redirectTo {
+        redirectTo = try container.sdkDecodeIfPresent(.redirectTo)
+        if let value = redirectTo {
             try sdkValidateUri("redirect_to", value)
         }
     }

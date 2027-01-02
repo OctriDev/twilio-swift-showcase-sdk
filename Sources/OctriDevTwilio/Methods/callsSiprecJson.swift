@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CallsSiprecMethods {
-    public struct CreateCallsSiprecOptions: Codable, Sendable {
+public extension CallsSiprecMethods {
+    struct CreateCallsSiprecOptions: Codable, Sendable {
         public var accountSid: String
         public var callSid: String
         public var name: String?
@@ -442,7 +442,7 @@ extension CallsSiprecMethods {
     ///   - parameter98Value: Parameter value
     ///   - parameter99Name: Parameter name
     ///   - parameter99Value: Parameter value
-    public static func createCallsSiprec(
+    static func createCallsSiprec(
         config: ClientConfig,
         options: CreateCallsSiprecOptions,
         requestOptions: RequestOptions? = nil
@@ -466,7 +466,7 @@ extension CallsSiprecMethods {
                 sdkPathParameter("AccountSid", options.accountSid),
                 "/Calls/",
                 sdkPathParameter("CallSid", options.callSid),
-                "/Siprec.json"
+                "/Siprec.json",
             ].joined(),
             config: config,
             body: requestBody,

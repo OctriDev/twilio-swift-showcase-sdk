@@ -9,7 +9,7 @@ import Foundation
 
 public enum CallsEventsMethods {}
 
-extension CallsEventsMethods {
+public extension CallsEventsMethods {
     /// Lists the events recorded for a specific call. Use `AccountSid` and `CallSid` to identify the account and call,
     /// and use the page parameters to navigate the results.
     ///
@@ -22,7 +22,7 @@ extension CallsEventsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listCallsEvents(
+    static func listCallsEvents(
         config: ClientConfig,
         accountSid: String,
         callSid: String,
@@ -37,11 +37,11 @@ extension CallsEventsMethods {
         try validateLength("CallSid", callSid, min: 34, max: 34)
         try sdkValidatePattern("CallSid", callSid, #"^CA[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -52,14 +52,15 @@ extension CallsEventsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Calls/",
                 sdkPathParameter("CallSid", callSid),
-                "/Events.json"
+                "/Events.json",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listCallsEvents", options: requestOptions)
+            ], decoder: .json, operationId: "listCallsEvents", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -75,7 +76,7 @@ extension CallsEventsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listCallsEventsPaginated(
+    static func listCallsEventsPaginated(
         config: ClientConfig,
         accountSid: String,
         callSid: String,
@@ -97,13 +98,13 @@ extension CallsEventsMethods {
         ) { $0.items }
     }
 
-    public struct ListCallsEventsPage: Sendable {
+    struct ListCallsEventsPage: Sendable {
         public let data: ListCallsEventsResponse
         public let items: [ApiV2010AccountCallCallEvent]
         public let hasMore: Bool
     }
 
-    public static func listCallsEventsPages(
+    static func listCallsEventsPages(
         config: ClientConfig,
         accountSid: String,
         callSid: String,
@@ -112,7 +113,7 @@ extension CallsEventsMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListCallsEventsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListCallsEventsResponse> = try await withRawResponse {
                 try await listCallsEvents(
                     config: config,
@@ -129,8 +130,12 @@ extension CallsEventsMethods {
                 let pageItems = (pageResponse.events ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListCallsEventsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

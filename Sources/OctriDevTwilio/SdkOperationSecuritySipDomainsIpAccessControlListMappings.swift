@@ -7,556 +7,556 @@ import Foundation
     import FoundationNetworking
 #endif
 
-internal func basicOperationSecuritySipDomainsIpAccessControlListMappings(_ operationId: String) -> [[String]]? {
+func basicOperationSecuritySipDomainsIpAccessControlListMappings(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createSipDomainsIpAccessControlListMappings":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "deleteSipDomainsIpAccessControlListMappings":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "fetchSipDomainsIpAccessControlListMappings":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listSipDomainsIpAccessControlListMappings":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecuritySipIpAccessControlLists(_ operationId: String) -> [[String]]? {
+func basicOperationSecuritySipIpAccessControlLists(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createSipIpAccessControlLists":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "deleteSipIpAccessControlLists":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "fetchSipIpAccessControlLists":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listSipIpAccessControlLists":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "updateSipIpAccessControlLists":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecuritySipIpAccessControlListsIpAddresses(_ operationId: String) -> [[String]]? {
+func basicOperationSecuritySipIpAccessControlListsIpAddresses(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createSipIpAccessControlListsIpAddresses":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "deleteSipIpAccessControlListsIpAddresses":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "fetchSipIpAccessControlListsIpAddresses":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listSipIpAccessControlListsIpAddresses":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "updateSipIpAccessControlListsIpAddresses":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityTokens(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityTokens(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createTokens":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityUsageTriggers(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityUsageTriggers(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createUsageTriggers":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "deleteUsageTriggers":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "fetchUsageTriggers":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listUsageTriggers":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "updateUsageTriggers":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityValidationRequests(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityValidationRequests(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createValidationRequests":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityConferencesRecordings(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityConferencesRecordings(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "deleteConferencesRecordings":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "fetchConferencesRecordings":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listConferencesRecordings":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "updateConferencesRecordings":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityConnectApps(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityConnectApps(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "deleteConnectApps":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "fetchConnectApps":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listConnectApps":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "updateConnectApps":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityMessagesMedia(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityMessagesMedia(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "deleteMessagesMedia":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "fetchMessagesMedia":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listMessagesMedia":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityOutgoingCallerIds(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityOutgoingCallerIds(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "deleteOutgoingCallerIds":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "fetchOutgoingCallerIds":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listOutgoingCallerIds":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "updateOutgoingCallerIds":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityRecordings(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityRecordings(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "deleteRecordings":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "fetchRecordings":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listRecordings":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityRecordingsAddOnResults(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityRecordingsAddOnResults(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "deleteRecordingsAddOnResults":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "fetchRecordingsAddOnResults":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listRecordingsAddOnResults":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityRecordingsAddOnResultsPayloads(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityRecordingsAddOnResultsPayloads(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "deleteRecordingsAddOnResultsPayloads":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "fetchRecordingsAddOnResultsPayloads":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "fetchRecordingsAddOnResultsPayloadsData":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listRecordingsAddOnResultsPayloads":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityRecordingsTranscriptions(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityRecordingsTranscriptions(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "deleteRecordingsTranscriptions":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "fetchRecordingsTranscriptions":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listRecordingsTranscriptions":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityTranscriptions(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityTranscriptions(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "deleteTranscriptions":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "fetchTranscriptions":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listTranscriptions":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityAuthorizedConnectApps(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityAuthorizedConnectApps(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "fetchAuthorizedConnectApps":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listAuthorizedConnectApps":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityAvailablePhoneNumbers(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityAvailablePhoneNumbers(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "fetchAvailablePhoneNumbers":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listAvailablePhoneNumbers":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listAvailablePhoneNumbersLocal":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listAvailablePhoneNumbersMachineToMachine":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listAvailablePhoneNumbersMobile":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listAvailablePhoneNumbersNational":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listAvailablePhoneNumbersSharedCost":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listAvailablePhoneNumbersTollFree":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listAvailablePhoneNumbersVoip":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityBalance(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityBalance(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "fetchBalance":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityCallsNotifications(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityCallsNotifications(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "fetchCallsNotifications":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listCallsNotifications":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityConferences(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityConferences(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "fetchConferences":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listConferences":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "updateConferences":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityIncomingPhoneNumbersAssignedAddOnsExtensions(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityIncomingPhoneNumbersAssignedAddOnsExtensions(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "fetchIncomingPhoneNumbersAssignedAddOnsExtensions":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listIncomingPhoneNumbersAssignedAddOnsExtensions":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityNotifications(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityNotifications(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "fetchNotifications":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listNotifications":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityQueuesMembers(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityQueuesMembers(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "fetchQueuesMembers":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listQueuesMembers":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "updateQueuesMembers":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityShortCodes(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityShortCodes(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "fetchShortCodes":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listShortCodes":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "updateShortCodes":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityAddressesDependentPhoneNumbers(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityAddressesDependentPhoneNumbers(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listAddressesDependentPhoneNumbers":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityCallsEvents(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityCallsEvents(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listCallsEvents":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurityUsageRecords(_ operationId: String) -> [[String]]? {
+func basicOperationSecurityUsageRecords(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listUsageRecords":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listUsageRecordsAllTime":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listUsageRecordsDaily":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listUsageRecordsLastMonth":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listUsageRecordsMonthly":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listUsageRecordsThisMonth":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listUsageRecordsToday":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listUsageRecordsYearly":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     case "listUsageRecordsYesterday":
-        return [
-            ["accountSid_authToken"]
+        [
+            ["accountSid_authToken"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func basicOperationSecurity(_ operationId: String) -> [[String]]? {
+func basicOperationSecurity(_ operationId: String) -> [[String]]? {
     let lookups: [(String) -> [[String]]?] = [
         basicOperationSecurityAccounts,
         basicOperationSecurityAddresses,
@@ -613,7 +613,9 @@ internal func basicOperationSecurity(_ operationId: String) -> [[String]]? {
         basicOperationSecurityUsageRecords,
     ]
     for lookup in lookups {
-        if let found = lookup(operationId) { return found }
+        if let found = lookup(operationId) {
+            return found
+        }
     }
     return nil
 }

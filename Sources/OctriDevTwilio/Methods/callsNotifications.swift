@@ -9,7 +9,7 @@ import Foundation
 
 public enum CallsNotificationsMethods {}
 
-extension CallsNotificationsMethods {
+public extension CallsNotificationsMethods {
     /// Retrieves a notification associated with a specific call. Use the account, call, and notification SIDs to
     /// identify the resource and inspect its error details, request, and response information.
     ///
@@ -21,7 +21,7 @@ extension CallsNotificationsMethods {
     ///     SID of the Call Notification resource to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the Call
     ///     Notification resource to fetch.
-    public static func fetchCallsNotifications(
+    static func fetchCallsNotifications(
         config: ClientConfig,
         accountSid: String,
         callSid: String,
@@ -46,7 +46,7 @@ extension CallsNotificationsMethods {
                 sdkPathParameter("CallSid", callSid),
                 "/Notifications/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

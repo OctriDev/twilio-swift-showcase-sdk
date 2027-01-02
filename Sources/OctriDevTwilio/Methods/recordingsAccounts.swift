@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RecordingsMethods {
-    public struct ListRecordingsOptions: Codable, Sendable {
+public extension RecordingsMethods {
+    struct ListRecordingsOptions: Codable, Sendable {
         public var accountSid: String
         public var dateCreated: Date?
         public var dateCreated2: Date?
@@ -83,7 +83,7 @@ extension RecordingsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listRecordings(
+    static func listRecordings(
         config: ClientConfig,
         options: ListRecordingsOptions,
         requestOptions: RequestOptions? = nil
@@ -135,7 +135,8 @@ extension RecordingsMethods {
                 SdkQueryParameter("PageSize", value: options.pageSize),
                 SdkQueryParameter("Page", value: options.page),
                 SdkQueryParameter("PageToken", value: options.pageToken),
-            ], decoder: .json, operationId: "listRecordings", options: requestOptions)
+            ], decoder: .json, operationId: "listRecordings", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -177,7 +178,7 @@ extension RecordingsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listRecordingsPaginated(
+    static func listRecordingsPaginated(
         config: ClientConfig,
         options: ListRecordingsOptions,
         requestOptions: RequestOptions? = nil
@@ -185,18 +186,18 @@ extension RecordingsMethods {
         sdkItems(listRecordingsPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ListRecordingsPage: Sendable {
+    struct ListRecordingsPage: Sendable {
         public let data: ListRecordingsResponse
         public let items: [ApiV2010AccountRecording]
         public let hasMore: Bool
     }
 
-    public static func listRecordingsPages(
+    static func listRecordingsPages(
         config: ClientConfig,
         options: ListRecordingsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListRecordingsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListRecordingsResponse> = try await withRawResponse {
                 try await listRecordings(config: config, options: options, requestOptions: requestOptions)
             }
@@ -205,8 +206,12 @@ extension RecordingsMethods {
                 let pageItems = (pageResponse.recordings ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListRecordingsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

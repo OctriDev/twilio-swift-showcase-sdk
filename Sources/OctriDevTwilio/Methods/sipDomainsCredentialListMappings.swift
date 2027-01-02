@@ -9,7 +9,7 @@ import Foundation
 
 public enum SipDomainsCredentialListMappingsMethods {}
 
-extension SipDomainsCredentialListMappingsMethods {
+public extension SipDomainsCredentialListMappingsMethods {
     /// Retrieves a credential list mapping for a SIP domain in an account. Use the account, domain, and mapping
     /// identifiers to select the resource; each identifier has a required 34-character format.
     ///
@@ -22,7 +22,7 @@ extension SipDomainsCredentialListMappingsMethods {
     ///   - domainSid: A 34 character string that uniquely identifies the SIP Domain
     ///     that includes the resource to fetch.
     ///   - sid: A 34 character string that uniquely identifies the resource to fetch.
-    public static func fetchSipDomainsCredentialListMappings(
+    static func fetchSipDomainsCredentialListMappings(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -47,7 +47,7 @@ extension SipDomainsCredentialListMappingsMethods {
                 sdkPathParameter("DomainSid", domainSid),
                 "/CredentialListMappings/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CallsRecordingsMethods {
+public extension CallsRecordingsMethods {
     /// Retrieves a specific recording associated with a call. Use the account, call, and recording SIDs to identify the
     /// recording and inspect its status, timing, and recording details.
     ///
@@ -21,7 +21,7 @@ extension CallsRecordingsMethods {
     ///     SID of the resource to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the Recording
     ///     resource to fetch.
-    public static func fetchCallsRecordings(
+    static func fetchCallsRecordings(
         config: ClientConfig,
         accountSid: String,
         callSid: String,
@@ -46,7 +46,7 @@ extension CallsRecordingsMethods {
                 sdkPathParameter("CallSid", callSid),
                 "/Recordings/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

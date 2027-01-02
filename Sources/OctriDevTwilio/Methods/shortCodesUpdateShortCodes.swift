@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ShortCodesMethods {
-    public struct UpdateShortCodesOptions: Codable, Sendable {
+public extension ShortCodesMethods {
+    struct UpdateShortCodesOptions: Codable, Sendable {
         public var accountSid: String
         public var sid: String
         public var friendlyName: String?
@@ -64,7 +64,7 @@ extension ShortCodesMethods {
     ///     retrieving or executing the TwiML from `sms_url`.
     ///   - smsFallbackMethod: The HTTP method that we should use to call the
     ///     `sms_fallback_url`. Can be: `GET` or `POST`.
-    public static func updateShortCodes(
+    static func updateShortCodes(
         config: ClientConfig,
         options: UpdateShortCodesOptions,
         requestOptions: RequestOptions? = nil
@@ -92,7 +92,7 @@ extension ShortCodesMethods {
                 sdkPathParameter("AccountSid", options.accountSid),
                 "/SMS/ShortCodes/",
                 sdkPathParameter("Sid", options.sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -135,20 +135,20 @@ struct UpdateShortCodesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
-        try keyedContainer.encodeIfPresent(self.apiVersion, forKey: SdkCodingKey("ApiVersion"))
-        try keyedContainer.encodeIfPresent(self.smsUrl, forKey: SdkCodingKey("SmsUrl"))
-        try keyedContainer.encodeIfPresent(self.smsMethod, forKey: SdkCodingKey("SmsMethod"))
-        try keyedContainer.encodeIfPresent(self.smsFallbackUrl, forKey: SdkCodingKey("SmsFallbackUrl"))
-        try keyedContainer.encodeIfPresent(self.smsFallbackMethod, forKey: SdkCodingKey("SmsFallbackMethod"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(apiVersion, forKey: SdkCodingKey("ApiVersion"))
+        try keyedContainer.encodeIfPresent(smsUrl, forKey: SdkCodingKey("SmsUrl"))
+        try keyedContainer.encodeIfPresent(smsMethod, forKey: SdkCodingKey("SmsMethod"))
+        try keyedContainer.encodeIfPresent(smsFallbackUrl, forKey: SdkCodingKey("SmsFallbackUrl"))
+        try keyedContainer.encodeIfPresent(smsFallbackMethod, forKey: SdkCodingKey("SmsFallbackMethod"))
     }
 
     init(options: ShortCodesMethods.UpdateShortCodesOptions) {
-        self.friendlyName = options.friendlyName
-        self.apiVersion = options.apiVersion
-        self.smsUrl = options.smsUrl
-        self.smsMethod = options.smsMethod
-        self.smsFallbackUrl = options.smsFallbackUrl
-        self.smsFallbackMethod = options.smsFallbackMethod
+        friendlyName = options.friendlyName
+        apiVersion = options.apiVersion
+        smsUrl = options.smsUrl
+        smsMethod = options.smsMethod
+        smsFallbackUrl = options.smsFallbackUrl
+        smsFallbackMethod = options.smsFallbackMethod
     }
 }

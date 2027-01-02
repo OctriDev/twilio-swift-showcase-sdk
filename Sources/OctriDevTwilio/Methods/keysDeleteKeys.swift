@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KeysMethods {
+public extension KeysMethods {
     /// Deletes a specific API Key from an account. Supply the account SID and the SID of the key you want to remove.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension KeysMethods {
     ///     resources to delete.
     ///   - sid: The Twilio-provided string that uniquely identifies the Key resource
     ///     to delete.
-    public static func deleteKeys(
+    static func deleteKeys(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -35,7 +35,7 @@ extension KeysMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Keys/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

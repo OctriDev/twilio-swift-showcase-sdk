@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RecordingsAddOnResultsPayloadsMethods {
+public extension RecordingsAddOnResultsPayloadsMethods {
     /// Delete a payload from the result along with all associated Data
     ///
     /// - Parameters:
@@ -20,7 +20,7 @@ extension RecordingsAddOnResultsPayloadsMethods {
     ///     belongs.
     ///   - sid: The Twilio-provided string that uniquely identifies the Recording
     ///     AddOnResult Payload resource to delete.
-    public static func deleteRecordingsAddOnResultsPayloads(
+    static func deleteRecordingsAddOnResultsPayloads(
         config: ClientConfig,
         accountSid: String,
         referenceSid: String,
@@ -51,7 +51,7 @@ extension RecordingsAddOnResultsPayloadsMethods {
                 sdkPathParameter("AddOnResultSid", addOnResultSid),
                 "/Payloads/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

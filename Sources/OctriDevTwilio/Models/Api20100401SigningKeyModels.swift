@@ -34,14 +34,14 @@ public struct ApiV2010AccountSigningKey: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiV2010AccountSigningKey {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountSigningKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        if let value = self.sid {
+        sid = try container.sdkDecodeIfPresent(.sid)
+        friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^SK[0-9a-fA-F]{32}$"#)
         }

@@ -28,13 +28,13 @@ public struct UpdateAccountsConflictError: Codable, Sendable {
     }
 }
 
-extension UpdateAccountsConflictError {
-    public init(from decoder: Decoder) throws {
+public extension UpdateAccountsConflictError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.moreInfo = try container.sdkDecodeIfPresent(.moreInfo)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeIfPresent(.message)
+        moreInfo = try container.sdkDecodeIfPresent(.moreInfo)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -109,24 +109,24 @@ public struct ApiV2010Account: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiV2010Account {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010Account {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.authToken = try container.sdkDecodeIfPresent(.authToken)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
-        self.ownerAccountSid = try container.sdkDecodeIfPresent(.ownerAccountSid)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        if let value = self.ownerAccountSid {
+        authToken = try container.sdkDecodeIfPresent(.authToken)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
+        ownerAccountSid = try container.sdkDecodeIfPresent(.ownerAccountSid)
+        sid = try container.sdkDecodeIfPresent(.sid)
+        status = try container.sdkDecodeIfPresent(.status)
+        subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
+        type = try container.sdkDecodeIfPresent(.type)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        if let value = ownerAccountSid {
             try validateLength("owner_account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("owner_account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.sid {
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }

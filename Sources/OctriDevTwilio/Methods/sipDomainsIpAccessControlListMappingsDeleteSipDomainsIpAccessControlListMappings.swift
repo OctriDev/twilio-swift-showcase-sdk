@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipDomainsIpAccessControlListMappingsMethods {
+public extension SipDomainsIpAccessControlListMappingsMethods {
     /// Deletes an IP access control list mapping from a SIP domain. Provide the account, domain, and mapping
     /// identifiers to select the mapping to remove. The response has no body.
     ///
@@ -19,7 +19,7 @@ extension SipDomainsIpAccessControlListMappingsMethods {
     ///   - domainSid: A 34 character string that uniquely identifies the SIP domain.
     ///   - sid: A 34 character string that uniquely identifies the resource to
     ///     delete.
-    public static func deleteSipDomainsIpAccessControlListMappings(
+    static func deleteSipDomainsIpAccessControlListMappings(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -44,7 +44,7 @@ extension SipDomainsIpAccessControlListMappingsMethods {
                 sdkPathParameter("DomainSid", domainSid),
                 "/IpAccessControlListMappings/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

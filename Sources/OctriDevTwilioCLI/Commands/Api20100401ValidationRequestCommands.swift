@@ -13,7 +13,7 @@ enum Api20100401ValidationRequestCommands: CommandGroup {
                 "--call-delay",
                 "--extension",
                 "--status-callback",
-                "--status-callback-method"
+                "--status-callback-method",
             ],
             run: runCreateValidationRequests
         ),

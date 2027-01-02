@@ -9,10 +9,10 @@ import Foundation
 
 public enum SigningKeysMethods {}
 
-extension SigningKeysMethods {
+public extension SigningKeysMethods {
     /// Retrieves a specific signing key from an account. Use `AccountSid` and `Sid` to identify the account and signing
     /// key; both identifiers must match their documented SID formats.
-    public static func fetchSigningKeys(
+    static func fetchSigningKeys(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -31,7 +31,7 @@ extension SigningKeysMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/SigningKeys/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,
@@ -43,7 +43,7 @@ extension SigningKeysMethods {
 
     /// Updates the friendly name of a signing key. Supply `FriendlyName` to change the name; omit it if you do not want
     /// to update that field.
-    public static func updateSigningKeys(
+    static func updateSigningKeys(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -65,7 +65,7 @@ extension SigningKeysMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/SigningKeys/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -79,7 +79,7 @@ extension SigningKeysMethods {
 
     /// Deletes a signing key from an account. Identify the account and signing key with their SIDs, using the
     /// documented prefixes and 32-character hexadecimal suffixes.
-    public static func deleteSigningKeys(
+    static func deleteSigningKeys(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -98,7 +98,7 @@ extension SigningKeysMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/SigningKeys/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -114,6 +114,6 @@ struct UpdateSigningKeysRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
     }
 }

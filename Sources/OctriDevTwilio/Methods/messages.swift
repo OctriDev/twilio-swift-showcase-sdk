@@ -9,7 +9,7 @@ import Foundation
 
 public enum MessagesMethods {}
 
-extension MessagesMethods {
+public extension MessagesMethods {
     /// Deletes a Message resource from an account. Supply the account SID and Message SID for the resource you want to
     /// remove. The operation does not return a response body.
     ///
@@ -20,7 +20,7 @@ extension MessagesMethods {
     ///     [Account](https://www.twilio.com/docs/iam/api/account) associated with the
     ///     Message resource
     ///   - sid: The SID of the Message resource you wish to delete
-    public static func deleteMessages(
+    static func deleteMessages(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -39,7 +39,7 @@ extension MessagesMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Messages/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -59,7 +59,7 @@ extension MessagesMethods {
     ///     [Account](https://www.twilio.com/docs/iam/api/account) associated with the
     ///     Message resource
     ///   - sid: The SID of the Message resource to be fetched
-    public static func fetchMessages(
+    static func fetchMessages(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -78,7 +78,7 @@ extension MessagesMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Messages/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

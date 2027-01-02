@@ -10,31 +10,31 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSipCredentialListsCredentials")
         let actual = try await client.sip.credentialLists.credentials.create(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    credentialListSid: "CLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    username: "username",
-                    password: "password"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            credentialListSid: "CLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            username: "username",
+            password: "password"
+        )
         try example.expect(actual)
     }
 
     func testDeleteSipCredentialListsCredentials() async throws {
         let client = try mockClient()
         _ = try await client.sip.credentialLists.credentials.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    credentialListSid: "CLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "CRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            credentialListSid: "CLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "CRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 
     func testFetchSipCredentialListsCredentials() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchSipCredentialListsCredentials")
         let actual = try await client.sip.credentialLists.credentials.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    credentialListSid: "CLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "CRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            credentialListSid: "CLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "CRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -42,12 +42,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listSipCredentialListsCredentials")
         let actual = try await client.sip.credentialLists.credentials.list(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    credentialListSid: "CLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            credentialListSid: "CLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 
@@ -55,11 +55,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateSipCredentialListsCredentials")
         let actual = try await client.sip.credentialLists.credentials.update(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    credentialListSid: "CLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "CRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    password: "password"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            credentialListSid: "CLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "CRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            password: "password"
+        )
         try example.expect(actual)
     }
 }

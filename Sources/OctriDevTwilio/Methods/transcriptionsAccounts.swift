@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TranscriptionsMethods {
+public extension TranscriptionsMethods {
     /// Lists transcription resources belonging to an account. Use the page parameters to retrieve results in pages,
     /// with `PageSize` controlling the number of resources returned per page.
     ///
@@ -21,7 +21,7 @@ extension TranscriptionsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listTranscriptions(
+    static func listTranscriptions(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -32,11 +32,11 @@ extension TranscriptionsMethods {
         try validateLength("AccountSid", accountSid, min: 34, max: 34)
         try sdkValidatePattern("AccountSid", accountSid, #"^AC[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -48,7 +48,8 @@ extension TranscriptionsMethods {
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listTranscriptions", options: requestOptions)
+            ], decoder: .json, operationId: "listTranscriptions", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -65,7 +66,7 @@ extension TranscriptionsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listTranscriptionsPaginated(
+    static func listTranscriptionsPaginated(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -85,13 +86,13 @@ extension TranscriptionsMethods {
         ) { $0.items }
     }
 
-    public struct ListTranscriptionsPage: Sendable {
+    struct ListTranscriptionsPage: Sendable {
         public let data: ListTranscriptionsResponse
         public let items: [ApiV2010AccountTranscription]
         public let hasMore: Bool
     }
 
-    public static func listTranscriptionsPages(
+    static func listTranscriptionsPages(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -99,7 +100,7 @@ extension TranscriptionsMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListTranscriptionsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListTranscriptionsResponse> = try await withRawResponse {
                 try await listTranscriptions(
                     config: config,
@@ -115,8 +116,12 @@ extension TranscriptionsMethods {
                 let pageItems = (pageResponse.transcriptions ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListTranscriptionsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CallsRecordingsMethods {
-    public struct CreateCallsRecordingsOptions: Codable, Sendable {
+public extension CallsRecordingsMethods {
+    struct CreateCallsRecordingsOptions: Codable, Sendable {
         public var accountSid: String
         public var callSid: String
         public var recordingStatusCallbackEvent: [String]?
@@ -81,7 +81,7 @@ extension CallsRecordingsMethods {
     ///     Twilio.
     ///   - recordingConfigurationId: The identifier of the configuration to be used
     ///     when creating and processing the recording
-    public static func createCallsRecordings(
+    static func createCallsRecordings(
         config: ClientConfig,
         options: CreateCallsRecordingsOptions,
         requestOptions: RequestOptions? = nil
@@ -105,7 +105,7 @@ extension CallsRecordingsMethods {
                 sdkPathParameter("AccountSid", options.accountSid),
                 "/Calls/",
                 sdkPathParameter("CallSid", options.callSid),
-                "/Recordings.json"
+                "/Recordings.json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -141,33 +141,33 @@ struct CreateCallsRecordingsRequestBody: Encodable {
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
         try keyedContainer.encodeIfPresent(
-            self.recordingStatusCallbackEvent,
+            recordingStatusCallbackEvent,
             forKey: SdkCodingKey("RecordingStatusCallbackEvent")
         )
         try keyedContainer.encodeIfPresent(
-            self.recordingStatusCallback,
+            recordingStatusCallback,
             forKey: SdkCodingKey("RecordingStatusCallback")
         )
         try keyedContainer.encodeIfPresent(
-            self.recordingStatusCallbackMethod,
+            recordingStatusCallbackMethod,
             forKey: SdkCodingKey("RecordingStatusCallbackMethod")
         )
-        try keyedContainer.encodeIfPresent(self.trim, forKey: SdkCodingKey("Trim"))
-        try keyedContainer.encodeIfPresent(self.recordingChannels, forKey: SdkCodingKey("RecordingChannels"))
-        try keyedContainer.encodeIfPresent(self.recordingTrack, forKey: SdkCodingKey("RecordingTrack"))
+        try keyedContainer.encodeIfPresent(trim, forKey: SdkCodingKey("Trim"))
+        try keyedContainer.encodeIfPresent(recordingChannels, forKey: SdkCodingKey("RecordingChannels"))
+        try keyedContainer.encodeIfPresent(recordingTrack, forKey: SdkCodingKey("RecordingTrack"))
         try keyedContainer.encodeIfPresent(
-            self.recordingConfigurationId,
+            recordingConfigurationId,
             forKey: SdkCodingKey("RecordingConfigurationId")
         )
     }
 
     init(options: CallsRecordingsMethods.CreateCallsRecordingsOptions) {
-        self.recordingStatusCallbackEvent = options.recordingStatusCallbackEvent
-        self.recordingStatusCallback = options.recordingStatusCallback
-        self.recordingStatusCallbackMethod = options.recordingStatusCallbackMethod
-        self.trim = options.trim
-        self.recordingChannels = options.recordingChannels
-        self.recordingTrack = options.recordingTrack
-        self.recordingConfigurationId = options.recordingConfigurationId
+        recordingStatusCallbackEvent = options.recordingStatusCallbackEvent
+        recordingStatusCallback = options.recordingStatusCallback
+        recordingStatusCallbackMethod = options.recordingStatusCallbackMethod
+        trim = options.trim
+        recordingChannels = options.recordingChannels
+        recordingTrack = options.recordingTrack
+        recordingConfigurationId = options.recordingConfigurationId
     }
 }

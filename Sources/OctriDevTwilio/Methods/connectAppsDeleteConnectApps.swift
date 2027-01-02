@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConnectAppsMethods {
+public extension ConnectAppsMethods {
     /// Deletes a Connect App belonging to an account. Provide the account and Connect App identifiers to specify the
     /// resource to remove.
     ///
@@ -19,7 +19,7 @@ extension ConnectAppsMethods {
     ///     ConnectApp resource to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the ConnectApp
     ///     resource to fetch.
-    public static func deleteConnectApps(
+    static func deleteConnectApps(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -38,7 +38,7 @@ extension ConnectAppsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/ConnectApps/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

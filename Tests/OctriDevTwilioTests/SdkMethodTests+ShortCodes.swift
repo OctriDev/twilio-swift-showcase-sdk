@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("fetchShortCodes")
         let actual = try await client.shortCodes.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "SCaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "SCaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -20,13 +20,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listShortCodes")
         let actual = try await client.shortCodes.list(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    friendlyName: "friendly_name",
-                    shortCode: "short_code",
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            friendlyName: "friendly_name",
+            shortCode: "short_code",
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 
@@ -34,17 +34,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateShortCodes")
         let actual = try await client.shortCodes.update(
-                    options: ShortCodesMethods.UpdateShortCodesOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        sid: "SCaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        friendlyName: "friendly_name",
-                        apiVersion: "2010-04-01",
-                        smsUrl: "https://example.com",
-                        smsMethod: example.argument("smsMethod"),
-                        smsFallbackUrl: "https://example.com",
-                        smsFallbackMethod: example.argument("smsMethod")
-                    )
-                )
+            options: ShortCodesMethods.UpdateShortCodesOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                sid: "SCaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                friendlyName: "friendly_name",
+                apiVersion: "2010-04-01",
+                smsUrl: "https://example.com",
+                smsMethod: example.argument("smsMethod"),
+                smsFallbackUrl: "https://example.com",
+                smsFallbackMethod: example.argument("smsMethod")
+            )
+        )
         try example.expect(actual)
     }
 }

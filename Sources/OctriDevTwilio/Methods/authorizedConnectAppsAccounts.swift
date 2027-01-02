@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthorizedConnectAppsMethods {
+public extension AuthorizedConnectAppsMethods {
     /// Lists the Connect Apps authorized for an account. Use the pagination parameters to browse the account's
     /// authorized apps and their granted permissions.
     ///
@@ -21,7 +21,7 @@ extension AuthorizedConnectAppsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listAuthorizedConnectApps(
+    static func listAuthorizedConnectApps(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -32,11 +32,11 @@ extension AuthorizedConnectAppsMethods {
         try validateLength("AccountSid", accountSid, min: 34, max: 34)
         try sdkValidatePattern("AccountSid", accountSid, #"^AC[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -45,14 +45,15 @@ extension AuthorizedConnectAppsMethods {
             [
                 "/2010-04-01/Accounts/",
                 sdkPathParameter("AccountSid", accountSid),
-                "/AuthorizedConnectApps.json"
+                "/AuthorizedConnectApps.json",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listAuthorizedConnectApps", options: requestOptions)
+            ], decoder: .json, operationId: "listAuthorizedConnectApps", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -69,7 +70,7 @@ extension AuthorizedConnectAppsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listAuthorizedConnectAppsPaginated(
+    static func listAuthorizedConnectAppsPaginated(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -89,13 +90,13 @@ extension AuthorizedConnectAppsMethods {
         ) { $0.items }
     }
 
-    public struct ListAuthorizedConnectAppsPage: Sendable {
+    struct ListAuthorizedConnectAppsPage: Sendable {
         public let data: ListAuthorizedConnectAppsResponse
         public let items: [ApiV2010AccountAuthorizedConnectApp]
         public let hasMore: Bool
     }
 
-    public static func listAuthorizedConnectAppsPages(
+    static func listAuthorizedConnectAppsPages(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -103,7 +104,7 @@ extension AuthorizedConnectAppsMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListAuthorizedConnectAppsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListAuthorizedConnectAppsResponse> = try await withRawResponse {
                 try await listAuthorizedConnectApps(
                     config: config,
@@ -121,8 +122,12 @@ extension AuthorizedConnectAppsMethods {
                 pageContinuation.yield(
                     ListAuthorizedConnectAppsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

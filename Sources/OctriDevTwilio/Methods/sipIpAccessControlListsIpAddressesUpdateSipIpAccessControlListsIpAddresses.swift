@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipIpAccessControlListsIpAddressesMethods {
+public extension SipIpAccessControlListsIpAddressesMethods {
     /// Updates an IPv4 address entry in a SIP IP access control list. Use the body fields to change the address, its
     /// descriptive name, or its CIDR prefix length.
     ///
@@ -29,7 +29,7 @@ extension SipIpAccessControlListsIpAddressesMethods {
     ///   - cidrPrefixLength: An integer representing the length of the CIDR prefix to
     ///     use with this IP address when accepting traffic. By default the entire IP
     ///     address is used.
-    public static func updateSipIpAccessControlListsIpAddresses(
+    static func updateSipIpAccessControlListsIpAddresses(
         config: ClientConfig,
         accountSid: String,
         ipAccessControlListSid: String,
@@ -63,7 +63,7 @@ extension SipIpAccessControlListsIpAddressesMethods {
                 sdkPathParameter("IpAccessControlListSid", ipAccessControlListSid),
                 "/IpAddresses/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -83,8 +83,8 @@ struct UpdateSipIpAccessControlListsIpAddressesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.ipAddress, forKey: SdkCodingKey("IpAddress"))
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
-        try keyedContainer.encodeIfPresent(self.cidrPrefixLength, forKey: SdkCodingKey("CidrPrefixLength"))
+        try keyedContainer.encodeIfPresent(ipAddress, forKey: SdkCodingKey("IpAddress"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(cidrPrefixLength, forKey: SdkCodingKey("CidrPrefixLength"))
     }
 }

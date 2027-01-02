@@ -24,8 +24,9 @@ public final class IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace: Sendab
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async
-        throws -> ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension {
-        return try await IncomingPhoneNumbersAssignedAddOnsExtensionsMethods.fetchIncomingPhoneNumbersAssignedAddOnsExtensions(
+        throws
+        -> ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension {
+        try await IncomingPhoneNumbersAssignedAddOnsExtensionsMethods.fetchIncomingPhoneNumbersAssignedAddOnsExtensions(
             config: config,
             accountSid: accountSid,
             resourceSid: resourceSid,
@@ -48,7 +49,7 @@ public final class IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace: Sendab
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse {
-        return try await IncomingPhoneNumbersAssignedAddOnsExtensionsMethods.listIncomingPhoneNumbersAssignedAddOnsExtensions(
+        try await IncomingPhoneNumbersAssignedAddOnsExtensionsMethods.listIncomingPhoneNumbersAssignedAddOnsExtensions(
             config: config,
             accountSid: accountSid,
             resourceSid: resourceSid,
@@ -72,8 +73,12 @@ public final class IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace: Sendab
         page: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
-    ) -> AsyncThrowingStream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension, Swift.Error> {
-        return IncomingPhoneNumbersAssignedAddOnsExtensionsMethods.listIncomingPhoneNumbersAssignedAddOnsExtensionsPaginated(
+    )
+        -> AsyncThrowingStream<
+            ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension,
+            Swift.Error
+        > {
+        IncomingPhoneNumbersAssignedAddOnsExtensionsMethods.listIncomingPhoneNumbersAssignedAddOnsExtensionsPaginated(
             config: config,
             accountSid: accountSid,
             resourceSid: resourceSid,

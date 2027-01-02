@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipCredentialListsCredentialsMethods {
+public extension SipCredentialListsCredentialsMethods {
     /// Deletes a credential from a specified credential list. Provide the account, credential list, and credential
     /// identifiers to select the resource to remove. The response confirms deletion and contains no resource
     /// representation.
@@ -20,7 +20,7 @@ extension SipCredentialListsCredentialsMethods {
     ///   - credentialListSid: The unique id that identifies the credential list that
     ///     contains the desired credentials.
     ///   - sid: The unique id that identifies the resource to delete.
-    public static func deleteSipCredentialListsCredentials(
+    static func deleteSipCredentialListsCredentials(
         config: ClientConfig,
         accountSid: String,
         credentialListSid: String,
@@ -45,7 +45,7 @@ extension SipCredentialListsCredentialsMethods {
                 sdkPathParameter("CredentialListSid", credentialListSid),
                 "/Credentials/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

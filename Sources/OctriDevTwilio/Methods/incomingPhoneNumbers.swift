@@ -9,8 +9,8 @@ import Foundation
 
 public enum IncomingPhoneNumbersMethods {}
 
-extension IncomingPhoneNumbersMethods {
-    public struct UpdateIncomingPhoneNumbersOptions: Codable, Sendable {
+public extension IncomingPhoneNumbersMethods {
+    struct UpdateIncomingPhoneNumbersOptions: Codable, Sendable {
         public var accountSid: String
         public var sid: String
         public var accountSid2: String?
@@ -165,7 +165,7 @@ extension IncomingPhoneNumbersMethods {
     ///     phone number. Some regions require addresses to meet local regulations.
     ///   - bundleSid: The SID of the Bundle resource that you associate with the
     ///     phone number. Some regions require a Bundle to meet local Regulations.
-    public static func updateIncomingPhoneNumbers(
+    static func updateIncomingPhoneNumbers(
         config: ClientConfig,
         options: UpdateIncomingPhoneNumbersOptions,
         requestOptions: RequestOptions? = nil
@@ -181,7 +181,7 @@ extension IncomingPhoneNumbersMethods {
                 sdkPathParameter("AccountSid", options.accountSid),
                 "/IncomingPhoneNumbers/",
                 sdkPathParameter("Sid", options.sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -193,7 +193,7 @@ extension IncomingPhoneNumbersMethods {
         return responseEnvelope.sdkResource()
     }
 
-    static func validateUpdateIncomingPhoneNumbersOptions(_ options: UpdateIncomingPhoneNumbersOptions) throws {
+    internal static func validateUpdateIncomingPhoneNumbersOptions(_ options: UpdateIncomingPhoneNumbersOptions) throws {
         try validateLength("AccountSid", options.accountSid, min: 34, max: 34)
         try sdkValidatePattern("AccountSid", options.accountSid, #"^AC[0-9a-fA-F]{32}$"#)
 
@@ -341,54 +341,54 @@ struct UpdateIncomingPhoneNumbersRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.accountSid2, forKey: SdkCodingKey("AccountSid"))
-        try keyedContainer.encodeIfPresent(self.apiVersion, forKey: SdkCodingKey("ApiVersion"))
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
-        try keyedContainer.encodeIfPresent(self.smsApplicationSid, forKey: SdkCodingKey("SmsApplicationSid"))
-        try keyedContainer.encodeIfPresent(self.smsFallbackMethod, forKey: SdkCodingKey("SmsFallbackMethod"))
-        try keyedContainer.encodeIfPresent(self.smsFallbackUrl, forKey: SdkCodingKey("SmsFallbackUrl"))
-        try keyedContainer.encodeIfPresent(self.smsMethod, forKey: SdkCodingKey("SmsMethod"))
-        try keyedContainer.encodeIfPresent(self.smsUrl, forKey: SdkCodingKey("SmsUrl"))
-        try keyedContainer.encodeIfPresent(self.statusCallback, forKey: SdkCodingKey("StatusCallback"))
-        try keyedContainer.encodeIfPresent(self.statusCallbackMethod, forKey: SdkCodingKey("StatusCallbackMethod"))
-        try keyedContainer.encodeIfPresent(self.voiceApplicationSid, forKey: SdkCodingKey("VoiceApplicationSid"))
-        try keyedContainer.encodeIfPresent(self.voiceCallerIdLookup, forKey: SdkCodingKey("VoiceCallerIdLookup"))
-        try keyedContainer.encodeIfPresent(self.voiceFallbackMethod, forKey: SdkCodingKey("VoiceFallbackMethod"))
-        try keyedContainer.encodeIfPresent(self.voiceFallbackUrl, forKey: SdkCodingKey("VoiceFallbackUrl"))
-        try keyedContainer.encodeIfPresent(self.voiceMethod, forKey: SdkCodingKey("VoiceMethod"))
-        try keyedContainer.encodeIfPresent(self.voiceUrl, forKey: SdkCodingKey("VoiceUrl"))
-        try keyedContainer.encodeIfPresent(self.emergencyStatus, forKey: SdkCodingKey("EmergencyStatus"))
-        try keyedContainer.encodeIfPresent(self.emergencyAddressSid, forKey: SdkCodingKey("EmergencyAddressSid"))
-        try keyedContainer.encodeIfPresent(self.trunkSid, forKey: SdkCodingKey("TrunkSid"))
-        try keyedContainer.encodeIfPresent(self.voiceReceiveMode, forKey: SdkCodingKey("VoiceReceiveMode"))
-        try keyedContainer.encodeIfPresent(self.identitySid, forKey: SdkCodingKey("IdentitySid"))
-        try keyedContainer.encodeIfPresent(self.addressSid, forKey: SdkCodingKey("AddressSid"))
-        try keyedContainer.encodeIfPresent(self.bundleSid, forKey: SdkCodingKey("BundleSid"))
+        try keyedContainer.encodeIfPresent(accountSid2, forKey: SdkCodingKey("AccountSid"))
+        try keyedContainer.encodeIfPresent(apiVersion, forKey: SdkCodingKey("ApiVersion"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(smsApplicationSid, forKey: SdkCodingKey("SmsApplicationSid"))
+        try keyedContainer.encodeIfPresent(smsFallbackMethod, forKey: SdkCodingKey("SmsFallbackMethod"))
+        try keyedContainer.encodeIfPresent(smsFallbackUrl, forKey: SdkCodingKey("SmsFallbackUrl"))
+        try keyedContainer.encodeIfPresent(smsMethod, forKey: SdkCodingKey("SmsMethod"))
+        try keyedContainer.encodeIfPresent(smsUrl, forKey: SdkCodingKey("SmsUrl"))
+        try keyedContainer.encodeIfPresent(statusCallback, forKey: SdkCodingKey("StatusCallback"))
+        try keyedContainer.encodeIfPresent(statusCallbackMethod, forKey: SdkCodingKey("StatusCallbackMethod"))
+        try keyedContainer.encodeIfPresent(voiceApplicationSid, forKey: SdkCodingKey("VoiceApplicationSid"))
+        try keyedContainer.encodeIfPresent(voiceCallerIdLookup, forKey: SdkCodingKey("VoiceCallerIdLookup"))
+        try keyedContainer.encodeIfPresent(voiceFallbackMethod, forKey: SdkCodingKey("VoiceFallbackMethod"))
+        try keyedContainer.encodeIfPresent(voiceFallbackUrl, forKey: SdkCodingKey("VoiceFallbackUrl"))
+        try keyedContainer.encodeIfPresent(voiceMethod, forKey: SdkCodingKey("VoiceMethod"))
+        try keyedContainer.encodeIfPresent(voiceUrl, forKey: SdkCodingKey("VoiceUrl"))
+        try keyedContainer.encodeIfPresent(emergencyStatus, forKey: SdkCodingKey("EmergencyStatus"))
+        try keyedContainer.encodeIfPresent(emergencyAddressSid, forKey: SdkCodingKey("EmergencyAddressSid"))
+        try keyedContainer.encodeIfPresent(trunkSid, forKey: SdkCodingKey("TrunkSid"))
+        try keyedContainer.encodeIfPresent(voiceReceiveMode, forKey: SdkCodingKey("VoiceReceiveMode"))
+        try keyedContainer.encodeIfPresent(identitySid, forKey: SdkCodingKey("IdentitySid"))
+        try keyedContainer.encodeIfPresent(addressSid, forKey: SdkCodingKey("AddressSid"))
+        try keyedContainer.encodeIfPresent(bundleSid, forKey: SdkCodingKey("BundleSid"))
     }
 
     init(options: IncomingPhoneNumbersMethods.UpdateIncomingPhoneNumbersOptions) {
-        self.accountSid2 = options.accountSid2
-        self.apiVersion = options.apiVersion
-        self.friendlyName = options.friendlyName
-        self.smsApplicationSid = options.smsApplicationSid
-        self.smsFallbackMethod = options.smsFallbackMethod
-        self.smsFallbackUrl = options.smsFallbackUrl
-        self.smsMethod = options.smsMethod
-        self.smsUrl = options.smsUrl
-        self.statusCallback = options.statusCallback
-        self.statusCallbackMethod = options.statusCallbackMethod
-        self.voiceApplicationSid = options.voiceApplicationSid
-        self.voiceCallerIdLookup = options.voiceCallerIdLookup
-        self.voiceFallbackMethod = options.voiceFallbackMethod
-        self.voiceFallbackUrl = options.voiceFallbackUrl
-        self.voiceMethod = options.voiceMethod
-        self.voiceUrl = options.voiceUrl
-        self.emergencyStatus = options.emergencyStatus
-        self.emergencyAddressSid = options.emergencyAddressSid
-        self.trunkSid = options.trunkSid
-        self.voiceReceiveMode = options.voiceReceiveMode
-        self.identitySid = options.identitySid
-        self.addressSid = options.addressSid
-        self.bundleSid = options.bundleSid
+        accountSid2 = options.accountSid2
+        apiVersion = options.apiVersion
+        friendlyName = options.friendlyName
+        smsApplicationSid = options.smsApplicationSid
+        smsFallbackMethod = options.smsFallbackMethod
+        smsFallbackUrl = options.smsFallbackUrl
+        smsMethod = options.smsMethod
+        smsUrl = options.smsUrl
+        statusCallback = options.statusCallback
+        statusCallbackMethod = options.statusCallbackMethod
+        voiceApplicationSid = options.voiceApplicationSid
+        voiceCallerIdLookup = options.voiceCallerIdLookup
+        voiceFallbackMethod = options.voiceFallbackMethod
+        voiceFallbackUrl = options.voiceFallbackUrl
+        voiceMethod = options.voiceMethod
+        voiceUrl = options.voiceUrl
+        emergencyStatus = options.emergencyStatus
+        emergencyAddressSid = options.emergencyAddressSid
+        trunkSid = options.trunkSid
+        voiceReceiveMode = options.voiceReceiveMode
+        identitySid = options.identitySid
+        addressSid = options.addressSid
+        bundleSid = options.bundleSid
     }
 }

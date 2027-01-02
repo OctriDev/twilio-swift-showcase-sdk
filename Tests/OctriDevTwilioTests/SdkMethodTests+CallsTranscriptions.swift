@@ -10,29 +10,29 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createCallsTranscriptions")
         let actual = try await client.calls.transcriptions.create(
-                    options: CallsTranscriptionsMethods.CreateCallsTranscriptionsOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        name: example.argument("name"),
-                        track: example.argument("name"),
-                        statusCallbackUrl: example.argument("name"),
-                        statusCallbackMethod: example.argument("name"),
-                        inboundTrackLabel: example.argument("name"),
-                        outboundTrackLabel: example.argument("name"),
-                        partialResults: example.argument("name"),
-                        languageCode: example.argument("name"),
-                        transcriptionEngine: example.argument("name"),
-                        profanityFilter: example.argument("name"),
-                        speechModel: example.argument("name"),
-                        hints: example.argument("name"),
-                        enableAutomaticPunctuation: example.argument("name"),
-                        intelligenceService: example.argument("name"),
-                        conversationConfiguration: example.argument("name"),
-                        conversationId: example.argument("name"),
-                        transcriptionConfigurationId: example.argument("name"),
-                        enableProviderData: example.argument("name")
-                    )
-                )
+            options: CallsTranscriptionsMethods.CreateCallsTranscriptionsOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                name: example.argument("name"),
+                track: example.argument("name"),
+                statusCallbackUrl: example.argument("name"),
+                statusCallbackMethod: example.argument("name"),
+                inboundTrackLabel: example.argument("name"),
+                outboundTrackLabel: example.argument("name"),
+                partialResults: example.argument("name"),
+                languageCode: example.argument("name"),
+                transcriptionEngine: example.argument("name"),
+                profanityFilter: example.argument("name"),
+                speechModel: example.argument("name"),
+                hints: example.argument("name"),
+                enableAutomaticPunctuation: example.argument("name"),
+                intelligenceService: example.argument("name"),
+                conversationConfiguration: example.argument("name"),
+                conversationId: example.argument("name"),
+                transcriptionConfigurationId: example.argument("name"),
+                enableProviderData: example.argument("name")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -40,11 +40,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateCallsTranscriptions")
         let actual = try await client.calls.transcriptions.update(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "S-1",
-                    status: example.argument("status")
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "S-1",
+            status: example.argument("status")
+        )
         try example.expect(actual)
     }
 }

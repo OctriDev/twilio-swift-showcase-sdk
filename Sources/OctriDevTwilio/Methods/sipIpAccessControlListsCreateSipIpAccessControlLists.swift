@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipIpAccessControlListsMethods {
+public extension SipIpAccessControlListsMethods {
     /// Creates an IP access control list for an account. Provide a `FriendlyName` to identify the list; the response
     /// includes its generated SID and resource URI.
     ///
@@ -19,7 +19,7 @@ extension SipIpAccessControlListsMethods {
     ///     resource.
     ///   - friendlyName: A human readable descriptive text that describes the
     ///     IpAccessControlList, up to 255 characters long.
-    public static func createSipIpAccessControlLists(
+    static func createSipIpAccessControlLists(
         config: ClientConfig,
         accountSid: String,
         friendlyName: String,
@@ -35,7 +35,7 @@ extension SipIpAccessControlListsMethods {
             [
                 "/2010-04-01/Accounts/",
                 sdkPathParameter("AccountSid", accountSid),
-                "/SIP/IpAccessControlLists.json"
+                "/SIP/IpAccessControlLists.json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -53,6 +53,6 @@ struct CreateSipIpAccessControlListsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encode(friendlyName, forKey: SdkCodingKey("FriendlyName"))
     }
 }

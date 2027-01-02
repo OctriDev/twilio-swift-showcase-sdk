@@ -22,7 +22,7 @@ public final class CallsUserDefinedMessageSubscriptionsNamespace: Sendable {
         method: CreateCallUserDefinedMessageSubscriptionRequestBodyMethod? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountCallUserDefinedMessageSubscription {
-        return try await CallsUserDefinedMessageSubscriptionsMethods.createCallUserDefinedMessageSubscription(
+        try await CallsUserDefinedMessageSubscriptionsMethods.createCallUserDefinedMessageSubscription(
             config: config,
             accountSid: accountSid,
             callSid: callSid,
@@ -41,7 +41,7 @@ public final class CallsUserDefinedMessageSubscriptionsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CallsUserDefinedMessageSubscriptionsMethods.deleteCallsUserDefinedMessageSubscriptions(
+        try await CallsUserDefinedMessageSubscriptionsMethods.deleteCallsUserDefinedMessageSubscriptions(
             config: config,
             accountSid: accountSid,
             callSid: callSid,

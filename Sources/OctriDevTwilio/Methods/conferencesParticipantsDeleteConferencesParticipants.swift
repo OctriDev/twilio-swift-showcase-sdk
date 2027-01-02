@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConferencesParticipantsMethods {
+public extension ConferencesParticipantsMethods {
     /// Removes a participant from a conference. Use `AccountSid`, `ConferenceSid`, and `CallSid` to identify the
     /// account, conference, and participant. You can identify the participant by call SID or label; percent-encode
     /// characters in a label that are not URL-safe.
@@ -23,7 +23,7 @@ extension ConferencesParticipantsMethods {
     ///     SID or label of the participant to delete. Non URL safe characters in a
     ///     label must be percent encoded, for example, a space character is represented
     ///     as %20.
-    public static func deleteConferencesParticipants(
+    static func deleteConferencesParticipants(
         config: ClientConfig,
         accountSid: String,
         conferenceSid: String,
@@ -45,7 +45,7 @@ extension ConferencesParticipantsMethods {
                 sdkPathParameter("ConferenceSid", conferenceSid),
                 "/Participants/",
                 sdkPathParameter("CallSid", callSid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

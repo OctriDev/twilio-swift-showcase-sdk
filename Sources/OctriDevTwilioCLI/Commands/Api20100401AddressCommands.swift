@@ -14,7 +14,7 @@ enum Api20100401AddressCommands: CommandGroup {
                 "--city",
                 "--region",
                 "--postal-code",
-                "--iso-country"
+                "--iso-country",
             ],
             optional: ["--friendly-name", "--emergency-enabled", "--auto-correct-address", "--street-secondary"],
             run: runCreateAddresses
@@ -28,7 +28,7 @@ enum Api20100401AddressCommands: CommandGroup {
                 "--iso-country",
                 "--page-size",
                 "--page",
-                "--page-token"
+                "--page-token",
             ],
             run: runListAddresses
         ),
@@ -45,7 +45,7 @@ enum Api20100401AddressCommands: CommandGroup {
                 "--postal-code",
                 "--emergency-enabled",
                 "--auto-correct-address",
-                "--street-secondary"
+                "--street-secondary",
             ],
             run: runUpdateAddresses
         ),

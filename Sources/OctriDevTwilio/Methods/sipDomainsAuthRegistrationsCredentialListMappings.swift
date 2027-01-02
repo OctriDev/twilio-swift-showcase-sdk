@@ -9,7 +9,7 @@ import Foundation
 
 public enum SipDomainsAuthRegistrationsCredentialListMappingsMethods {}
 
-extension SipDomainsAuthRegistrationsCredentialListMappingsMethods {
+public extension SipDomainsAuthRegistrationsCredentialListMappingsMethods {
     /// Retrieves a specific credential list mapping from a SIP domain. Provide the account, domain, and mapping SIDs to
     /// identify the mapping to fetch.
     ///
@@ -22,7 +22,7 @@ extension SipDomainsAuthRegistrationsCredentialListMappingsMethods {
     ///   - domainSid: The SID of the SIP domain that contains the resource to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the
     ///     CredentialListMapping resource to fetch.
-    public static func fetchSipDomainsAuthRegistrationsCredentialListMappings(
+    static func fetchSipDomainsAuthRegistrationsCredentialListMappings(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -38,23 +38,25 @@ extension SipDomainsAuthRegistrationsCredentialListMappingsMethods {
         try validateLength("Sid", sid, min: 34, max: 34)
         try sdkValidatePattern("Sid", sid, #"^CL[0-9a-fA-F]{32}$"#)
 
-        let responseEnvelope: SdkResponse<ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping> =
+        let responseEnvelope: SdkResponse<
+            ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping
+        > =
             try await sdkRequest(
-            "GET",
-            [
-                "/2010-04-01/Accounts/",
-                sdkPathParameter("AccountSid", accountSid),
-                "/SIP/Domains/",
-                sdkPathParameter("DomainSid", domainSid),
-                "/Auth/Registrations/CredentialListMappings/",
-                sdkPathParameter("Sid", sid),
-                ".json"
-            ].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "fetchSipDomainsAuthRegistrationsCredentialListMappings",
-            options: requestOptions
-        )
+                "GET",
+                [
+                    "/2010-04-01/Accounts/",
+                    sdkPathParameter("AccountSid", accountSid),
+                    "/SIP/Domains/",
+                    sdkPathParameter("DomainSid", domainSid),
+                    "/Auth/Registrations/CredentialListMappings/",
+                    sdkPathParameter("Sid", sid),
+                    ".json",
+                ].joined(),
+                config: config,
+                decoder: .json,
+                operationId: "fetchSipDomainsAuthRegistrationsCredentialListMappings",
+                options: requestOptions
+            )
         return responseEnvelope.sdkResource()
     }
 }

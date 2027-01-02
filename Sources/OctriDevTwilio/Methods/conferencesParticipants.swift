@@ -9,7 +9,7 @@ import Foundation
 
 public enum ConferencesParticipantsMethods {}
 
-extension ConferencesParticipantsMethods {
+public extension ConferencesParticipantsMethods {
     /// Retrieves a participant in a specific conference. Use `AccountSid`, `ConferenceSid`, and `CallSid` to identify
     /// the account, conference, and participant. You can identify the participant by call SID or label; percent-encode
     /// characters in a label that are not URL-safe.
@@ -25,7 +25,7 @@ extension ConferencesParticipantsMethods {
     ///     SID or label of the participant to fetch. Non URL safe characters in a label
     ///     must be percent encoded, for example, a space character is represented as
     ///     %20.
-    public static func fetchConferencesParticipants(
+    static func fetchConferencesParticipants(
         config: ClientConfig,
         accountSid: String,
         conferenceSid: String,
@@ -47,7 +47,7 @@ extension ConferencesParticipantsMethods {
                 sdkPathParameter("ConferenceSid", conferenceSid),
                 "/Participants/",
                 sdkPathParameter("CallSid", callSid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

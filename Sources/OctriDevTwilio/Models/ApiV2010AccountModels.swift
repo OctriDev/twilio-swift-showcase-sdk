@@ -30,11 +30,11 @@ public struct ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem
     }
 }
 
-extension ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountOutgoingCallerIdSmsVerificationSendCodeAttemptsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attemptSid = try container.sdkDecodeIfPresent(.attemptSid)
-        self.time = try container.sdkDecodeIfPresent(.time)
+        attemptSid = try container.sdkDecodeIfPresent(.attemptSid)
+        time = try container.sdkDecodeIfPresent(.time)
     }
 }
 
@@ -72,14 +72,14 @@ public struct ApiV2010AccountOutgoingCallerIdVerificationCheck: Codable, Sendabl
     }
 }
 
-extension ApiV2010AccountOutgoingCallerIdVerificationCheck {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountOutgoingCallerIdVerificationCheck {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
-        self.verificationSid = try container.sdkDecodeIfPresent(.verificationSid)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.callerIdSid = try container.sdkDecodeIfPresent(.callerIdSid)
-        if let value = self.callerIdSid {
+        phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
+        verificationSid = try container.sdkDecodeIfPresent(.verificationSid)
+        status = try container.sdkDecodeIfPresent(.status)
+        callerIdSid = try container.sdkDecodeIfPresent(.callerIdSid)
+        if let value = callerIdSid {
             try validateLength("caller_id_sid", value, min: 34, max: 34)
             try sdkValidatePattern("caller_id_sid", value, #"^PN[0-9a-fA-F]{32}$"#)
         }
@@ -116,11 +116,11 @@ public struct ApiV2010AccountOutgoingCallerIdSmsVerification: Codable, Sendable 
     }
 }
 
-extension ApiV2010AccountOutgoingCallerIdSmsVerification {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountOutgoingCallerIdSmsVerification {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
-        self.verificationSid = try container.sdkDecodeIfPresent(.verificationSid)
-        self.sendCodeAttempts = try container.sdkDecodeIfPresent(.sendCodeAttempts)
+        phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
+        verificationSid = try container.sdkDecodeIfPresent(.verificationSid)
+        sendCodeAttempts = try container.sdkDecodeIfPresent(.sendCodeAttempts)
     }
 }

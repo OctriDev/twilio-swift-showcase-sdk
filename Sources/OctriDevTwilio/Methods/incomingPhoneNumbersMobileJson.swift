@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IncomingPhoneNumbersMethods {
-    public struct ListIncomingPhoneNumbersMobileOptions: Codable, Sendable {
+public extension IncomingPhoneNumbersMethods {
+    struct ListIncomingPhoneNumbersMobileOptions: Codable, Sendable {
         public var accountSid: String
         public var beta: Bool?
         public var friendlyName: String?
@@ -58,7 +58,7 @@ extension IncomingPhoneNumbersMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listIncomingPhoneNumbersMobile(
+    static func listIncomingPhoneNumbersMobile(
         config: ClientConfig,
         options: ListIncomingPhoneNumbersMobileOptions,
         requestOptions: RequestOptions? = nil
@@ -79,7 +79,7 @@ extension IncomingPhoneNumbersMethods {
             [
                 "/2010-04-01/Accounts/",
                 sdkPathParameter("AccountSid", options.accountSid),
-                "/IncomingPhoneNumbers/Mobile.json"
+                "/IncomingPhoneNumbers/Mobile.json",
             ].joined(),
             config: config,
             query: [
@@ -90,7 +90,8 @@ extension IncomingPhoneNumbersMethods {
                 SdkQueryParameter("PageSize", value: options.pageSize),
                 SdkQueryParameter("Page", value: options.page),
                 SdkQueryParameter("PageToken", value: options.pageToken),
-            ], decoder: .json, operationId: "listIncomingPhoneNumbersMobile", options: requestOptions)
+            ], decoder: .json, operationId: "listIncomingPhoneNumbersMobile", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -113,7 +114,7 @@ extension IncomingPhoneNumbersMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listIncomingPhoneNumbersMobilePaginated(
+    static func listIncomingPhoneNumbersMobilePaginated(
         config: ClientConfig,
         options: ListIncomingPhoneNumbersMobileOptions,
         requestOptions: RequestOptions? = nil
@@ -123,18 +124,18 @@ extension IncomingPhoneNumbersMethods {
         ) { $0.items }
     }
 
-    public struct ListIncomingPhoneNumbersMobilePage: Sendable {
+    struct ListIncomingPhoneNumbersMobilePage: Sendable {
         public let data: ListIncomingPhoneNumbersMobileResponse
         public let items: [ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile]
         public let hasMore: Bool
     }
 
-    public static func listIncomingPhoneNumbersMobilePages(
+    static func listIncomingPhoneNumbersMobilePages(
         config: ClientConfig,
         options: ListIncomingPhoneNumbersMobileOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListIncomingPhoneNumbersMobilePage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListIncomingPhoneNumbersMobileResponse> = try await withRawResponse {
                 try await listIncomingPhoneNumbersMobile(
                     config: config,
@@ -149,8 +150,12 @@ extension IncomingPhoneNumbersMethods {
                 pageContinuation.yield(
                     ListIncomingPhoneNumbersMobilePage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

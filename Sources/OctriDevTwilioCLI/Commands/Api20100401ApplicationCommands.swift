@@ -24,7 +24,7 @@ enum Api20100401ApplicationCommands: CommandGroup {
                 "--sms-status-callback",
                 "--message-status-callback",
                 "--friendly-name",
-                "--public-application-connect-enabled"
+                "--public-application-connect-enabled",
             ],
             run: runCreateApplications
         ),
@@ -53,7 +53,7 @@ enum Api20100401ApplicationCommands: CommandGroup {
                 "--sms-fallback-method",
                 "--sms-status-callback",
                 "--message-status-callback",
-                "--public-application-connect-enabled"
+                "--public-application-connect-enabled",
             ],
             run: runUpdateApplications
         ),

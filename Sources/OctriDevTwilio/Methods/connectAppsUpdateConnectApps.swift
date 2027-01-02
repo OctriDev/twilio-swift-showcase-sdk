@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConnectAppsMethods {
-    public struct UpdateConnectAppsOptions: Codable, Sendable {
+public extension ConnectAppsMethods {
+    struct UpdateConnectAppsOptions: Codable, Sendable {
         public var accountSid: String
         public var sid: String
         public var authorizeRedirectUrl: String?
@@ -70,7 +70,7 @@ extension ConnectAppsMethods {
     ///     this Connect App.
     ///   - permissions: A comma-separated list of the permissions you will request
     ///     from the users of this ConnectApp. Can include: `get-all` and `post-all`.
-    public static func updateConnectApps(
+    static func updateConnectApps(
         config: ClientConfig,
         options: UpdateConnectAppsOptions,
         requestOptions: RequestOptions? = nil
@@ -102,7 +102,7 @@ extension ConnectAppsMethods {
                 sdkPathParameter("AccountSid", options.accountSid),
                 "/ConnectApps/",
                 sdkPathParameter("Sid", options.sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -137,27 +137,27 @@ struct UpdateConnectAppsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.authorizeRedirectUrl, forKey: SdkCodingKey("AuthorizeRedirectUrl"))
-        try keyedContainer.encodeIfPresent(self.companyName, forKey: SdkCodingKey("CompanyName"))
+        try keyedContainer.encodeIfPresent(authorizeRedirectUrl, forKey: SdkCodingKey("AuthorizeRedirectUrl"))
+        try keyedContainer.encodeIfPresent(companyName, forKey: SdkCodingKey("CompanyName"))
         try keyedContainer.encodeIfPresent(
-            self.deauthorizeCallbackMethod,
+            deauthorizeCallbackMethod,
             forKey: SdkCodingKey("DeauthorizeCallbackMethod")
         )
-        try keyedContainer.encodeIfPresent(self.deauthorizeCallbackUrl, forKey: SdkCodingKey("DeauthorizeCallbackUrl"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("Description"))
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
-        try keyedContainer.encodeIfPresent(self.homepageUrl, forKey: SdkCodingKey("HomepageUrl"))
-        try keyedContainer.encodeIfPresent(self.permissions, forKey: SdkCodingKey("Permissions"))
+        try keyedContainer.encodeIfPresent(deauthorizeCallbackUrl, forKey: SdkCodingKey("DeauthorizeCallbackUrl"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("Description"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(homepageUrl, forKey: SdkCodingKey("HomepageUrl"))
+        try keyedContainer.encodeIfPresent(permissions, forKey: SdkCodingKey("Permissions"))
     }
 
     init(options: ConnectAppsMethods.UpdateConnectAppsOptions) {
-        self.authorizeRedirectUrl = options.authorizeRedirectUrl
-        self.companyName = options.companyName
-        self.deauthorizeCallbackMethod = options.deauthorizeCallbackMethod
-        self.deauthorizeCallbackUrl = options.deauthorizeCallbackUrl
-        self.description = options.description
-        self.friendlyName = options.friendlyName
-        self.homepageUrl = options.homepageUrl
-        self.permissions = options.permissions
+        authorizeRedirectUrl = options.authorizeRedirectUrl
+        companyName = options.companyName
+        deauthorizeCallbackMethod = options.deauthorizeCallbackMethod
+        deauthorizeCallbackUrl = options.deauthorizeCallbackUrl
+        description = options.description
+        friendlyName = options.friendlyName
+        homepageUrl = options.homepageUrl
+        permissions = options.permissions
     }
 }

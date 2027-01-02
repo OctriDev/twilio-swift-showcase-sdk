@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
+public extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
     /// Creates an IP Access Control List mapping for a SIP domain. Submit the `IpAccessControlListSid` of the IP Access
     /// Control List to associate with the domain, using form-encoded request data.
     ///
@@ -20,7 +20,7 @@ extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
     ///   - domainSid: The SID of the SIP domain that will contain the new resource.
     ///   - ipAccessControlListSid: The SID of the IpAccessControlList resource to map
     ///     to the SIP domain.
-    public static func createSipDomainsAuthCallsIpAccessControlListMappings(
+    static func createSipDomainsAuthCallsIpAccessControlListMappings(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -40,23 +40,25 @@ extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
             ipAccessControlListSid: ipAccessControlListSid
         )
 
-        let responseEnvelope: SdkResponse<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping> =
+        let responseEnvelope: SdkResponse<
+            ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping
+        > =
             try await sdkRequest(
-            "POST",
-            [
-                "/2010-04-01/Accounts/",
-                sdkPathParameter("AccountSid", accountSid),
-                "/SIP/Domains/",
-                sdkPathParameter("DomainSid", domainSid),
-                "/Auth/Calls/IpAccessControlListMappings.json"
-            ].joined(),
-            config: config,
-            body: requestBody,
-            contentType: "application/x-www-form-urlencoded",
-            decoder: .json,
-            operationId: "createSipDomainsAuthCallsIpAccessControlListMappings",
-            options: requestOptions
-        )
+                "POST",
+                [
+                    "/2010-04-01/Accounts/",
+                    sdkPathParameter("AccountSid", accountSid),
+                    "/SIP/Domains/",
+                    sdkPathParameter("DomainSid", domainSid),
+                    "/Auth/Calls/IpAccessControlListMappings.json",
+                ].joined(),
+                config: config,
+                body: requestBody,
+                contentType: "application/x-www-form-urlencoded",
+                decoder: .json,
+                operationId: "createSipDomainsAuthCallsIpAccessControlListMappings",
+                options: requestOptions
+            )
         return responseEnvelope.sdkResource()
     }
 }
@@ -66,6 +68,6 @@ struct CreateSipDomainsAuthCallsIpAccessControlListMappingsRequestBody: Encodabl
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.ipAccessControlListSid, forKey: SdkCodingKey("IpAccessControlListSid"))
+        try keyedContainer.encode(ipAccessControlListSid, forKey: SdkCodingKey("IpAccessControlListSid"))
     }
 }

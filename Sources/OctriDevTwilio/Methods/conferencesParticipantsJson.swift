@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConferencesParticipantsMethods {
-    public struct CreateConferencesParticipantsOptions: Codable, Sendable {
+public extension ConferencesParticipantsMethods {
+    struct CreateConferencesParticipantsOptions: Codable, Sendable {
         public var accountSid: String
         public var conferenceSid: String
         public var from: String
@@ -301,7 +301,7 @@ extension ConferencesParticipantsMethods {
     ///   - emergencyCountry: The emergency caller's country. Currently supported US
     ///     and CA only. Note: If the value exceeds 20 characters, only the first 20
     ///     characters will be used.
-    public static func createConferencesParticipants(
+    static func createConferencesParticipants(
         config: ClientConfig,
         options: CreateConferencesParticipantsOptions,
         requestOptions: RequestOptions? = nil
@@ -356,7 +356,7 @@ extension ConferencesParticipantsMethods {
                 sdkPathParameter("AccountSid", options.accountSid),
                 "/Conferences/",
                 sdkPathParameter("ConferenceSid", options.conferenceSid),
-                "/Participants.json"
+                "/Participants.json",
             ].joined(),
             config: config,
             body: requestBody,

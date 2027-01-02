@@ -9,7 +9,7 @@ import Foundation
 
 public enum CallsUserDefinedMessageSubscriptionsMethods {}
 
-extension CallsUserDefinedMessageSubscriptionsMethods {
+public extension CallsUserDefinedMessageSubscriptionsMethods {
     /// Delete a specific User Defined Message Subscription.
     ///
     /// - Parameters:
@@ -22,7 +22,7 @@ extension CallsUserDefinedMessageSubscriptionsMethods {
     ///     producing the User Defined Messages.
     ///   - sid: The SID that uniquely identifies this User Defined Message
     ///     Subscription.
-    public static func deleteCallsUserDefinedMessageSubscriptions(
+    static func deleteCallsUserDefinedMessageSubscriptions(
         config: ClientConfig,
         accountSid: String,
         callSid: String,
@@ -47,7 +47,7 @@ extension CallsUserDefinedMessageSubscriptionsMethods {
                 sdkPathParameter("CallSid", callSid),
                 "/UserDefinedMessageSubscriptions/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

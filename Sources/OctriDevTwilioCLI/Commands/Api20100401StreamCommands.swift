@@ -210,7 +210,7 @@ enum Api20100401StreamCommands: CommandGroup {
                 "--parameter98-name",
                 "--parameter98-value",
                 "--parameter99-name",
-                "--parameter99-value"
+                "--parameter99-value",
             ],
             run: runCreateCallsStreams
         ),

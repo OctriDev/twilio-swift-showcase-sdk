@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConnectAppsMethods {
+public extension ConnectAppsMethods {
     /// Lists Connect Apps belonging to the specified account. Use the page parameters to navigate through the account's
     /// Connect Apps.
     ///
@@ -21,7 +21,7 @@ extension ConnectAppsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listConnectApps(
+    static func listConnectApps(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -32,11 +32,11 @@ extension ConnectAppsMethods {
         try validateLength("AccountSid", accountSid, min: 34, max: 34)
         try sdkValidatePattern("AccountSid", accountSid, #"^AC[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -48,7 +48,8 @@ extension ConnectAppsMethods {
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listConnectApps", options: requestOptions)
+            ], decoder: .json, operationId: "listConnectApps", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -65,7 +66,7 @@ extension ConnectAppsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listConnectAppsPaginated(
+    static func listConnectAppsPaginated(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -85,13 +86,13 @@ extension ConnectAppsMethods {
         ) { $0.items }
     }
 
-    public struct ListConnectAppsPage: Sendable {
+    struct ListConnectAppsPage: Sendable {
         public let data: ListConnectAppsResponse
         public let items: [ApiV2010AccountConnectApp]
         public let hasMore: Bool
     }
 
-    public static func listConnectAppsPages(
+    static func listConnectAppsPages(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -99,7 +100,7 @@ extension ConnectAppsMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListConnectAppsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListConnectAppsResponse> = try await withRawResponse {
                 try await listConnectApps(
                     config: config,
@@ -115,8 +116,12 @@ extension ConnectAppsMethods {
                 let pageItems = (pageResponse.connectApps ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListConnectAppsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

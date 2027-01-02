@@ -90,30 +90,30 @@ public struct ApiV2010AccountConference: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiV2010AccountConference {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountConference {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
-        self.friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
-        self.reasonConferenceEnded = try container.sdkDecodeIfPresent(.reasonConferenceEnded)
-        self.callSidEndingConference = try container.sdkDecodeIfPresent(.callSidEndingConference)
-        if let value = self.accountSid {
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
+        friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
+        region = try container.sdkDecodeIfPresent(.region)
+        sid = try container.sdkDecodeIfPresent(.sid)
+        status = try container.sdkDecodeIfPresent(.status)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
+        reasonConferenceEnded = try container.sdkDecodeIfPresent(.reasonConferenceEnded)
+        callSidEndingConference = try container.sdkDecodeIfPresent(.callSidEndingConference)
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.sid {
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^CF[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.callSidEndingConference {
+        if let value = callSidEndingConference {
             try validateLength("call_sid_ending_conference", value, min: 34, max: 34)
             try sdkValidatePattern("call_sid_ending_conference", value, #"^CA[0-9a-fA-F]{32}$"#)
         }

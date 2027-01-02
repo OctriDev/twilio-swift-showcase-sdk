@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IncomingPhoneNumbersAssignedAddOnsMethods {
+public extension IncomingPhoneNumbersAssignedAddOnsMethods {
     /// Assign an Add-on installation to the Number specified.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension IncomingPhoneNumbersAssignedAddOnsMethods {
     ///     resource.
     ///   - resourceSid: The SID of the Phone Number to assign the Add-on.
     ///   - installedAddOnSid: The SID that identifies the Add-on installation.
-    public static func createIncomingPhoneNumbersAssignedAddOns(
+    static func createIncomingPhoneNumbersAssignedAddOns(
         config: ClientConfig,
         accountSid: String,
         resourceSid: String,
@@ -36,21 +36,21 @@ extension IncomingPhoneNumbersAssignedAddOnsMethods {
 
         let responseEnvelope: SdkResponse<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn> =
             try await sdkRequest(
-            "POST",
-            [
-                "/2010-04-01/Accounts/",
-                sdkPathParameter("AccountSid", accountSid),
-                "/IncomingPhoneNumbers/",
-                sdkPathParameter("ResourceSid", resourceSid),
-                "/AssignedAddOns.json"
-            ].joined(),
-            config: config,
-            body: requestBody,
-            contentType: "application/x-www-form-urlencoded",
-            decoder: .json,
-            operationId: "createIncomingPhoneNumbersAssignedAddOns",
-            options: requestOptions
-        )
+                "POST",
+                [
+                    "/2010-04-01/Accounts/",
+                    sdkPathParameter("AccountSid", accountSid),
+                    "/IncomingPhoneNumbers/",
+                    sdkPathParameter("ResourceSid", resourceSid),
+                    "/AssignedAddOns.json",
+                ].joined(),
+                config: config,
+                body: requestBody,
+                contentType: "application/x-www-form-urlencoded",
+                decoder: .json,
+                operationId: "createIncomingPhoneNumbersAssignedAddOns",
+                options: requestOptions
+            )
         return responseEnvelope.sdkResource()
     }
 }
@@ -60,6 +60,6 @@ struct CreateIncomingPhoneNumbersAssignedAddOnsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.installedAddOnSid, forKey: SdkCodingKey("InstalledAddOnSid"))
+        try keyedContainer.encode(installedAddOnSid, forKey: SdkCodingKey("InstalledAddOnSid"))
     }
 }

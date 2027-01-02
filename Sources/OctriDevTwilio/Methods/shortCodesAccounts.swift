@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ShortCodesMethods {
+public extension ShortCodesMethods {
     /// Lists short codes belonging to an account. Filter the results by `FriendlyName` or match numbers with
     /// `ShortCode`, which supports partial numbers and `*` as a wildcard; use the pagination parameters to retrieve
     /// additional pages.
@@ -25,7 +25,7 @@ extension ShortCodesMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listShortCodes(
+    static func listShortCodes(
         config: ClientConfig,
         accountSid: String,
         friendlyName: String? = nil,
@@ -38,11 +38,11 @@ extension ShortCodesMethods {
         try validateLength("AccountSid", accountSid, min: 34, max: 34)
         try sdkValidatePattern("AccountSid", accountSid, #"^AC[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -56,7 +56,8 @@ extension ShortCodesMethods {
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listShortCodes", options: requestOptions)
+            ], decoder: .json, operationId: "listShortCodes", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -77,7 +78,7 @@ extension ShortCodesMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listShortCodesPaginated(
+    static func listShortCodesPaginated(
         config: ClientConfig,
         accountSid: String,
         friendlyName: String? = nil,
@@ -101,13 +102,13 @@ extension ShortCodesMethods {
         ) { $0.items }
     }
 
-    public struct ListShortCodesPage: Sendable {
+    struct ListShortCodesPage: Sendable {
         public let data: ListShortCodesResponse
         public let items: [ApiV2010AccountShortCode]
         public let hasMore: Bool
     }
 
-    public static func listShortCodesPages(
+    static func listShortCodesPages(
         config: ClientConfig,
         accountSid: String,
         friendlyName: String? = nil,
@@ -117,7 +118,7 @@ extension ShortCodesMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListShortCodesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListShortCodesResponse> = try await withRawResponse {
                 try await listShortCodes(
                     config: config,
@@ -135,8 +136,12 @@ extension ShortCodesMethods {
                 let pageItems = (pageResponse.shortCodes ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListShortCodesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

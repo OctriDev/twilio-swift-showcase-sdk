@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipDomainsCredentialListMappingsMethods {
+public extension SipDomainsCredentialListMappingsMethods {
     /// Lists credential list mappings for a specified SIP domain and account. Use `PageSize` to control the number of
     /// resources on a page and `PageToken` to request a page identified by a token from the API. The response includes
     /// page metadata and a `credential_list_mappings` array.
@@ -24,7 +24,7 @@ extension SipDomainsCredentialListMappingsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listSipDomainsCredentialListMappings(
+    static func listSipDomainsCredentialListMappings(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -39,11 +39,11 @@ extension SipDomainsCredentialListMappingsMethods {
         try validateLength("DomainSid", domainSid, min: 34, max: 34)
         try sdkValidatePattern("DomainSid", domainSid, #"^SD[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -54,14 +54,15 @@ extension SipDomainsCredentialListMappingsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/SIP/Domains/",
                 sdkPathParameter("DomainSid", domainSid),
-                "/CredentialListMappings.json"
+                "/CredentialListMappings.json",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listSipDomainsCredentialListMappings", options: requestOptions)
+            ], decoder: .json, operationId: "listSipDomainsCredentialListMappings", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -81,7 +82,7 @@ extension SipDomainsCredentialListMappingsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listSipDomainsCredentialListMappingsPaginated(
+    static func listSipDomainsCredentialListMappingsPaginated(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -103,13 +104,13 @@ extension SipDomainsCredentialListMappingsMethods {
         ) { $0.items }
     }
 
-    public struct ListSipDomainsCredentialListMappingsPage: Sendable {
+    struct ListSipDomainsCredentialListMappingsPage: Sendable {
         public let data: ListSipDomainsCredentialListMappingsResponse
         public let items: [ApiV2010AccountSipSipDomainSipCredentialListMapping]
         public let hasMore: Bool
     }
 
-    public static func listSipDomainsCredentialListMappingsPages(
+    static func listSipDomainsCredentialListMappingsPages(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -118,7 +119,7 @@ extension SipDomainsCredentialListMappingsMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListSipDomainsCredentialListMappingsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListSipDomainsCredentialListMappingsResponse> = try await withRawResponse {
                 try await listSipDomainsCredentialListMappings(
                     config: config,
@@ -137,8 +138,12 @@ extension SipDomainsCredentialListMappingsMethods {
                 pageContinuation.yield(
                     ListSipDomainsCredentialListMappingsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

@@ -15,7 +15,7 @@ enum Api20100401CallRecordingCommands: CommandGroup {
                 "--trim",
                 "--recording-channels",
                 "--recording-track",
-                "--recording-configuration-id"
+                "--recording-configuration-id",
             ],
             run: runCreateCallsRecordings
         ),

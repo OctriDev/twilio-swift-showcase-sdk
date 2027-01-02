@@ -10,21 +10,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createCallUserDefinedMessageSubscription")
         let actual = try await client.calls.userDefinedMessageSubscriptions.create(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    callback: "http://www.example.com",
-                    idempotencyKey: "1",
-                    method: example.argument("method")
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            callback: "http://www.example.com",
+            idempotencyKey: "1",
+            method: example.argument("method")
+        )
         try example.expect(actual)
     }
 
     func testDeleteCallsUserDefinedMessageSubscriptions() async throws {
         let client = try mockClient()
         _ = try await client.calls.userDefinedMessageSubscriptions.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "ZYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "ZYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 }

@@ -9,7 +9,7 @@ import Foundation
 
 public enum SipDomainsIpAccessControlListMappingsMethods {}
 
-extension SipDomainsIpAccessControlListMappingsMethods {
+public extension SipDomainsIpAccessControlListMappingsMethods {
     /// Retrieves an IP access control list mapping for a SIP domain. Use `AccountSid`, `DomainSid`, and `Sid` to
     /// identify the account, SIP domain, and mapping. Each identifier must match the 34-character format for its
     /// resource.
@@ -21,7 +21,7 @@ extension SipDomainsIpAccessControlListMappingsMethods {
     ///     resource.
     ///   - domainSid: A 34 character string that uniquely identifies the SIP domain.
     ///   - sid: A 34 character string that uniquely identifies the resource to fetch.
-    public static func fetchSipDomainsIpAccessControlListMappings(
+    static func fetchSipDomainsIpAccessControlListMappings(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -39,21 +39,21 @@ extension SipDomainsIpAccessControlListMappingsMethods {
 
         let responseEnvelope: SdkResponse<ApiV2010AccountSipSipDomainSipIpAccessControlListMapping> =
             try await sdkRequest(
-            "GET",
-            [
-                "/2010-04-01/Accounts/",
-                sdkPathParameter("AccountSid", accountSid),
-                "/SIP/Domains/",
-                sdkPathParameter("DomainSid", domainSid),
-                "/IpAccessControlListMappings/",
-                sdkPathParameter("Sid", sid),
-                ".json"
-            ].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "fetchSipDomainsIpAccessControlListMappings",
-            options: requestOptions
-        )
+                "GET",
+                [
+                    "/2010-04-01/Accounts/",
+                    sdkPathParameter("AccountSid", accountSid),
+                    "/SIP/Domains/",
+                    sdkPathParameter("DomainSid", domainSid),
+                    "/IpAccessControlListMappings/",
+                    sdkPathParameter("Sid", sid),
+                    ".json",
+                ].joined(),
+                config: config,
+                decoder: .json,
+                operationId: "fetchSipDomainsIpAccessControlListMappings",
+                options: requestOptions
+            )
         return responseEnvelope.sdkResource()
     }
 }

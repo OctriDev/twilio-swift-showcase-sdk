@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CallsMethods {
-    public struct ListCallsOptions: Codable, Sendable {
+public extension CallsMethods {
+    struct ListCallsOptions: Codable, Sendable {
         public var accountSid: String
         public var to: String?
         public var from: String?
@@ -95,7 +95,7 @@ extension CallsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listCalls(
+    static func listCalls(
         config: ClientConfig,
         options: ListCallsOptions,
         requestOptions: RequestOptions? = nil
@@ -158,7 +158,8 @@ extension CallsMethods {
                 SdkQueryParameter("PageSize", value: options.pageSize),
                 SdkQueryParameter("Page", value: options.page),
                 SdkQueryParameter("PageToken", value: options.pageToken),
-            ], decoder: .json, operationId: "listCalls", options: requestOptions)
+            ], decoder: .json, operationId: "listCalls", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -200,7 +201,7 @@ extension CallsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listCallsPaginated(
+    static func listCallsPaginated(
         config: ClientConfig,
         options: ListCallsOptions,
         requestOptions: RequestOptions? = nil
@@ -208,18 +209,18 @@ extension CallsMethods {
         sdkItems(listCallsPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ListCallsPage: Sendable {
+    struct ListCallsPage: Sendable {
         public let data: ListCallsResponse
         public let items: [ApiV2010AccountCall]
         public let hasMore: Bool
     }
 
-    public static func listCallsPages(
+    static func listCallsPages(
         config: ClientConfig,
         options: ListCallsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListCallsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListCallsResponse> = try await withRawResponse {
                 try await listCalls(config: config, options: options, requestOptions: requestOptions)
             }
@@ -228,8 +229,12 @@ extension CallsMethods {
                 let pageItems = (pageResponse.calls ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListCallsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

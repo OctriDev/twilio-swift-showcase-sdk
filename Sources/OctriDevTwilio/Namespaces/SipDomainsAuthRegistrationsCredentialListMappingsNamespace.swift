@@ -23,13 +23,14 @@ public final class SipDomainsAuthRegistrationsCredentialListMappingsNamespace: S
         credentialListSid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping {
-        return try await SipDomainsAuthRegistrationsCredentialListMappingsMethods.createSipDomainsAuthRegistrationsCredentialListMappings(
-            config: config,
-            accountSid: accountSid,
-            domainSid: domainSid,
-            credentialListSid: credentialListSid,
-            requestOptions: requestOptions
-        )
+        try await SipDomainsAuthRegistrationsCredentialListMappingsMethods
+            .createSipDomainsAuthRegistrationsCredentialListMappings(
+                config: config,
+                accountSid: accountSid,
+                domainSid: domainSid,
+                credentialListSid: credentialListSid,
+                requestOptions: requestOptions
+            )
     }
 
     /// Lists credential list mappings associated with a SIP domain. Use `PageSize`, `Page`, and `PageToken` to control
@@ -44,15 +45,16 @@ public final class SipDomainsAuthRegistrationsCredentialListMappingsNamespace: S
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSipDomainsAuthRegistrationsCredentialListMappingsResponse {
-        return try await SipDomainsAuthRegistrationsCredentialListMappingsMethods.listSipDomainsAuthRegistrationsCredentialListMappings(
-            config: config,
-            accountSid: accountSid,
-            domainSid: domainSid,
-            pageSize: pageSize,
-            page: page,
-            pageToken: pageToken,
-            requestOptions: requestOptions
-        )
+        try await SipDomainsAuthRegistrationsCredentialListMappingsMethods
+            .listSipDomainsAuthRegistrationsCredentialListMappings(
+                config: config,
+                accountSid: accountSid,
+                domainSid: domainSid,
+                pageSize: pageSize,
+                page: page,
+                pageToken: pageToken,
+                requestOptions: requestOptions
+            )
     }
 
     /// Lists credential list mappings associated with a SIP domain. Use `PageSize`, `Page`, and `PageToken` to control
@@ -66,16 +68,21 @@ public final class SipDomainsAuthRegistrationsCredentialListMappingsNamespace: S
         page: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
-    ) -> AsyncThrowingStream<ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping, Swift.Error> {
-        return SipDomainsAuthRegistrationsCredentialListMappingsMethods.listSipDomainsAuthRegistrationsCredentialListMappingsPaginated(
-            config: config,
-            accountSid: accountSid,
-            domainSid: domainSid,
-            pageSize: pageSize,
-            page: page,
-            pageToken: pageToken,
-            requestOptions: requestOptions
-        )
+    )
+        -> AsyncThrowingStream<
+            ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping,
+            Swift.Error
+        > {
+        SipDomainsAuthRegistrationsCredentialListMappingsMethods
+            .listSipDomainsAuthRegistrationsCredentialListMappingsPaginated(
+                config: config,
+                accountSid: accountSid,
+                domainSid: domainSid,
+                pageSize: pageSize,
+                page: page,
+                pageToken: pageToken,
+                requestOptions: requestOptions
+            )
     }
 
     /// Retrieves a specific credential list mapping from a SIP domain. Provide the account, domain, and mapping SIDs to
@@ -88,13 +95,14 @@ public final class SipDomainsAuthRegistrationsCredentialListMappingsNamespace: S
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping {
-        return try await SipDomainsAuthRegistrationsCredentialListMappingsMethods.fetchSipDomainsAuthRegistrationsCredentialListMappings(
-            config: config,
-            accountSid: accountSid,
-            domainSid: domainSid,
-            sid: sid,
-            requestOptions: requestOptions
-        )
+        try await SipDomainsAuthRegistrationsCredentialListMappingsMethods
+            .fetchSipDomainsAuthRegistrationsCredentialListMappings(
+                config: config,
+                accountSid: accountSid,
+                domainSid: domainSid,
+                sid: sid,
+                requestOptions: requestOptions
+            )
     }
 
     /// Delete a credential list mapping from the requested domain
@@ -105,12 +113,13 @@ public final class SipDomainsAuthRegistrationsCredentialListMappingsNamespace: S
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await SipDomainsAuthRegistrationsCredentialListMappingsMethods.deleteSipDomainsAuthRegistrationsCredentialListMappings(
-            config: config,
-            accountSid: accountSid,
-            domainSid: domainSid,
-            sid: sid,
-            requestOptions: requestOptions
-        )
+        try await SipDomainsAuthRegistrationsCredentialListMappingsMethods
+            .deleteSipDomainsAuthRegistrationsCredentialListMappings(
+                config: config,
+                accountSid: accountSid,
+                domainSid: domainSid,
+                sid: sid,
+                requestOptions: requestOptions
+            )
     }
 }

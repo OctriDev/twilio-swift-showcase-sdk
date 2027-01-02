@@ -27,7 +27,7 @@ public final class RecordingsNamespace: Sendable {
         includeSoftDeleted: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountRecording {
-        return try await RecordingsMethods.fetchRecordings(
+        try await RecordingsMethods.fetchRecordings(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -45,7 +45,7 @@ public final class RecordingsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await RecordingsMethods.deleteRecordings(
+        try await RecordingsMethods.deleteRecordings(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -61,7 +61,7 @@ public final class RecordingsNamespace: Sendable {
         options: RecordingsMethods.ListRecordingsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListRecordingsResponse {
-        return try await RecordingsMethods.listRecordings(
+        try await RecordingsMethods.listRecordings(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -76,7 +76,7 @@ public final class RecordingsNamespace: Sendable {
         options: RecordingsMethods.ListRecordingsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountRecording, Swift.Error> {
-        return RecordingsMethods.listRecordingsPaginated(
+        RecordingsMethods.listRecordingsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

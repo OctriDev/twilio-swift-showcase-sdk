@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SigningKeysMethods {
+public extension SigningKeysMethods {
     /// Lists signing keys for an account. Use the paging parameters to control which results are returned and to
     /// continue through the paginated list. The response includes signing key records and page metadata.
     ///
@@ -16,7 +16,7 @@ extension SigningKeysMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listSigningKeys(
+    static func listSigningKeys(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -27,11 +27,11 @@ extension SigningKeysMethods {
         try validateLength("AccountSid", accountSid, min: 34, max: 34)
         try sdkValidatePattern("AccountSid", accountSid, #"^AC[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -43,7 +43,8 @@ extension SigningKeysMethods {
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listSigningKeys", options: requestOptions)
+            ], decoder: .json, operationId: "listSigningKeys", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -55,7 +56,7 @@ extension SigningKeysMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listSigningKeysPaginated(
+    static func listSigningKeysPaginated(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -75,13 +76,13 @@ extension SigningKeysMethods {
         ) { $0.items }
     }
 
-    public struct ListSigningKeysPage: Sendable {
+    struct ListSigningKeysPage: Sendable {
         public let data: ListSigningKeysResponse
         public let items: [ApiV2010AccountSigningKey]
         public let hasMore: Bool
     }
 
-    public static func listSigningKeysPages(
+    static func listSigningKeysPages(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -89,7 +90,7 @@ extension SigningKeysMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListSigningKeysPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListSigningKeysResponse> = try await withRawResponse {
                 try await listSigningKeys(
                     config: config,
@@ -105,8 +106,12 @@ extension SigningKeysMethods {
                 let pageItems = (pageResponse.signingKeys ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListSigningKeysPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

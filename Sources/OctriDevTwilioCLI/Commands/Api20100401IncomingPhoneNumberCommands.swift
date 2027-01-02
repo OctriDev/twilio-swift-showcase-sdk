@@ -30,7 +30,7 @@ enum Api20100401IncomingPhoneNumberCommands: CommandGroup {
                 "--voice-receive-mode",
                 "--identity-sid",
                 "--address-sid",
-                "--bundle-sid"
+                "--bundle-sid",
             ],
             run: runUpdateIncomingPhoneNumbers
         ),
@@ -51,7 +51,7 @@ enum Api20100401IncomingPhoneNumberCommands: CommandGroup {
                 "--origin",
                 "--page-size",
                 "--page",
-                "--page-token"
+                "--page-token",
             ],
             run: runListIncomingPhoneNumbers
         ),
@@ -81,7 +81,7 @@ enum Api20100401IncomingPhoneNumberCommands: CommandGroup {
                 "--voice-receive-mode",
                 "--bundle-sid",
                 "--phone-number",
-                "--area-code"
+                "--area-code",
             ],
             run: runCreateIncomingPhoneNumbers
         ),

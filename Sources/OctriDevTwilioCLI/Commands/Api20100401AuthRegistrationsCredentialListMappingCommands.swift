@@ -30,12 +30,13 @@ enum Api20100401AuthRegistrationsCredentialListMappingCommands: CommandGroup {
         config: ClientConfig
     ) async throws {
         try await printAnswer(
-            SipDomainsAuthRegistrationsCredentialListMappingsMethods.createSipDomainsAuthRegistrationsCredentialListMappings(
-                config: config,
-                accountSid: arguments.requiredString("--account-sid"),
-                domainSid: arguments.requiredString("--domain-sid"),
-                credentialListSid: arguments.requiredString("--credential-list-sid")
-            )
+            SipDomainsAuthRegistrationsCredentialListMappingsMethods
+                .createSipDomainsAuthRegistrationsCredentialListMappings(
+                    config: config,
+                    accountSid: arguments.requiredString("--account-sid"),
+                    domainSid: arguments.requiredString("--domain-sid"),
+                    credentialListSid: arguments.requiredString("--credential-list-sid")
+                )
         )
     }
 
@@ -44,14 +45,15 @@ enum Api20100401AuthRegistrationsCredentialListMappingCommands: CommandGroup {
         config: ClientConfig
     ) async throws {
         try await printAnswer(
-            SipDomainsAuthRegistrationsCredentialListMappingsMethods.listSipDomainsAuthRegistrationsCredentialListMappings(
-                config: config,
-                accountSid: arguments.requiredString("--account-sid"),
-                domainSid: arguments.requiredString("--domain-sid"),
-                pageSize: arguments.optionalInt("--page-size"),
-                page: arguments.optionalInt("--page"),
-                pageToken: arguments.optionalString("--page-token")
-            )
+            SipDomainsAuthRegistrationsCredentialListMappingsMethods
+                .listSipDomainsAuthRegistrationsCredentialListMappings(
+                    config: config,
+                    accountSid: arguments.requiredString("--account-sid"),
+                    domainSid: arguments.requiredString("--domain-sid"),
+                    pageSize: arguments.optionalInt("--page-size"),
+                    page: arguments.optionalInt("--page"),
+                    pageToken: arguments.optionalString("--page-token")
+                )
         )
     }
 
@@ -60,12 +62,13 @@ enum Api20100401AuthRegistrationsCredentialListMappingCommands: CommandGroup {
         config: ClientConfig
     ) async throws {
         try await printAnswer(
-            SipDomainsAuthRegistrationsCredentialListMappingsMethods.fetchSipDomainsAuthRegistrationsCredentialListMappings(
-                config: config,
-                accountSid: arguments.requiredString("--account-sid"),
-                domainSid: arguments.requiredString("--domain-sid"),
-                sid: arguments.requiredString("--sid")
-            )
+            SipDomainsAuthRegistrationsCredentialListMappingsMethods
+                .fetchSipDomainsAuthRegistrationsCredentialListMappings(
+                    config: config,
+                    accountSid: arguments.requiredString("--account-sid"),
+                    domainSid: arguments.requiredString("--domain-sid"),
+                    sid: arguments.requiredString("--sid")
+                )
         )
     }
 
@@ -73,11 +76,12 @@ enum Api20100401AuthRegistrationsCredentialListMappingCommands: CommandGroup {
         _ arguments: CLIArguments,
         config: ClientConfig
     ) async throws {
-        _ = try await SipDomainsAuthRegistrationsCredentialListMappingsMethods.deleteSipDomainsAuthRegistrationsCredentialListMappings(
-            config: config,
-            accountSid: arguments.requiredString("--account-sid"),
-            domainSid: arguments.requiredString("--domain-sid"),
-            sid: arguments.requiredString("--sid")
-        )
+        _ = try await SipDomainsAuthRegistrationsCredentialListMappingsMethods
+            .deleteSipDomainsAuthRegistrationsCredentialListMappings(
+                config: config,
+                accountSid: arguments.requiredString("--account-sid"),
+                domainSid: arguments.requiredString("--domain-sid"),
+                sid: arguments.requiredString("--sid")
+            )
     }
 }

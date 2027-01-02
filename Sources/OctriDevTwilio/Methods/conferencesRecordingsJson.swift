@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConferencesRecordingsMethods {
-    public struct ListConferencesRecordingsOptions: Codable, Sendable {
+public extension ConferencesRecordingsMethods {
+    struct ListConferencesRecordingsOptions: Codable, Sendable {
         public var accountSid: String
         public var conferenceSid: String
         public var dateCreated: String?
@@ -69,7 +69,7 @@ extension ConferencesRecordingsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listConferencesRecordings(
+    static func listConferencesRecordings(
         config: ClientConfig,
         options: ListConferencesRecordingsOptions,
         requestOptions: RequestOptions? = nil
@@ -107,7 +107,7 @@ extension ConferencesRecordingsMethods {
                 sdkPathParameter("AccountSid", options.accountSid),
                 "/Conferences/",
                 sdkPathParameter("ConferenceSid", options.conferenceSid),
-                "/Recordings.json"
+                "/Recordings.json",
             ].joined(),
             config: config,
             query: [
@@ -117,7 +117,8 @@ extension ConferencesRecordingsMethods {
                 SdkQueryParameter("PageSize", value: options.pageSize),
                 SdkQueryParameter("Page", value: options.page),
                 SdkQueryParameter("PageToken", value: options.pageToken),
-            ], decoder: .json, operationId: "listConferencesRecordings", options: requestOptions)
+            ], decoder: .json, operationId: "listConferencesRecordings", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -151,7 +152,7 @@ extension ConferencesRecordingsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listConferencesRecordingsPaginated(
+    static func listConferencesRecordingsPaginated(
         config: ClientConfig,
         options: ListConferencesRecordingsOptions,
         requestOptions: RequestOptions? = nil
@@ -161,18 +162,18 @@ extension ConferencesRecordingsMethods {
         ) { $0.items }
     }
 
-    public struct ListConferencesRecordingsPage: Sendable {
+    struct ListConferencesRecordingsPage: Sendable {
         public let data: ListConferencesRecordingsResponse
         public let items: [ApiV2010AccountConferenceConferenceRecording]
         public let hasMore: Bool
     }
 
-    public static func listConferencesRecordingsPages(
+    static func listConferencesRecordingsPages(
         config: ClientConfig,
         options: ListConferencesRecordingsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListConferencesRecordingsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListConferencesRecordingsResponse> = try await withRawResponse {
                 try await listConferencesRecordings(config: config, options: options, requestOptions: requestOptions)
             }
@@ -183,8 +184,12 @@ extension ConferencesRecordingsMethods {
                 pageContinuation.yield(
                     ListConferencesRecordingsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

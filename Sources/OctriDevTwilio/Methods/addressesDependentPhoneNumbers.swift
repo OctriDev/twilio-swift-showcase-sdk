@@ -9,7 +9,7 @@ import Foundation
 
 public enum AddressesDependentPhoneNumbersMethods {}
 
-extension AddressesDependentPhoneNumbersMethods {
+public extension AddressesDependentPhoneNumbersMethods {
     /// Lists phone numbers that depend on a specified address in an account. Use the account and address SIDs to scope
     /// the results, and use the page parameters to navigate the list.
     ///
@@ -23,7 +23,7 @@ extension AddressesDependentPhoneNumbersMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listAddressesDependentPhoneNumbers(
+    static func listAddressesDependentPhoneNumbers(
         config: ClientConfig,
         accountSid: String,
         addressSid: String,
@@ -38,11 +38,11 @@ extension AddressesDependentPhoneNumbersMethods {
         try validateLength("AddressSid", addressSid, min: 34, max: 34)
         try sdkValidatePattern("AddressSid", addressSid, #"^AD[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -53,14 +53,15 @@ extension AddressesDependentPhoneNumbersMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Addresses/",
                 sdkPathParameter("AddressSid", addressSid),
-                "/DependentPhoneNumbers.json"
+                "/DependentPhoneNumbers.json",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listAddressesDependentPhoneNumbers", options: requestOptions)
+            ], decoder: .json, operationId: "listAddressesDependentPhoneNumbers", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -77,7 +78,7 @@ extension AddressesDependentPhoneNumbersMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listAddressesDependentPhoneNumbersPaginated(
+    static func listAddressesDependentPhoneNumbersPaginated(
         config: ClientConfig,
         accountSid: String,
         addressSid: String,
@@ -99,13 +100,13 @@ extension AddressesDependentPhoneNumbersMethods {
         ) { $0.items }
     }
 
-    public struct ListAddressesDependentPhoneNumbersPage: Sendable {
+    struct ListAddressesDependentPhoneNumbersPage: Sendable {
         public let data: ListAddressesDependentPhoneNumbersResponse
         public let items: [ApiV2010AccountAddressDependentPhoneNumber]
         public let hasMore: Bool
     }
 
-    public static func listAddressesDependentPhoneNumbersPages(
+    static func listAddressesDependentPhoneNumbersPages(
         config: ClientConfig,
         accountSid: String,
         addressSid: String,
@@ -114,7 +115,7 @@ extension AddressesDependentPhoneNumbersMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListAddressesDependentPhoneNumbersPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListAddressesDependentPhoneNumbersResponse> = try await withRawResponse {
                 try await listAddressesDependentPhoneNumbers(
                     config: config,
@@ -133,8 +134,12 @@ extension AddressesDependentPhoneNumbersMethods {
                 pageContinuation.yield(
                     ListAddressesDependentPhoneNumbersPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

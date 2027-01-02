@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipDomainsAuthCallsCredentialListMappingsMethods {
+public extension SipDomainsAuthCallsCredentialListMappingsMethods {
     /// Creates a credential list mapping for calls on a SIP domain. Supply `CredentialListSid` to identify the
     /// credential list to map; the account and domain SIDs identify where the mapping is created.
     ///
@@ -20,7 +20,7 @@ extension SipDomainsAuthCallsCredentialListMappingsMethods {
     ///   - domainSid: The SID of the SIP domain that will contain the new resource.
     ///   - credentialListSid: The SID of the CredentialList resource to map to the
     ///     SIP domain.
-    public static func createSipDomainsAuthCallsCredentialListMappings(
+    static func createSipDomainsAuthCallsCredentialListMappings(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -36,25 +36,28 @@ extension SipDomainsAuthCallsCredentialListMappingsMethods {
         try validateLength("CredentialListSid", credentialListSid, min: 34, max: 34)
         try sdkValidatePattern("CredentialListSid", credentialListSid, #"^CL[0-9a-fA-F]{32}$"#)
 
-        let requestBody = CreateSipDomainsAuthCallsCredentialListMappingsRequestBody(credentialListSid: credentialListSid)
+        let requestBody =
+            CreateSipDomainsAuthCallsCredentialListMappingsRequestBody(credentialListSid: credentialListSid)
 
-        let responseEnvelope: SdkResponse<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping> =
+        let responseEnvelope: SdkResponse<
+            ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping
+        > =
             try await sdkRequest(
-            "POST",
-            [
-                "/2010-04-01/Accounts/",
-                sdkPathParameter("AccountSid", accountSid),
-                "/SIP/Domains/",
-                sdkPathParameter("DomainSid", domainSid),
-                "/Auth/Calls/CredentialListMappings.json"
-            ].joined(),
-            config: config,
-            body: requestBody,
-            contentType: "application/x-www-form-urlencoded",
-            decoder: .json,
-            operationId: "createSipDomainsAuthCallsCredentialListMappings",
-            options: requestOptions
-        )
+                "POST",
+                [
+                    "/2010-04-01/Accounts/",
+                    sdkPathParameter("AccountSid", accountSid),
+                    "/SIP/Domains/",
+                    sdkPathParameter("DomainSid", domainSid),
+                    "/Auth/Calls/CredentialListMappings.json",
+                ].joined(),
+                config: config,
+                body: requestBody,
+                contentType: "application/x-www-form-urlencoded",
+                decoder: .json,
+                operationId: "createSipDomainsAuthCallsCredentialListMappings",
+                options: requestOptions
+            )
         return responseEnvelope.sdkResource()
     }
 }
@@ -64,6 +67,6 @@ struct CreateSipDomainsAuthCallsCredentialListMappingsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.credentialListSid, forKey: SdkCodingKey("CredentialListSid"))
+        try keyedContainer.encode(credentialListSid, forKey: SdkCodingKey("CredentialListSid"))
     }
 }

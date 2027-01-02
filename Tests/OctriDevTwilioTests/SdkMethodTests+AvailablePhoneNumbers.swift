@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("fetchAvailablePhoneNumbers")
         let actual = try await client.availablePhoneNumbers.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    countryCode: "CountryCode"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            countryCode: "CountryCode"
+        )
         try example.expect(actual)
     }
 
@@ -20,11 +20,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAvailablePhoneNumbers")
         let actual = try await client.availablePhoneNumbers.list(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 
@@ -32,32 +32,32 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAvailablePhoneNumbersLocal")
         let actual = try await client.availablePhoneNumbers.listLocal(
-                    options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersLocalOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        countryCode: "CountryCode",
-                        areaCode: 200,
-                        contains: "Contains",
-                        smsEnabled: false,
-                        mmsEnabled: false,
-                        voiceEnabled: false,
-                        excludeAllAddressRequired: false,
-                        excludeLocalAddressRequired: false,
-                        excludeForeignAddressRequired: false,
-                        beta: false,
-                        nearNumber: "NearNumber",
-                        nearLatLong: "NearLatLong",
-                        distance: 1,
-                        inPostalCode: "InPostalCode",
-                        inRegion: "InRegion",
-                        inRateCenter: "InRateCenter",
-                        inLata: "InLata",
-                        inLocality: "InLocality",
-                        faxEnabled: false,
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersLocalOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                countryCode: "CountryCode",
+                areaCode: 200,
+                contains: "Contains",
+                smsEnabled: false,
+                mmsEnabled: false,
+                voiceEnabled: false,
+                excludeAllAddressRequired: false,
+                excludeLocalAddressRequired: false,
+                excludeForeignAddressRequired: false,
+                beta: false,
+                nearNumber: "NearNumber",
+                nearLatLong: "NearLatLong",
+                distance: 1,
+                inPostalCode: "InPostalCode",
+                inRegion: "InRegion",
+                inRateCenter: "InRateCenter",
+                inLata: "InLata",
+                inLocality: "InLocality",
+                faxEnabled: false,
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -65,32 +65,32 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAvailablePhoneNumbersMachineToMachine")
         let actual = try await client.availablePhoneNumbers.listMachineToMachine(
-                    options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersMachineToMachineOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        countryCode: "CountryCode",
-                        areaCode: 200,
-                        contains: "Contains",
-                        smsEnabled: false,
-                        mmsEnabled: false,
-                        voiceEnabled: false,
-                        excludeAllAddressRequired: false,
-                        excludeLocalAddressRequired: false,
-                        excludeForeignAddressRequired: false,
-                        beta: false,
-                        nearNumber: "NearNumber",
-                        nearLatLong: "NearLatLong",
-                        distance: 1,
-                        inPostalCode: "InPostalCode",
-                        inRegion: "InRegion",
-                        inRateCenter: "InRateCenter",
-                        inLata: "InLata",
-                        inLocality: "InLocality",
-                        faxEnabled: false,
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersMachineToMachineOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                countryCode: "CountryCode",
+                areaCode: 200,
+                contains: "Contains",
+                smsEnabled: false,
+                mmsEnabled: false,
+                voiceEnabled: false,
+                excludeAllAddressRequired: false,
+                excludeLocalAddressRequired: false,
+                excludeForeignAddressRequired: false,
+                beta: false,
+                nearNumber: "NearNumber",
+                nearLatLong: "NearLatLong",
+                distance: 1,
+                inPostalCode: "InPostalCode",
+                inRegion: "InRegion",
+                inRateCenter: "InRateCenter",
+                inLata: "InLata",
+                inLocality: "InLocality",
+                faxEnabled: false,
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -98,32 +98,32 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAvailablePhoneNumbersMobile")
         let actual = try await client.availablePhoneNumbers.listMobile(
-                    options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersMobileOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        countryCode: "CountryCode",
-                        areaCode: 200,
-                        contains: "Contains",
-                        smsEnabled: false,
-                        mmsEnabled: false,
-                        voiceEnabled: false,
-                        excludeAllAddressRequired: false,
-                        excludeLocalAddressRequired: false,
-                        excludeForeignAddressRequired: false,
-                        beta: false,
-                        nearNumber: "NearNumber",
-                        nearLatLong: "NearLatLong",
-                        distance: 1,
-                        inPostalCode: "InPostalCode",
-                        inRegion: "InRegion",
-                        inRateCenter: "InRateCenter",
-                        inLata: "InLata",
-                        inLocality: "InLocality",
-                        faxEnabled: false,
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersMobileOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                countryCode: "CountryCode",
+                areaCode: 200,
+                contains: "Contains",
+                smsEnabled: false,
+                mmsEnabled: false,
+                voiceEnabled: false,
+                excludeAllAddressRequired: false,
+                excludeLocalAddressRequired: false,
+                excludeForeignAddressRequired: false,
+                beta: false,
+                nearNumber: "NearNumber",
+                nearLatLong: "NearLatLong",
+                distance: 1,
+                inPostalCode: "InPostalCode",
+                inRegion: "InRegion",
+                inRateCenter: "InRateCenter",
+                inLata: "InLata",
+                inLocality: "InLocality",
+                faxEnabled: false,
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -131,32 +131,32 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAvailablePhoneNumbersNational")
         let actual = try await client.availablePhoneNumbers.listNational(
-                    options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersNationalOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        countryCode: "CountryCode",
-                        areaCode: 200,
-                        contains: "Contains",
-                        smsEnabled: false,
-                        mmsEnabled: false,
-                        voiceEnabled: false,
-                        excludeAllAddressRequired: false,
-                        excludeLocalAddressRequired: false,
-                        excludeForeignAddressRequired: false,
-                        beta: false,
-                        nearNumber: "NearNumber",
-                        nearLatLong: "NearLatLong",
-                        distance: 1,
-                        inPostalCode: "InPostalCode",
-                        inRegion: "InRegion",
-                        inRateCenter: "InRateCenter",
-                        inLata: "InLata",
-                        inLocality: "InLocality",
-                        faxEnabled: false,
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersNationalOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                countryCode: "CountryCode",
+                areaCode: 200,
+                contains: "Contains",
+                smsEnabled: false,
+                mmsEnabled: false,
+                voiceEnabled: false,
+                excludeAllAddressRequired: false,
+                excludeLocalAddressRequired: false,
+                excludeForeignAddressRequired: false,
+                beta: false,
+                nearNumber: "NearNumber",
+                nearLatLong: "NearLatLong",
+                distance: 1,
+                inPostalCode: "InPostalCode",
+                inRegion: "InRegion",
+                inRateCenter: "InRateCenter",
+                inLata: "InLata",
+                inLocality: "InLocality",
+                faxEnabled: false,
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -164,32 +164,32 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAvailablePhoneNumbersSharedCost")
         let actual = try await client.availablePhoneNumbers.listSharedCost(
-                    options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersSharedCostOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        countryCode: "CountryCode",
-                        areaCode: 200,
-                        contains: "Contains",
-                        smsEnabled: false,
-                        mmsEnabled: false,
-                        voiceEnabled: false,
-                        excludeAllAddressRequired: false,
-                        excludeLocalAddressRequired: false,
-                        excludeForeignAddressRequired: false,
-                        beta: false,
-                        nearNumber: "NearNumber",
-                        nearLatLong: "NearLatLong",
-                        distance: 1,
-                        inPostalCode: "InPostalCode",
-                        inRegion: "InRegion",
-                        inRateCenter: "InRateCenter",
-                        inLata: "InLata",
-                        inLocality: "InLocality",
-                        faxEnabled: false,
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersSharedCostOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                countryCode: "CountryCode",
+                areaCode: 200,
+                contains: "Contains",
+                smsEnabled: false,
+                mmsEnabled: false,
+                voiceEnabled: false,
+                excludeAllAddressRequired: false,
+                excludeLocalAddressRequired: false,
+                excludeForeignAddressRequired: false,
+                beta: false,
+                nearNumber: "NearNumber",
+                nearLatLong: "NearLatLong",
+                distance: 1,
+                inPostalCode: "InPostalCode",
+                inRegion: "InRegion",
+                inRateCenter: "InRateCenter",
+                inLata: "InLata",
+                inLocality: "InLocality",
+                faxEnabled: false,
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -197,32 +197,32 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAvailablePhoneNumbersTollFree")
         let actual = try await client.availablePhoneNumbers.listTollFree(
-                    options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersTollFreeOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        countryCode: "CountryCode",
-                        areaCode: 200,
-                        contains: "Contains",
-                        smsEnabled: false,
-                        mmsEnabled: false,
-                        voiceEnabled: false,
-                        excludeAllAddressRequired: false,
-                        excludeLocalAddressRequired: false,
-                        excludeForeignAddressRequired: false,
-                        beta: false,
-                        nearNumber: "NearNumber",
-                        nearLatLong: "NearLatLong",
-                        distance: 1,
-                        inPostalCode: "InPostalCode",
-                        inRegion: "InRegion",
-                        inRateCenter: "InRateCenter",
-                        inLata: "InLata",
-                        inLocality: "InLocality",
-                        faxEnabled: false,
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersTollFreeOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                countryCode: "CountryCode",
+                areaCode: 200,
+                contains: "Contains",
+                smsEnabled: false,
+                mmsEnabled: false,
+                voiceEnabled: false,
+                excludeAllAddressRequired: false,
+                excludeLocalAddressRequired: false,
+                excludeForeignAddressRequired: false,
+                beta: false,
+                nearNumber: "NearNumber",
+                nearLatLong: "NearLatLong",
+                distance: 1,
+                inPostalCode: "InPostalCode",
+                inRegion: "InRegion",
+                inRateCenter: "InRateCenter",
+                inLata: "InLata",
+                inLocality: "InLocality",
+                faxEnabled: false,
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -230,32 +230,32 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAvailablePhoneNumbersVoip")
         let actual = try await client.availablePhoneNumbers.listVoip(
-                    options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersVoipOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        countryCode: "CountryCode",
-                        areaCode: 200,
-                        contains: "Contains",
-                        smsEnabled: false,
-                        mmsEnabled: false,
-                        voiceEnabled: false,
-                        excludeAllAddressRequired: false,
-                        excludeLocalAddressRequired: false,
-                        excludeForeignAddressRequired: false,
-                        beta: false,
-                        nearNumber: "NearNumber",
-                        nearLatLong: "NearLatLong",
-                        distance: 1,
-                        inPostalCode: "InPostalCode",
-                        inRegion: "InRegion",
-                        inRateCenter: "InRateCenter",
-                        inLata: "InLata",
-                        inLocality: "InLocality",
-                        faxEnabled: false,
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: AvailablePhoneNumbersMethods.ListAvailablePhoneNumbersVoipOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                countryCode: "CountryCode",
+                areaCode: 200,
+                contains: "Contains",
+                smsEnabled: false,
+                mmsEnabled: false,
+                voiceEnabled: false,
+                excludeAllAddressRequired: false,
+                excludeLocalAddressRequired: false,
+                excludeForeignAddressRequired: false,
+                beta: false,
+                nearNumber: "NearNumber",
+                nearLatLong: "NearLatLong",
+                distance: 1,
+                inPostalCode: "InPostalCode",
+                inRegion: "InRegion",
+                inRateCenter: "InRateCenter",
+                inLata: "InLata",
+                inLocality: "InLocality",
+                faxEnabled: false,
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 }

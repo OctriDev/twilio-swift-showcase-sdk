@@ -24,7 +24,7 @@ public final class RecordingsAddOnResultsPayloadsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload {
-        return try await RecordingsAddOnResultsPayloadsMethods.fetchRecordingsAddOnResultsPayloads(
+        try await RecordingsAddOnResultsPayloadsMethods.fetchRecordingsAddOnResultsPayloads(
             config: config,
             accountSid: accountSid,
             referenceSid: referenceSid,
@@ -43,7 +43,7 @@ public final class RecordingsAddOnResultsPayloadsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await RecordingsAddOnResultsPayloadsMethods.deleteRecordingsAddOnResultsPayloads(
+        try await RecordingsAddOnResultsPayloadsMethods.deleteRecordingsAddOnResultsPayloads(
             config: config,
             accountSid: accountSid,
             referenceSid: referenceSid,
@@ -66,7 +66,7 @@ public final class RecordingsAddOnResultsPayloadsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListRecordingsAddOnResultsPayloadsResponse {
-        return try await RecordingsAddOnResultsPayloadsMethods.listRecordingsAddOnResultsPayloads(
+        try await RecordingsAddOnResultsPayloadsMethods.listRecordingsAddOnResultsPayloads(
             config: config,
             accountSid: accountSid,
             referenceSid: referenceSid,
@@ -91,7 +91,7 @@ public final class RecordingsAddOnResultsPayloadsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload, Swift.Error> {
-        return RecordingsAddOnResultsPayloadsMethods.listRecordingsAddOnResultsPayloadsPaginated(
+        RecordingsAddOnResultsPayloadsMethods.listRecordingsAddOnResultsPayloadsPaginated(
             config: config,
             accountSid: accountSid,
             referenceSid: referenceSid,
@@ -116,7 +116,7 @@ public final class RecordingsAddOnResultsPayloadsNamespace: Sendable {
         payloadSid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await RecordingsAddOnResultsPayloadsMethods.fetchRecordingsAddOnResultsPayloadsData(
+        try await RecordingsAddOnResultsPayloadsMethods.fetchRecordingsAddOnResultsPayloadsData(
             config: config,
             accountSid: accountSid,
             referenceSid: referenceSid,

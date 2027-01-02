@@ -9,18 +9,18 @@ extension SdkMethodTests {
     func testDeleteOutgoingCallerIds() async throws {
         let client = try mockClient()
         _ = try await client.outgoingCallerIds.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 
     func testFetchOutgoingCallerIds() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchOutgoingCallerIds")
         let actual = try await client.outgoingCallerIds.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -28,13 +28,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listOutgoingCallerIds")
         let actual = try await client.outgoingCallerIds.list(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    phoneNumber: "+15555550100",
-                    friendlyName: "Example Name",
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            phoneNumber: "+15555550100",
+            friendlyName: "Example Name",
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 
@@ -42,10 +42,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateOutgoingCallerIds")
         let actual = try await client.outgoingCallerIds.update(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    friendlyName: "friendly_name"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            friendlyName: "friendly_name"
+        )
         try example.expect(actual)
     }
 }

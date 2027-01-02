@@ -33,7 +33,7 @@ enum Api20100401MessageCommands: CommandGroup {
                 "--messaging-service-sid",
                 "--body",
                 "--media-url",
-                "--content-sid"
+                "--content-sid",
             ],
             run: runCreateMessages
         ),

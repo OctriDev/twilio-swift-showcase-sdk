@@ -9,7 +9,7 @@ import Foundation
 
 public enum RecordingsMethods {}
 
-extension RecordingsMethods {
+public extension RecordingsMethods {
     /// Retrieves a recording by its SID. Set `IncludeSoftDeleted` to include metadata for recordings that have been
     /// deleted; that metadata is retained for 40 days.
     ///
@@ -24,7 +24,7 @@ extension RecordingsMethods {
     ///   - includeSoftDeleted: A boolean parameter indicating whether to retrieve
     ///     soft deleted recordings or not. Recordings metadata are kept after deletion
     ///     for a retention period of 40 days.
-    public static func fetchRecordings(
+    static func fetchRecordings(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -44,12 +44,13 @@ extension RecordingsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Recordings/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("IncludeSoftDeleted", value: includeSoftDeleted),
-            ], decoder: .json, operationId: "fetchRecordings", options: requestOptions)
+            ], decoder: .json, operationId: "fetchRecordings", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

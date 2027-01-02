@@ -18,7 +18,7 @@ public final class CallsPaymentsNamespace: Sendable {
         options: CallsPaymentsMethods.CreateCallsPaymentsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountCallPayments {
-        return try await CallsPaymentsMethods.createCallsPayments(
+        try await CallsPaymentsMethods.createCallsPayments(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -36,7 +36,7 @@ public final class CallsPaymentsNamespace: Sendable {
         status: PaymentsEnumStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountCallPayments {
-        return try await CallsPaymentsMethods.updateCallsPayments(
+        try await CallsPaymentsMethods.updateCallsPayments(
             config: config,
             accountSid: accountSid,
             callSid: callSid,

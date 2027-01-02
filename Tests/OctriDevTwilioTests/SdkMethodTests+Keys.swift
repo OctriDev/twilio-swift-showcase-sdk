@@ -10,27 +10,27 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createKeys")
         let actual = try await client.keys.create(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    friendlyName: "foo"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            friendlyName: "foo"
+        )
         try example.expect(actual)
     }
 
     func testDeleteKeys() async throws {
         let client = try mockClient()
         _ = try await client.keys.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "SKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "SKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 
     func testFetchKeys() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchKeys")
         let actual = try await client.keys.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "SKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "SKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -38,11 +38,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listKeys")
         let actual = try await client.keys.list(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 
@@ -50,10 +50,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateKeys")
         let actual = try await client.keys.update(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "SKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    friendlyName: "foo"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "SKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            friendlyName: "foo"
+        )
         try example.expect(actual)
     }
 }

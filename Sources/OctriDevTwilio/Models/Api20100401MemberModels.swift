@@ -52,20 +52,20 @@ public struct ApiV2010AccountQueueMember: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiV2010AccountQueueMember {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountQueueMember {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.callSid = try container.sdkDecodeIfPresent(.callSid)
-        self.dateEnqueued = try container.sdkDecodeIfPresent(.dateEnqueued)
-        self.position = try container.sdkDecodeIfPresent(.position)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.waitTime = try container.sdkDecodeIfPresent(.waitTime)
-        self.queueSid = try container.sdkDecodeIfPresent(.queueSid)
-        if let value = self.callSid {
+        callSid = try container.sdkDecodeIfPresent(.callSid)
+        dateEnqueued = try container.sdkDecodeIfPresent(.dateEnqueued)
+        position = try container.sdkDecodeIfPresent(.position)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        waitTime = try container.sdkDecodeIfPresent(.waitTime)
+        queueSid = try container.sdkDecodeIfPresent(.queueSid)
+        if let value = callSid {
             try validateLength("call_sid", value, min: 34, max: 34)
             try sdkValidatePattern("call_sid", value, #"^CA[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.queueSid {
+        if let value = queueSid {
             try validateLength("queue_sid", value, min: 34, max: 34)
             try sdkValidatePattern("queue_sid", value, #"^QU[0-9a-fA-F]{32}$"#)
         }

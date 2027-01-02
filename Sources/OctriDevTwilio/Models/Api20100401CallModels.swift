@@ -187,56 +187,56 @@ public struct ApiV2010AccountCall: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiV2010AccountCall {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.parentCallSid = try container.sdkDecodeIfPresent(.parentCallSid)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.to = try container.sdkDecodeIfPresent(.to)
-        self.toFormatted = try container.sdkDecodeIfPresent(.toFormatted)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.fromFormatted = try container.sdkDecodeIfPresent(.fromFormatted)
-        self.phoneNumberSid = try container.sdkDecodeIfPresent(.phoneNumberSid)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.startTime = try container.sdkDecodeIfPresent(.startTime)
-        self.endTime = try container.sdkDecodeIfPresent(.endTime)
-        self.duration = try container.sdkDecodeIfPresent(.duration)
-        self.price = try container.sdkDecodeIfPresent(.price)
-        self.priceUnit = try container.sdkDecodeIfPresent(.priceUnit)
-        self.direction = try container.sdkDecodeIfPresent(.direction)
-        self.answeredBy = try container.sdkDecodeIfPresent(.answeredBy)
-        self.apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
-        self.forwardedFrom = try container.sdkDecodeIfPresent(.forwardedFrom)
-        self.groupSid = try container.sdkDecodeIfPresent(.groupSid)
-        self.callerName = try container.sdkDecodeIfPresent(.callerName)
-        self.queueTime = try container.sdkDecodeIfPresent(.queueTime)
-        self.trunkSid = try container.sdkDecodeIfPresent(.trunkSid)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
-        if let value = self.sid {
+        sid = try container.sdkDecodeIfPresent(.sid)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        parentCallSid = try container.sdkDecodeIfPresent(.parentCallSid)
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        to = try container.sdkDecodeIfPresent(.to)
+        toFormatted = try container.sdkDecodeIfPresent(.toFormatted)
+        from = try container.sdkDecodeIfPresent(.from)
+        fromFormatted = try container.sdkDecodeIfPresent(.fromFormatted)
+        phoneNumberSid = try container.sdkDecodeIfPresent(.phoneNumberSid)
+        status = try container.sdkDecodeIfPresent(.status)
+        startTime = try container.sdkDecodeIfPresent(.startTime)
+        endTime = try container.sdkDecodeIfPresent(.endTime)
+        duration = try container.sdkDecodeIfPresent(.duration)
+        price = try container.sdkDecodeIfPresent(.price)
+        priceUnit = try container.sdkDecodeIfPresent(.priceUnit)
+        direction = try container.sdkDecodeIfPresent(.direction)
+        answeredBy = try container.sdkDecodeIfPresent(.answeredBy)
+        apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
+        forwardedFrom = try container.sdkDecodeIfPresent(.forwardedFrom)
+        groupSid = try container.sdkDecodeIfPresent(.groupSid)
+        callerName = try container.sdkDecodeIfPresent(.callerName)
+        queueTime = try container.sdkDecodeIfPresent(.queueTime)
+        trunkSid = try container.sdkDecodeIfPresent(.trunkSid)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^CA[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.parentCallSid {
+        if let value = parentCallSid {
             try validateLength("parent_call_sid", value, min: 34, max: 34)
             try sdkValidatePattern("parent_call_sid", value, #"^CA[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.accountSid {
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.phoneNumberSid {
+        if let value = phoneNumberSid {
             try validateLength("phone_number_sid", value, min: 34, max: 34)
             try sdkValidatePattern("phone_number_sid", value, #"^PN[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.groupSid {
+        if let value = groupSid {
             try validateLength("group_sid", value, min: 34, max: 34)
             try sdkValidatePattern("group_sid", value, #"^GP[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.trunkSid {
+        if let value = trunkSid {
             try validateLength("trunk_sid", value, min: 34, max: 34)
             try sdkValidatePattern("trunk_sid", value, #"^TK[0-9a-fA-F]{32}$"#)
         }

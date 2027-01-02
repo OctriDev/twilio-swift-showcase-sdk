@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipDomainsAuthCallsCredentialListMappingsMethods {
+public extension SipDomainsAuthCallsCredentialListMappingsMethods {
     /// Delete a credential list mapping from the requested domain
     ///
     /// - Parameters:
@@ -17,7 +17,7 @@ extension SipDomainsAuthCallsCredentialListMappingsMethods {
     ///   - domainSid: The SID of the SIP domain that contains the resource to delete.
     ///   - sid: The Twilio-provided string that uniquely identifies the
     ///     CredentialListMapping resource to delete.
-    public static func deleteSipDomainsAuthCallsCredentialListMappings(
+    static func deleteSipDomainsAuthCallsCredentialListMappings(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -42,7 +42,7 @@ extension SipDomainsAuthCallsCredentialListMappingsMethods {
                 sdkPathParameter("DomainSid", domainSid),
                 "/Auth/Calls/CredentialListMappings/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

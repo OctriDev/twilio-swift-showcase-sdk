@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RecordingsAddOnResultsPayloadsMethods {
+public extension RecordingsAddOnResultsPayloadsMethods {
     /// Retrieves the stored data for a payload belonging to an AddOnResult for a recording. Use the account, recording,
     /// result, and payload SIDs to identify the data resource; the response provides a redirect to the stored payload
     /// data.
@@ -24,7 +24,7 @@ extension RecordingsAddOnResultsPayloadsMethods {
     ///     belongs.
     ///   - payloadSid: The Twilio-provided string that uniquely identifies the
     ///     Recording AddOnResult Payload resource to fetch.
-    public static func fetchRecordingsAddOnResultsPayloadsData(
+    static func fetchRecordingsAddOnResultsPayloadsData(
         config: ClientConfig,
         accountSid: String,
         referenceSid: String,
@@ -55,16 +55,16 @@ extension RecordingsAddOnResultsPayloadsMethods {
                 sdkPathParameter("AddOnResultSid", addOnResultSid),
                 "/Payloads/",
                 sdkPathParameter("PayloadSid", payloadSid),
-                "/Data.json"
+                "/Data.json",
             ].joined(),
             config: config,
             decoder: .empty,
             operationId: "fetchRecordingsAddOnResultsPayloadsData",
             options: requestOptions,
-            errors:
-                [
-                    "307": ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData.self
-                ]
+            errors: [
+                "307": ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadRecordingAddOnResultPayloadData
+                    .self,
+            ]
         )
         return responseEnvelope.data
     }

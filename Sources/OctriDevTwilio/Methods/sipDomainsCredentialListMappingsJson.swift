@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipDomainsCredentialListMappingsMethods {
+public extension SipDomainsCredentialListMappingsMethods {
     /// Create a CredentialListMapping resource for an account.
     ///
     /// - Parameters:
@@ -18,7 +18,7 @@ extension SipDomainsCredentialListMappingsMethods {
     ///     for which the CredentialList resource will be mapped.
     ///   - credentialListSid: A 34 character string that uniquely identifies the
     ///     CredentialList resource to map to the SIP domain.
-    public static func createSipDomainsCredentialListMappings(
+    static func createSipDomainsCredentialListMappings(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -43,7 +43,7 @@ extension SipDomainsCredentialListMappingsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/SIP/Domains/",
                 sdkPathParameter("DomainSid", domainSid),
-                "/CredentialListMappings.json"
+                "/CredentialListMappings.json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -61,6 +61,6 @@ struct CreateSipDomainsCredentialListMappingsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.credentialListSid, forKey: SdkCodingKey("CredentialListSid"))
+        try keyedContainer.encode(credentialListSid, forKey: SdkCodingKey("CredentialListSid"))
     }
 }

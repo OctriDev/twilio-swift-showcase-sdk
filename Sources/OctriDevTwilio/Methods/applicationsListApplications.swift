@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ApplicationsMethods {
+public extension ApplicationsMethods {
     /// Lists application resources created by a specific account. Filter the results by `FriendlyName`, and use the
     /// pagination parameters to navigate the list.
     ///
@@ -23,7 +23,7 @@ extension ApplicationsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listApplications(
+    static func listApplications(
         config: ClientConfig,
         accountSid: String,
         friendlyName: String? = nil,
@@ -35,11 +35,11 @@ extension ApplicationsMethods {
         try validateLength("AccountSid", accountSid, min: 34, max: 34)
         try sdkValidatePattern("AccountSid", accountSid, #"^AC[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -52,7 +52,8 @@ extension ApplicationsMethods {
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listApplications", options: requestOptions)
+            ], decoder: .json, operationId: "listApplications", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -71,7 +72,7 @@ extension ApplicationsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listApplicationsPaginated(
+    static func listApplicationsPaginated(
         config: ClientConfig,
         accountSid: String,
         friendlyName: String? = nil,
@@ -93,13 +94,13 @@ extension ApplicationsMethods {
         ) { $0.items }
     }
 
-    public struct ListApplicationsPage: Sendable {
+    struct ListApplicationsPage: Sendable {
         public let data: ListApplicationsResponse
         public let items: [ApiV2010AccountApplication]
         public let hasMore: Bool
     }
 
-    public static func listApplicationsPages(
+    static func listApplicationsPages(
         config: ClientConfig,
         accountSid: String,
         friendlyName: String? = nil,
@@ -108,7 +109,7 @@ extension ApplicationsMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListApplicationsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListApplicationsResponse> = try await withRawResponse {
                 try await listApplications(
                     config: config,
@@ -125,8 +126,12 @@ extension ApplicationsMethods {
                 let pageItems = (pageResponse.applications ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListApplicationsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

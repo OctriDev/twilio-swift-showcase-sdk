@@ -44,7 +44,7 @@ enum Api20100401CallCommands: CommandGroup {
                 "--client-notification-url",
                 "--url",
                 "--twiml",
-                "--application-sid"
+                "--application-sid",
             ],
             run: runCreateCalls
         ),
@@ -59,7 +59,7 @@ enum Api20100401CallCommands: CommandGroup {
                 "--end-time",
                 "--page-size",
                 "--page",
-                "--page-token"
+                "--page-token",
             ],
             run: runListCalls
         ),
@@ -76,7 +76,7 @@ enum Api20100401CallCommands: CommandGroup {
                 "--status-callback",
                 "--status-callback-method",
                 "--twiml",
-                "--time-limit"
+                "--time-limit",
             ],
             run: runUpdateCalls
         ),

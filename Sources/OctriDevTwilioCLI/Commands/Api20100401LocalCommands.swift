@@ -29,7 +29,7 @@ enum Api20100401LocalCommands: CommandGroup {
                 "--fax-enabled",
                 "--page-size",
                 "--page",
-                "--page-token"
+                "--page-token",
             ],
             run: runListAvailablePhoneNumbersLocal
         ),

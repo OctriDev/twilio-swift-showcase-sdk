@@ -23,13 +23,14 @@ public final class SipDomainsAuthCallsIpAccessControlListMappingsNamespace: Send
         ipAccessControlListSid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping {
-        return try await SipDomainsAuthCallsIpAccessControlListMappingsMethods.createSipDomainsAuthCallsIpAccessControlListMappings(
-            config: config,
-            accountSid: accountSid,
-            domainSid: domainSid,
-            ipAccessControlListSid: ipAccessControlListSid,
-            requestOptions: requestOptions
-        )
+        try await SipDomainsAuthCallsIpAccessControlListMappingsMethods
+            .createSipDomainsAuthCallsIpAccessControlListMappings(
+                config: config,
+                accountSid: accountSid,
+                domainSid: domainSid,
+                ipAccessControlListSid: ipAccessControlListSid,
+                requestOptions: requestOptions
+            )
     }
 
     /// Lists IP Access Control List mappings associated with a SIP domain. Use `PageSize`, `Page`, and `PageToken` to
@@ -44,15 +45,16 @@ public final class SipDomainsAuthCallsIpAccessControlListMappingsNamespace: Send
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSipDomainsAuthCallsIpAccessControlListMappingsResponse {
-        return try await SipDomainsAuthCallsIpAccessControlListMappingsMethods.listSipDomainsAuthCallsIpAccessControlListMappings(
-            config: config,
-            accountSid: accountSid,
-            domainSid: domainSid,
-            pageSize: pageSize,
-            page: page,
-            pageToken: pageToken,
-            requestOptions: requestOptions
-        )
+        try await SipDomainsAuthCallsIpAccessControlListMappingsMethods
+            .listSipDomainsAuthCallsIpAccessControlListMappings(
+                config: config,
+                accountSid: accountSid,
+                domainSid: domainSid,
+                pageSize: pageSize,
+                page: page,
+                pageToken: pageToken,
+                requestOptions: requestOptions
+            )
     }
 
     /// Lists IP Access Control List mappings associated with a SIP domain. Use `PageSize`, `Page`, and `PageToken` to
@@ -66,16 +68,21 @@ public final class SipDomainsAuthCallsIpAccessControlListMappingsNamespace: Send
         page: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
-    ) -> AsyncThrowingStream<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping, Swift.Error> {
-        return SipDomainsAuthCallsIpAccessControlListMappingsMethods.listSipDomainsAuthCallsIpAccessControlListMappingsPaginated(
-            config: config,
-            accountSid: accountSid,
-            domainSid: domainSid,
-            pageSize: pageSize,
-            page: page,
-            pageToken: pageToken,
-            requestOptions: requestOptions
-        )
+    )
+        -> AsyncThrowingStream<
+            ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping,
+            Swift.Error
+        > {
+        SipDomainsAuthCallsIpAccessControlListMappingsMethods
+            .listSipDomainsAuthCallsIpAccessControlListMappingsPaginated(
+                config: config,
+                accountSid: accountSid,
+                domainSid: domainSid,
+                pageSize: pageSize,
+                page: page,
+                pageToken: pageToken,
+                requestOptions: requestOptions
+            )
     }
 
     /// Retrieves a specific IP Access Control List mapping from a SIP domain. Provide the account, domain, and mapping
@@ -88,13 +95,14 @@ public final class SipDomainsAuthCallsIpAccessControlListMappingsNamespace: Send
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping {
-        return try await SipDomainsAuthCallsIpAccessControlListMappingsMethods.fetchSipDomainsAuthCallsIpAccessControlListMappings(
-            config: config,
-            accountSid: accountSid,
-            domainSid: domainSid,
-            sid: sid,
-            requestOptions: requestOptions
-        )
+        try await SipDomainsAuthCallsIpAccessControlListMappingsMethods
+            .fetchSipDomainsAuthCallsIpAccessControlListMappings(
+                config: config,
+                accountSid: accountSid,
+                domainSid: domainSid,
+                sid: sid,
+                requestOptions: requestOptions
+            )
     }
 
     /// Delete an IP Access Control List mapping from the requested domain
@@ -105,12 +113,13 @@ public final class SipDomainsAuthCallsIpAccessControlListMappingsNamespace: Send
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await SipDomainsAuthCallsIpAccessControlListMappingsMethods.deleteSipDomainsAuthCallsIpAccessControlListMappings(
-            config: config,
-            accountSid: accountSid,
-            domainSid: domainSid,
-            sid: sid,
-            requestOptions: requestOptions
-        )
+        try await SipDomainsAuthCallsIpAccessControlListMappingsMethods
+            .deleteSipDomainsAuthCallsIpAccessControlListMappings(
+                config: config,
+                accountSid: accountSid,
+                domainSid: domainSid,
+                sid: sid,
+                requestOptions: requestOptions
+            )
     }
 }

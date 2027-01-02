@@ -22,7 +22,7 @@ public final class TranscriptionsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountTranscription {
-        return try await TranscriptionsMethods.fetchTranscriptions(
+        try await TranscriptionsMethods.fetchTranscriptions(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -37,7 +37,7 @@ public final class TranscriptionsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TranscriptionsMethods.deleteTranscriptions(
+        try await TranscriptionsMethods.deleteTranscriptions(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -56,7 +56,7 @@ public final class TranscriptionsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListTranscriptionsResponse {
-        return try await TranscriptionsMethods.listTranscriptions(
+        try await TranscriptionsMethods.listTranscriptions(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,
@@ -77,7 +77,7 @@ public final class TranscriptionsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountTranscription, Swift.Error> {
-        return TranscriptionsMethods.listTranscriptionsPaginated(
+        TranscriptionsMethods.listTranscriptionsPaginated(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,

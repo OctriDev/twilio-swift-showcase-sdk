@@ -9,7 +9,7 @@ import Foundation
 
 public enum CallsRecordingsMethods {}
 
-extension CallsRecordingsMethods {
+public extension CallsRecordingsMethods {
     /// Updates the status or pause behavior of a recording associated with a call. Supply the required `Status` field
     /// to pause, stop, or resume the recording, and use `Twilio.CURRENT` as the recording identifier to target the
     /// current active recording.
@@ -33,7 +33,7 @@ extension CallsRecordingsMethods {
     ///     pause period, while `silence` will replace the actual audio of the call with
     ///     silence during the pause period. This parameter only applies when setting
     ///     `status` is set to `paused`.
-    public static func updateCallsRecordings(
+    static func updateCallsRecordings(
         config: ClientConfig,
         accountSid: String,
         callSid: String,
@@ -59,7 +59,7 @@ extension CallsRecordingsMethods {
                 sdkPathParameter("CallSid", callSid),
                 "/Recordings/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -79,7 +79,7 @@ struct UpdateCallsRecordingsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.status, forKey: SdkCodingKey("Status"))
-        try keyedContainer.encodeIfPresent(self.pauseBehavior, forKey: SdkCodingKey("PauseBehavior"))
+        try keyedContainer.encode(status, forKey: SdkCodingKey("Status"))
+        try keyedContainer.encodeIfPresent(pauseBehavior, forKey: SdkCodingKey("PauseBehavior"))
     }
 }

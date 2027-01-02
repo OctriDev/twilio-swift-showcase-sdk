@@ -9,7 +9,7 @@ import Foundation
 
 public enum SipDomainsAuthCallsIpAccessControlListMappingsMethods {}
 
-extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
+public extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
     /// Retrieves a specific IP Access Control List mapping from a SIP domain. Provide the account, domain, and mapping
     /// SIDs to identify the mapping to fetch.
     ///
@@ -22,7 +22,7 @@ extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
     ///   - domainSid: The SID of the SIP domain that contains the resource to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the
     ///     IpAccessControlListMapping resource to fetch.
-    public static func fetchSipDomainsAuthCallsIpAccessControlListMappings(
+    static func fetchSipDomainsAuthCallsIpAccessControlListMappings(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -38,23 +38,25 @@ extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
         try validateLength("Sid", sid, min: 34, max: 34)
         try sdkValidatePattern("Sid", sid, #"^AL[0-9a-fA-F]{32}$"#)
 
-        let responseEnvelope: SdkResponse<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping> =
+        let responseEnvelope: SdkResponse<
+            ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping
+        > =
             try await sdkRequest(
-            "GET",
-            [
-                "/2010-04-01/Accounts/",
-                sdkPathParameter("AccountSid", accountSid),
-                "/SIP/Domains/",
-                sdkPathParameter("DomainSid", domainSid),
-                "/Auth/Calls/IpAccessControlListMappings/",
-                sdkPathParameter("Sid", sid),
-                ".json"
-            ].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "fetchSipDomainsAuthCallsIpAccessControlListMappings",
-            options: requestOptions
-        )
+                "GET",
+                [
+                    "/2010-04-01/Accounts/",
+                    sdkPathParameter("AccountSid", accountSid),
+                    "/SIP/Domains/",
+                    sdkPathParameter("DomainSid", domainSid),
+                    "/Auth/Calls/IpAccessControlListMappings/",
+                    sdkPathParameter("Sid", sid),
+                    ".json",
+                ].joined(),
+                config: config,
+                decoder: .json,
+                operationId: "fetchSipDomainsAuthCallsIpAccessControlListMappings",
+                options: requestOptions
+            )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CallsTranscriptionsMethods {
-    public struct CreateCallsTranscriptionsOptions: Codable, Sendable {
+public extension CallsTranscriptionsMethods {
+    struct CreateCallsTranscriptionsOptions: Codable, Sendable {
         public var accountSid: String
         public var callSid: String
         public var name: String?
@@ -120,7 +120,7 @@ extension CallsTranscriptionsMethods {
     ///   - transcriptionConfigurationId: The ID of the RealTimeTranscription
     ///     Configuration for configuring all the non-default behaviors in one go.
     ///   - enableProviderData: Whether the callback includes raw provider data.
-    public static func createCallsTranscriptions(
+    static func createCallsTranscriptions(
         config: ClientConfig,
         options: CreateCallsTranscriptionsOptions,
         requestOptions: RequestOptions? = nil
@@ -144,7 +144,7 @@ extension CallsTranscriptionsMethods {
                 sdkPathParameter("AccountSid", options.accountSid),
                 "/Calls/",
                 sdkPathParameter("CallSid", options.callSid),
-                "/Transcriptions.json"
+                "/Transcriptions.json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -189,53 +189,53 @@ struct CreateCallsTranscriptionsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("Name"))
-        try keyedContainer.encodeIfPresent(self.track, forKey: SdkCodingKey("Track"))
-        try keyedContainer.encodeIfPresent(self.statusCallbackUrl, forKey: SdkCodingKey("StatusCallbackUrl"))
-        try keyedContainer.encodeIfPresent(self.statusCallbackMethod, forKey: SdkCodingKey("StatusCallbackMethod"))
-        try keyedContainer.encodeIfPresent(self.inboundTrackLabel, forKey: SdkCodingKey("InboundTrackLabel"))
-        try keyedContainer.encodeIfPresent(self.outboundTrackLabel, forKey: SdkCodingKey("OutboundTrackLabel"))
-        try keyedContainer.encodeIfPresent(self.partialResults, forKey: SdkCodingKey("PartialResults"))
-        try keyedContainer.encodeIfPresent(self.languageCode, forKey: SdkCodingKey("LanguageCode"))
-        try keyedContainer.encodeIfPresent(self.transcriptionEngine, forKey: SdkCodingKey("TranscriptionEngine"))
-        try keyedContainer.encodeIfPresent(self.profanityFilter, forKey: SdkCodingKey("ProfanityFilter"))
-        try keyedContainer.encodeIfPresent(self.speechModel, forKey: SdkCodingKey("SpeechModel"))
-        try keyedContainer.encodeIfPresent(self.hints, forKey: SdkCodingKey("Hints"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("Name"))
+        try keyedContainer.encodeIfPresent(track, forKey: SdkCodingKey("Track"))
+        try keyedContainer.encodeIfPresent(statusCallbackUrl, forKey: SdkCodingKey("StatusCallbackUrl"))
+        try keyedContainer.encodeIfPresent(statusCallbackMethod, forKey: SdkCodingKey("StatusCallbackMethod"))
+        try keyedContainer.encodeIfPresent(inboundTrackLabel, forKey: SdkCodingKey("InboundTrackLabel"))
+        try keyedContainer.encodeIfPresent(outboundTrackLabel, forKey: SdkCodingKey("OutboundTrackLabel"))
+        try keyedContainer.encodeIfPresent(partialResults, forKey: SdkCodingKey("PartialResults"))
+        try keyedContainer.encodeIfPresent(languageCode, forKey: SdkCodingKey("LanguageCode"))
+        try keyedContainer.encodeIfPresent(transcriptionEngine, forKey: SdkCodingKey("TranscriptionEngine"))
+        try keyedContainer.encodeIfPresent(profanityFilter, forKey: SdkCodingKey("ProfanityFilter"))
+        try keyedContainer.encodeIfPresent(speechModel, forKey: SdkCodingKey("SpeechModel"))
+        try keyedContainer.encodeIfPresent(hints, forKey: SdkCodingKey("Hints"))
         try keyedContainer.encodeIfPresent(
-            self.enableAutomaticPunctuation,
+            enableAutomaticPunctuation,
             forKey: SdkCodingKey("EnableAutomaticPunctuation")
         )
-        try keyedContainer.encodeIfPresent(self.intelligenceService, forKey: SdkCodingKey("IntelligenceService"))
+        try keyedContainer.encodeIfPresent(intelligenceService, forKey: SdkCodingKey("IntelligenceService"))
         try keyedContainer.encodeIfPresent(
-            self.conversationConfiguration,
+            conversationConfiguration,
             forKey: SdkCodingKey("ConversationConfiguration")
         )
-        try keyedContainer.encodeIfPresent(self.conversationId, forKey: SdkCodingKey("ConversationId"))
+        try keyedContainer.encodeIfPresent(conversationId, forKey: SdkCodingKey("ConversationId"))
         try keyedContainer.encodeIfPresent(
-            self.transcriptionConfigurationId,
+            transcriptionConfigurationId,
             forKey: SdkCodingKey("TranscriptionConfigurationId")
         )
-        try keyedContainer.encodeIfPresent(self.enableProviderData, forKey: SdkCodingKey("EnableProviderData"))
+        try keyedContainer.encodeIfPresent(enableProviderData, forKey: SdkCodingKey("EnableProviderData"))
     }
 
     init(options: CallsTranscriptionsMethods.CreateCallsTranscriptionsOptions) {
-        self.name = options.name
-        self.track = options.track
-        self.statusCallbackUrl = options.statusCallbackUrl
-        self.statusCallbackMethod = options.statusCallbackMethod
-        self.inboundTrackLabel = options.inboundTrackLabel
-        self.outboundTrackLabel = options.outboundTrackLabel
-        self.partialResults = options.partialResults
-        self.languageCode = options.languageCode
-        self.transcriptionEngine = options.transcriptionEngine
-        self.profanityFilter = options.profanityFilter
-        self.speechModel = options.speechModel
-        self.hints = options.hints
-        self.enableAutomaticPunctuation = options.enableAutomaticPunctuation
-        self.intelligenceService = options.intelligenceService
-        self.conversationConfiguration = options.conversationConfiguration
-        self.conversationId = options.conversationId
-        self.transcriptionConfigurationId = options.transcriptionConfigurationId
-        self.enableProviderData = options.enableProviderData
+        name = options.name
+        track = options.track
+        statusCallbackUrl = options.statusCallbackUrl
+        statusCallbackMethod = options.statusCallbackMethod
+        inboundTrackLabel = options.inboundTrackLabel
+        outboundTrackLabel = options.outboundTrackLabel
+        partialResults = options.partialResults
+        languageCode = options.languageCode
+        transcriptionEngine = options.transcriptionEngine
+        profanityFilter = options.profanityFilter
+        speechModel = options.speechModel
+        hints = options.hints
+        enableAutomaticPunctuation = options.enableAutomaticPunctuation
+        intelligenceService = options.intelligenceService
+        conversationConfiguration = options.conversationConfiguration
+        conversationId = options.conversationId
+        transcriptionConfigurationId = options.transcriptionConfigurationId
+        enableProviderData = options.enableProviderData
     }
 }

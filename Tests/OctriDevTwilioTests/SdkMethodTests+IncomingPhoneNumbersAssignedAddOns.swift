@@ -10,30 +10,30 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createIncomingPhoneNumbersAssignedAddOns")
         let actual = try await client.incomingPhoneNumbers.assignedAddOns.create(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    resourceSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    installedAddOnSid: "XEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            resourceSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            installedAddOnSid: "XEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
     func testDeleteIncomingPhoneNumbersAssignedAddOns() async throws {
         let client = try mockClient()
         _ = try await client.incomingPhoneNumbers.assignedAddOns.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    resourceSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "XEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            resourceSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "XEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 
     func testFetchIncomingPhoneNumbersAssignedAddOns() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchIncomingPhoneNumbersAssignedAddOns")
         let actual = try await client.incomingPhoneNumbers.assignedAddOns.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    resourceSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "XEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            resourceSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "XEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -41,12 +41,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listIncomingPhoneNumbersAssignedAddOns")
         let actual = try await client.incomingPhoneNumbers.assignedAddOns.list(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    resourceSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            resourceSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 }

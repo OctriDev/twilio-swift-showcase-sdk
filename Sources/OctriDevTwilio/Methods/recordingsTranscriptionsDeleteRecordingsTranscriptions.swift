@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RecordingsTranscriptionsMethods {
+public extension RecordingsTranscriptionsMethods {
     /// Deletes a transcription created from a recording. Identify the transcription using the account, recording, and
     /// transcription SIDs.
     ///
@@ -20,7 +20,7 @@ extension RecordingsTranscriptionsMethods {
     ///     the transcription to delete.
     ///   - sid: The Twilio-provided string that uniquely identifies the Transcription
     ///     resource to delete.
-    public static func deleteRecordingsTranscriptions(
+    static func deleteRecordingsTranscriptions(
         config: ClientConfig,
         accountSid: String,
         recordingSid: String,
@@ -45,7 +45,7 @@ extension RecordingsTranscriptionsMethods {
                 sdkPathParameter("RecordingSid", recordingSid),
                 "/Transcriptions/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

@@ -61,25 +61,25 @@ public struct ApiV2010AccountMessageMedia: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiV2010AccountMessageMedia {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountMessageMedia {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.parentSid = try container.sdkDecodeIfPresent(.parentSid)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        if let value = self.accountSid {
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        parentSid = try container.sdkDecodeIfPresent(.parentSid)
+        sid = try container.sdkDecodeIfPresent(.sid)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.parentSid {
+        if let value = parentSid {
             try validateLength("parent_sid", value, min: 34, max: 34)
             try sdkValidatePattern("parent_sid", value, #"^(SM|MM)[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.sid {
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^ME[0-9a-fA-F]{32}$"#)
         }

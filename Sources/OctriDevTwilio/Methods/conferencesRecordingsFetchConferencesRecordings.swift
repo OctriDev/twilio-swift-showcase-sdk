@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConferencesRecordingsMethods {
+public extension ConferencesRecordingsMethods {
     /// Retrieves a specific recording associated with a conference. Provide the account, conference, and recording
     /// identifiers to identify the recording resource.
     ///
@@ -21,7 +21,7 @@ extension ConferencesRecordingsMethods {
     ///     associated with the recording to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the Conference
     ///     Recording resource to fetch.
-    public static func fetchConferencesRecordings(
+    static func fetchConferencesRecordings(
         config: ClientConfig,
         accountSid: String,
         conferenceSid: String,
@@ -46,7 +46,7 @@ extension ConferencesRecordingsMethods {
                 sdkPathParameter("ConferenceSid", conferenceSid),
                 "/Recordings/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

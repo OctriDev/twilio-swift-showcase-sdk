@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipDomainsCredentialListMappingsMethods {
+public extension SipDomainsCredentialListMappingsMethods {
     /// Delete a CredentialListMapping resource from an account.
     ///
     /// - Parameters:
@@ -18,7 +18,7 @@ extension SipDomainsCredentialListMappingsMethods {
     ///     that includes the resource to delete.
     ///   - sid: A 34 character string that uniquely identifies the resource to
     ///     delete.
-    public static func deleteSipDomainsCredentialListMappings(
+    static func deleteSipDomainsCredentialListMappings(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -43,7 +43,7 @@ extension SipDomainsCredentialListMappingsMethods {
                 sdkPathParameter("DomainSid", domainSid),
                 "/CredentialListMappings/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

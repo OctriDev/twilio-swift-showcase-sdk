@@ -93,41 +93,41 @@ public struct ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPa
     }
 }
 
-extension ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.addOnResultSid = try container.sdkDecodeIfPresent(.addOnResultSid)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.addOnSid = try container.sdkDecodeIfPresent(.addOnSid)
-        self.addOnConfigurationSid = try container.sdkDecodeIfPresent(.addOnConfigurationSid)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.referenceSid = try container.sdkDecodeIfPresent(.referenceSid)
-        self.subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
-        if let value = self.sid {
+        sid = try container.sdkDecodeIfPresent(.sid)
+        addOnResultSid = try container.sdkDecodeIfPresent(.addOnResultSid)
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        label = try container.sdkDecodeIfPresent(.label)
+        addOnSid = try container.sdkDecodeIfPresent(.addOnSid)
+        addOnConfigurationSid = try container.sdkDecodeIfPresent(.addOnConfigurationSid)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        referenceSid = try container.sdkDecodeIfPresent(.referenceSid)
+        subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^XH[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.addOnResultSid {
+        if let value = addOnResultSid {
             try validateLength("add_on_result_sid", value, min: 34, max: 34)
             try sdkValidatePattern("add_on_result_sid", value, #"^XR[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.accountSid {
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.addOnSid {
+        if let value = addOnSid {
             try validateLength("add_on_sid", value, min: 34, max: 34)
             try sdkValidatePattern("add_on_sid", value, #"^XB[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.addOnConfigurationSid {
+        if let value = addOnConfigurationSid {
             try validateLength("add_on_configuration_sid", value, min: 34, max: 34)
             try sdkValidatePattern("add_on_configuration_sid", value, #"^XE[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.referenceSid {
+        if let value = referenceSid {
             try validateLength("reference_sid", value, min: 34, max: 34)
             try sdkValidatePattern("reference_sid", value, #"^RE[0-9a-fA-F]{32}$"#)
         }

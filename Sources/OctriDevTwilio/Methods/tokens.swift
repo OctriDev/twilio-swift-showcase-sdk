@@ -49,6 +49,6 @@ struct CreateTokensRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.ttl, forKey: SdkCodingKey("Ttl"))
+        try keyedContainer.encodeIfPresent(ttl, forKey: SdkCodingKey("Ttl"))
     }
 }

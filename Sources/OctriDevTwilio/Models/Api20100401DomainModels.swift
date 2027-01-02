@@ -127,58 +127,58 @@ public struct ApiV2010AccountSipSipDomain: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiV2010AccountSipSipDomain {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountSipSipDomain {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
-        self.authType = try container.sdkDecodeIfPresent(.authType)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.domainName = try container.sdkDecodeIfPresent(.domainName)
-        self.friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.voiceFallbackMethod = try container.sdkDecodeIfPresent(.voiceFallbackMethod)
-        self.voiceFallbackUrl = try container.sdkDecodeIfPresent(.voiceFallbackUrl)
-        self.voiceMethod = try container.sdkDecodeIfPresent(.voiceMethod)
-        self.voiceStatusCallbackMethod = try container.sdkDecodeIfPresent(.voiceStatusCallbackMethod)
-        self.voiceStatusCallbackUrl = try container.sdkDecodeIfPresent(.voiceStatusCallbackUrl)
-        self.voiceUrl = try container.sdkDecodeIfPresent(.voiceUrl)
-        self.subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
-        self.sipRegistration = try container.sdkDecodeIfPresent(.sipRegistration)
-        self.emergencyCallingEnabled = try container.sdkDecodeIfPresent(.emergencyCallingEnabled)
-        self.secure = try container.sdkDecodeIfPresent(.secure)
-        self.byocTrunkSid = try container.sdkDecodeIfPresent(.byocTrunkSid)
-        self.emergencyCallerSid = try container.sdkDecodeIfPresent(.emergencyCallerSid)
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
+        authType = try container.sdkDecodeIfPresent(.authType)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        domainName = try container.sdkDecodeIfPresent(.domainName)
+        friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
+        sid = try container.sdkDecodeIfPresent(.sid)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        voiceFallbackMethod = try container.sdkDecodeIfPresent(.voiceFallbackMethod)
+        voiceFallbackUrl = try container.sdkDecodeIfPresent(.voiceFallbackUrl)
+        voiceMethod = try container.sdkDecodeIfPresent(.voiceMethod)
+        voiceStatusCallbackMethod = try container.sdkDecodeIfPresent(.voiceStatusCallbackMethod)
+        voiceStatusCallbackUrl = try container.sdkDecodeIfPresent(.voiceStatusCallbackUrl)
+        voiceUrl = try container.sdkDecodeIfPresent(.voiceUrl)
+        subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
+        sipRegistration = try container.sdkDecodeIfPresent(.sipRegistration)
+        emergencyCallingEnabled = try container.sdkDecodeIfPresent(.emergencyCallingEnabled)
+        secure = try container.sdkDecodeIfPresent(.secure)
+        byocTrunkSid = try container.sdkDecodeIfPresent(.byocTrunkSid)
+        emergencyCallerSid = try container.sdkDecodeIfPresent(.emergencyCallerSid)
         try sdkValidateConstraints()
     }
 }
 
 extension ApiV2010AccountSipSipDomain {
     func sdkValidateConstraints() throws {
-        if let value = self.accountSid {
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.sid {
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^SD[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.voiceFallbackUrl {
+        if let value = voiceFallbackUrl {
             try sdkValidateUri("voice_fallback_url", value)
         }
-        if let value = self.voiceStatusCallbackUrl {
+        if let value = voiceStatusCallbackUrl {
             try sdkValidateUri("voice_status_callback_url", value)
         }
-        if let value = self.voiceUrl {
+        if let value = voiceUrl {
             try sdkValidateUri("voice_url", value)
         }
-        if let value = self.byocTrunkSid {
+        if let value = byocTrunkSid {
             try validateLength("byoc_trunk_sid", value, min: 34, max: 34)
             try sdkValidatePattern("byoc_trunk_sid", value, #"^BY[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.emergencyCallerSid {
+        if let value = emergencyCallerSid {
             try validateLength("emergency_caller_sid", value, min: 34, max: 34)
             try sdkValidatePattern("emergency_caller_sid", value, #"^PN[0-9a-fA-F]{32}$"#)
         }

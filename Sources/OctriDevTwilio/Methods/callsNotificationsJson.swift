@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CallsNotificationsMethods {
-    public struct ListCallsNotificationsOptions: Codable, Sendable {
+public extension CallsNotificationsMethods {
+    struct ListCallsNotificationsOptions: Codable, Sendable {
         public var accountSid: String
         public var callSid: String
         public var log: Int?
@@ -70,7 +70,7 @@ extension CallsNotificationsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listCallsNotifications(
+    static func listCallsNotifications(
         config: ClientConfig,
         options: ListCallsNotificationsOptions,
         requestOptions: RequestOptions? = nil
@@ -108,7 +108,7 @@ extension CallsNotificationsMethods {
                 sdkPathParameter("AccountSid", options.accountSid),
                 "/Calls/",
                 sdkPathParameter("CallSid", options.callSid),
-                "/Notifications.json"
+                "/Notifications.json",
             ].joined(),
             config: config,
             query: [
@@ -119,7 +119,8 @@ extension CallsNotificationsMethods {
                 SdkQueryParameter("PageSize", value: options.pageSize),
                 SdkQueryParameter("Page", value: options.page),
                 SdkQueryParameter("PageToken", value: options.pageToken),
-            ], decoder: .json, operationId: "listCallsNotifications", options: requestOptions)
+            ], decoder: .json, operationId: "listCallsNotifications", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -151,7 +152,7 @@ extension CallsNotificationsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listCallsNotificationsPaginated(
+    static func listCallsNotificationsPaginated(
         config: ClientConfig,
         options: ListCallsNotificationsOptions,
         requestOptions: RequestOptions? = nil
@@ -161,18 +162,18 @@ extension CallsNotificationsMethods {
         ) { $0.items }
     }
 
-    public struct ListCallsNotificationsPage: Sendable {
+    struct ListCallsNotificationsPage: Sendable {
         public let data: ListCallsNotificationsResponse
         public let items: [ApiV2010AccountCallCallNotification]
         public let hasMore: Bool
     }
 
-    public static func listCallsNotificationsPages(
+    static func listCallsNotificationsPages(
         config: ClientConfig,
         options: ListCallsNotificationsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListCallsNotificationsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListCallsNotificationsResponse> = try await withRawResponse {
                 try await listCallsNotifications(config: config, options: options, requestOptions: requestOptions)
             }
@@ -183,8 +184,12 @@ extension CallsNotificationsMethods {
                 pageContinuation.yield(
                     ListCallsNotificationsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

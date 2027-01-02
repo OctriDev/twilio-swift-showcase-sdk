@@ -10,29 +10,29 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createCallsPayments")
         let actual = try await client.calls.payments.create(
-                    options: CallsPaymentsMethods.CreateCallsPaymentsOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        idempotencyKey: "abcd",
-                        statusCallback: "https://myapp.com/payments",
-                        bankAccountType: example.argument("bankAccountType"),
-                        chargeAmount: 9.99,
-                        currency: "USD",
-                        description: "api testing",
-                        input: "dtmf",
-                        minPostalCodeLength: example.argument("bankAccountType"),
-                        parameter: example.argument("parameter"),
-                        paymentConnector: "stripe_connector",
-                        paymentMethod: example.argument("paymentMethod"),
-                        postalCode: true,
-                        securityCode: true,
-                        timeout: example.argument("bankAccountType"),
-                        tokenType: example.argument("bankAccountType"),
-                        validCardTypes: "visa amex",
-                        requireMatchingInputs: example.argument("bankAccountType"),
-                        confirmation: example.argument("bankAccountType")
-                    )
-                )
+            options: CallsPaymentsMethods.CreateCallsPaymentsOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                idempotencyKey: "abcd",
+                statusCallback: "https://myapp.com/payments",
+                bankAccountType: example.argument("bankAccountType"),
+                chargeAmount: 9.99,
+                currency: "USD",
+                description: "api testing",
+                input: "dtmf",
+                minPostalCodeLength: example.argument("bankAccountType"),
+                parameter: example.argument("parameter"),
+                paymentConnector: "stripe_connector",
+                paymentMethod: example.argument("paymentMethod"),
+                postalCode: true,
+                securityCode: true,
+                timeout: example.argument("bankAccountType"),
+                tokenType: example.argument("bankAccountType"),
+                validCardTypes: "visa amex",
+                requireMatchingInputs: example.argument("bankAccountType"),
+                confirmation: example.argument("bankAccountType")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -40,14 +40,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateCallsPayments")
         let actual = try await client.calls.payments.update(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "PKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    idempotencyKey: "abcd",
-                    statusCallback: "https://myapp.com/payments",
-                    capture: example.argument("capture"),
-                    status: example.argument("status")
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "PKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            idempotencyKey: "abcd",
+            statusCallback: "https://myapp.com/payments",
+            capture: example.argument("capture"),
+            status: example.argument("status")
+        )
         try example.expect(actual)
     }
 }

@@ -9,7 +9,7 @@ import Foundation
 
 public enum SipCredentialListsCredentialsMethods {}
 
-extension SipCredentialListsCredentialsMethods {
+public extension SipCredentialListsCredentialsMethods {
     /// Retrieves a SIP credential from a specified credential list. Provide the account, credential list, and
     /// credential identifiers to select the resource. The response includes the credential's username and resource
     /// metadata.
@@ -22,7 +22,7 @@ extension SipCredentialListsCredentialsMethods {
     ///   - credentialListSid: The unique id that identifies the credential list that
     ///     contains the desired credential.
     ///   - sid: The unique id that identifies the resource to fetch.
-    public static func fetchSipCredentialListsCredentials(
+    static func fetchSipCredentialListsCredentials(
         config: ClientConfig,
         accountSid: String,
         credentialListSid: String,
@@ -47,7 +47,7 @@ extension SipCredentialListsCredentialsMethods {
                 sdkPathParameter("CredentialListSid", credentialListSid),
                 "/Credentials/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

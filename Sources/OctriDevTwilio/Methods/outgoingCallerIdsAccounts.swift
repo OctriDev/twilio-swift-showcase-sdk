@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OutgoingCallerIdsMethods {
+public extension OutgoingCallerIdsMethods {
     /// Lists outgoing caller IDs belonging to an account. Filter the results by `PhoneNumber` or `FriendlyName`, and
     /// use the page parameters to retrieve results across multiple pages. `PageSize` defaults to 50 and can be set up
     /// to 1000.
@@ -25,7 +25,7 @@ extension OutgoingCallerIdsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listOutgoingCallerIds(
+    static func listOutgoingCallerIds(
         config: ClientConfig,
         accountSid: String,
         phoneNumber: String? = nil,
@@ -38,11 +38,11 @@ extension OutgoingCallerIdsMethods {
         try validateLength("AccountSid", accountSid, min: 34, max: 34)
         try sdkValidatePattern("AccountSid", accountSid, #"^AC[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -56,7 +56,8 @@ extension OutgoingCallerIdsMethods {
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listOutgoingCallerIds", options: requestOptions)
+            ], decoder: .json, operationId: "listOutgoingCallerIds", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -77,7 +78,7 @@ extension OutgoingCallerIdsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listOutgoingCallerIdsPaginated(
+    static func listOutgoingCallerIdsPaginated(
         config: ClientConfig,
         accountSid: String,
         phoneNumber: String? = nil,
@@ -101,13 +102,13 @@ extension OutgoingCallerIdsMethods {
         ) { $0.items }
     }
 
-    public struct ListOutgoingCallerIdsPage: Sendable {
+    struct ListOutgoingCallerIdsPage: Sendable {
         public let data: ListOutgoingCallerIdsResponse
         public let items: [ApiV2010AccountOutgoingCallerId]
         public let hasMore: Bool
     }
 
-    public static func listOutgoingCallerIdsPages(
+    static func listOutgoingCallerIdsPages(
         config: ClientConfig,
         accountSid: String,
         phoneNumber: String? = nil,
@@ -117,7 +118,7 @@ extension OutgoingCallerIdsMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListOutgoingCallerIdsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListOutgoingCallerIdsResponse> = try await withRawResponse {
                 try await listOutgoingCallerIds(
                     config: config,
@@ -137,8 +138,12 @@ extension OutgoingCallerIdsMethods {
                 pageContinuation.yield(
                     ListOutgoingCallerIdsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

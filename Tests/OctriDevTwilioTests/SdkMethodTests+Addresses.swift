@@ -10,38 +10,38 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAddresses")
         let actual = try await client.addresses.create(
-                    options: AddressesMethods.CreateAddressesOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        customerName: "customer_name",
-                        street: "street",
-                        city: "city",
-                        region: "region",
-                        postalCode: "postal_code",
-                        isoCountry: "US",
-                        friendlyName: "friendly_name",
-                        emergencyEnabled: example.argument("emergencyEnabled"),
-                        autoCorrectAddress: example.argument("emergencyEnabled"),
-                        streetSecondary: example.argument("emergencyEnabled")
-                    )
-                )
+            options: AddressesMethods.CreateAddressesOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                customerName: "customer_name",
+                street: "street",
+                city: "city",
+                region: "region",
+                postalCode: "postal_code",
+                isoCountry: "US",
+                friendlyName: "friendly_name",
+                emergencyEnabled: example.argument("emergencyEnabled"),
+                autoCorrectAddress: example.argument("emergencyEnabled"),
+                streetSecondary: example.argument("emergencyEnabled")
+            )
+        )
         try example.expect(actual)
     }
 
     func testDeleteAddresses() async throws {
         let client = try mockClient()
         _ = try await client.addresses.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 
     func testFetchAddresses() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchAddresses")
         let actual = try await client.addresses.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -49,17 +49,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAddresses")
         let actual = try await client.addresses.list(
-                    options: AddressesMethods.ListAddressesOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        customerName: "customer_name",
-                        friendlyName: "friendly_name",
-                        emergencyEnabled: false,
-                        isoCountry: "US",
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: AddressesMethods.ListAddressesOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                customerName: "customer_name",
+                friendlyName: "friendly_name",
+                emergencyEnabled: false,
+                isoCountry: "US",
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -67,20 +67,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAddresses")
         let actual = try await client.addresses.update(
-                    options: AddressesMethods.UpdateAddressesOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        sid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        friendlyName: "friendly_name",
-                        customerName: "customer_name",
-                        street: "street",
-                        city: "city",
-                        region: "region",
-                        postalCode: "postal_code",
-                        emergencyEnabled: example.argument("emergencyEnabled"),
-                        autoCorrectAddress: example.argument("emergencyEnabled"),
-                        streetSecondary: example.argument("emergencyEnabled")
-                    )
-                )
+            options: AddressesMethods.UpdateAddressesOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                sid: "ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                friendlyName: "friendly_name",
+                customerName: "customer_name",
+                street: "street",
+                city: "city",
+                region: "region",
+                postalCode: "postal_code",
+                emergencyEnabled: example.argument("emergencyEnabled"),
+                autoCorrectAddress: example.argument("emergencyEnabled"),
+                streetSecondary: example.argument("emergencyEnabled")
+            )
+        )
         try example.expect(actual)
     }
 }

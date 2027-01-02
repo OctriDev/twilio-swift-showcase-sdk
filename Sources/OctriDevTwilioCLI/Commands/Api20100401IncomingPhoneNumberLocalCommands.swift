@@ -15,7 +15,7 @@ enum Api20100401IncomingPhoneNumberLocalCommands: CommandGroup {
                 "--origin",
                 "--page-size",
                 "--page",
-                "--page-token"
+                "--page-token",
             ],
             run: runListIncomingPhoneNumbersLocal
         ),
@@ -43,7 +43,7 @@ enum Api20100401IncomingPhoneNumberLocalCommands: CommandGroup {
                 "--emergency-address-sid",
                 "--trunk-sid",
                 "--voice-receive-mode",
-                "--bundle-sid"
+                "--bundle-sid",
             ],
             run: runCreateIncomingPhoneNumbersLocal
         ),

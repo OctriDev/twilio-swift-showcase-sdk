@@ -9,7 +9,7 @@ import Foundation
 
 public enum QueuesMembersMethods {}
 
-extension QueuesMembersMethods {
+public extension QueuesMembersMethods {
     /// Retrieves a specific member of a queue. Supply the account SID, queue SID, and call SID to identify the queue
     /// member.
     ///
@@ -22,7 +22,7 @@ extension QueuesMembersMethods {
     ///   - queueSid: The SID of the Queue in which to find the members to fetch.
     ///   - callSid: The [Call](https://www.twilio.com/docs/voice/api/call-resource)
     ///     SID of the resource(s) to fetch.
-    public static func fetchQueuesMembers(
+    static func fetchQueuesMembers(
         config: ClientConfig,
         accountSid: String,
         queueSid: String,
@@ -44,7 +44,7 @@ extension QueuesMembersMethods {
                 sdkPathParameter("QueueSid", queueSid),
                 "/Members/",
                 sdkPathParameter("CallSid", callSid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

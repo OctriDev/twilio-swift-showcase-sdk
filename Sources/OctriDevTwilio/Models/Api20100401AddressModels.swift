@@ -107,30 +107,30 @@ public struct ApiV2010AccountAddress: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiV2010AccountAddress {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountAddress {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.city = try container.sdkDecodeIfPresent(.city)
-        self.customerName = try container.sdkDecodeIfPresent(.customerName)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
-        self.isoCountry = try container.sdkDecodeIfPresent(.isoCountry)
-        self.postalCode = try container.sdkDecodeIfPresent(.postalCode)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.street = try container.sdkDecodeIfPresent(.street)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.emergencyEnabled = try container.sdkDecodeIfPresent(.emergencyEnabled)
-        self.validated = try container.sdkDecodeIfPresent(.validated)
-        self.verified = try container.sdkDecodeIfPresent(.verified)
-        self.streetSecondary = try container.sdkDecodeIfPresent(.streetSecondary)
-        if let value = self.accountSid {
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        city = try container.sdkDecodeIfPresent(.city)
+        customerName = try container.sdkDecodeIfPresent(.customerName)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
+        isoCountry = try container.sdkDecodeIfPresent(.isoCountry)
+        postalCode = try container.sdkDecodeIfPresent(.postalCode)
+        region = try container.sdkDecodeIfPresent(.region)
+        sid = try container.sdkDecodeIfPresent(.sid)
+        street = try container.sdkDecodeIfPresent(.street)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        emergencyEnabled = try container.sdkDecodeIfPresent(.emergencyEnabled)
+        validated = try container.sdkDecodeIfPresent(.validated)
+        verified = try container.sdkDecodeIfPresent(.verified)
+        streetSecondary = try container.sdkDecodeIfPresent(.streetSecondary)
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.sid {
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^AD[0-9a-fA-F]{32}$"#)
         }

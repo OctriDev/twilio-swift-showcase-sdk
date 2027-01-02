@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RecordingsMethods {
+public extension RecordingsMethods {
     /// Deletes a recording from an account. Use `AccountSid` and `Sid` to identify the account and recording to remove.
     ///
     /// Delete a recording from your account
@@ -18,7 +18,7 @@ extension RecordingsMethods {
     ///     Recording resources to delete.
     ///   - sid: The Twilio-provided string that uniquely identifies the Recording
     ///     resource to delete.
-    public static func deleteRecordings(
+    static func deleteRecordings(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -37,7 +37,7 @@ extension RecordingsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Recordings/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

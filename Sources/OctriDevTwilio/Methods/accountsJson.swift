@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AccountsMethods {
+public extension AccountsMethods {
     /// Create a new Twilio Subaccount from the account making the request
     ///
     /// - Parameters:
     ///   - friendlyName: A human readable description of the account to create,
     ///     defaults to `SubAccount Created at {YYYY-MM-DD HH:MM meridian}`
-    public static func createAccounts(
+    static func createAccounts(
         config: ClientConfig,
         friendlyName: String? = nil,
         requestOptions: RequestOptions? = nil
@@ -39,6 +39,6 @@ struct CreateAccountsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
     }
 }

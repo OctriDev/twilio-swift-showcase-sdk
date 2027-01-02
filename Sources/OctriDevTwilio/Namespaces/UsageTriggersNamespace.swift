@@ -22,7 +22,7 @@ public final class UsageTriggersNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountUsageUsageTrigger {
-        return try await UsageTriggersMethods.fetchUsageTriggers(
+        try await UsageTriggersMethods.fetchUsageTriggers(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -43,7 +43,7 @@ public final class UsageTriggersNamespace: Sendable {
         friendlyName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountUsageUsageTrigger {
-        return try await UsageTriggersMethods.updateUsageTriggers(
+        try await UsageTriggersMethods.updateUsageTriggers(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -62,7 +62,7 @@ public final class UsageTriggersNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await UsageTriggersMethods.deleteUsageTriggers(
+        try await UsageTriggersMethods.deleteUsageTriggers(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -79,7 +79,7 @@ public final class UsageTriggersNamespace: Sendable {
         options: UsageTriggersMethods.CreateUsageTriggersOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountUsageUsageTrigger {
-        return try await UsageTriggersMethods.createUsageTriggers(
+        try await UsageTriggersMethods.createUsageTriggers(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -101,7 +101,7 @@ public final class UsageTriggersNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListUsageTriggersResponse {
-        return try await UsageTriggersMethods.listUsageTriggers(
+        try await UsageTriggersMethods.listUsageTriggers(
             config: config,
             accountSid: accountSid,
             recurring: recurring,
@@ -129,7 +129,7 @@ public final class UsageTriggersNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountUsageUsageTrigger, Swift.Error> {
-        return UsageTriggersMethods.listUsageTriggersPaginated(
+        UsageTriggersMethods.listUsageTriggersPaginated(
             config: config,
             accountSid: accountSid,
             recurring: recurring,

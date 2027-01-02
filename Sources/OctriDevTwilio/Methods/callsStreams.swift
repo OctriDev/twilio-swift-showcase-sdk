@@ -9,7 +9,7 @@ import Foundation
 
 public enum CallsStreamsMethods {}
 
-extension CallsStreamsMethods {
+public extension CallsStreamsMethods {
     /// Stops a Stream associated with a call. Set `Status` to `stopped`, and identify the Stream by its SID or the name
     /// used when it was created.
     ///
@@ -23,7 +23,7 @@ extension CallsStreamsMethods {
     ///     [Call](https://www.twilio.com/docs/voice/api/call-resource) the Stream
     ///     resource is associated with.
     ///   - sid: The SID or the `name` of the Stream resource to be stopped
-    public static func updateCallsStreams(
+    static func updateCallsStreams(
         config: ClientConfig,
         accountSid: String,
         callSid: String,
@@ -48,7 +48,7 @@ extension CallsStreamsMethods {
                 sdkPathParameter("CallSid", callSid),
                 "/Streams/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -66,6 +66,6 @@ struct UpdateCallsStreamsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.status, forKey: SdkCodingKey("Status"))
+        try keyedContainer.encode(status, forKey: SdkCodingKey("Status"))
     }
 }

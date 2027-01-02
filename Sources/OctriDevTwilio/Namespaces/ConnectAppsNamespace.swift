@@ -22,7 +22,7 @@ public final class ConnectAppsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountConnectApp {
-        return try await ConnectAppsMethods.fetchConnectApps(
+        try await ConnectAppsMethods.fetchConnectApps(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -38,7 +38,7 @@ public final class ConnectAppsNamespace: Sendable {
         options: ConnectAppsMethods.UpdateConnectAppsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountConnectApp {
-        return try await ConnectAppsMethods.updateConnectApps(
+        try await ConnectAppsMethods.updateConnectApps(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -55,7 +55,7 @@ public final class ConnectAppsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ConnectAppsMethods.deleteConnectApps(
+        try await ConnectAppsMethods.deleteConnectApps(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -74,7 +74,7 @@ public final class ConnectAppsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListConnectAppsResponse {
-        return try await ConnectAppsMethods.listConnectApps(
+        try await ConnectAppsMethods.listConnectApps(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,
@@ -95,7 +95,7 @@ public final class ConnectAppsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountConnectApp, Swift.Error> {
-        return ConnectAppsMethods.listConnectAppsPaginated(
+        ConnectAppsMethods.listConnectAppsPaginated(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,

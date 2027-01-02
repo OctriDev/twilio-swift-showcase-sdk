@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipIpAccessControlListsMethods {
+public extension SipIpAccessControlListsMethods {
     /// Lists IP access control lists belonging to an account. Use the page parameters to control which results you
     /// retrieve and how many lists appear in each page.
     ///
@@ -21,7 +21,7 @@ extension SipIpAccessControlListsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listSipIpAccessControlLists(
+    static func listSipIpAccessControlLists(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -32,11 +32,11 @@ extension SipIpAccessControlListsMethods {
         try validateLength("AccountSid", accountSid, min: 34, max: 34)
         try sdkValidatePattern("AccountSid", accountSid, #"^AC[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -45,14 +45,15 @@ extension SipIpAccessControlListsMethods {
             [
                 "/2010-04-01/Accounts/",
                 sdkPathParameter("AccountSid", accountSid),
-                "/SIP/IpAccessControlLists.json"
+                "/SIP/IpAccessControlLists.json",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listSipIpAccessControlLists", options: requestOptions)
+            ], decoder: .json, operationId: "listSipIpAccessControlLists", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -69,7 +70,7 @@ extension SipIpAccessControlListsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listSipIpAccessControlListsPaginated(
+    static func listSipIpAccessControlListsPaginated(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -89,13 +90,13 @@ extension SipIpAccessControlListsMethods {
         ) { $0.items }
     }
 
-    public struct ListSipIpAccessControlListsPage: Sendable {
+    struct ListSipIpAccessControlListsPage: Sendable {
         public let data: ListSipIpAccessControlListsResponse
         public let items: [ApiV2010AccountSipSipIpAccessControlList]
         public let hasMore: Bool
     }
 
-    public static func listSipIpAccessControlListsPages(
+    static func listSipIpAccessControlListsPages(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -103,7 +104,7 @@ extension SipIpAccessControlListsMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListSipIpAccessControlListsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListSipIpAccessControlListsResponse> = try await withRawResponse {
                 try await listSipIpAccessControlLists(
                     config: config,
@@ -121,8 +122,12 @@ extension SipIpAccessControlListsMethods {
                 pageContinuation.yield(
                     ListSipIpAccessControlListsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

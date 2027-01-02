@@ -21,7 +21,7 @@ public final class CallsSiprecNamespace: Sendable {
         options: CallsSiprecMethods.CreateCallsSiprecOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountCallSiprec {
-        return try await CallsSiprecMethods.createCallsSiprec(
+        try await CallsSiprecMethods.createCallsSiprec(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -39,7 +39,7 @@ public final class CallsSiprecNamespace: Sendable {
         status: SiprecEnumUpdateStatus,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountCallSiprec {
-        return try await CallsSiprecMethods.updateCallsSiprec(
+        try await CallsSiprecMethods.updateCallsSiprec(
             config: config,
             accountSid: accountSid,
             callSid: callSid,

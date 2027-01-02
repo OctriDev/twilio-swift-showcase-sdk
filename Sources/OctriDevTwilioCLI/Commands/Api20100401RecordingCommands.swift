@@ -21,7 +21,7 @@ enum Api20100401RecordingCommands: CommandGroup {
                 "--include-soft-deleted",
                 "--page-size",
                 "--page",
-                "--page-token"
+                "--page-token",
             ],
             run: runListRecordings
         ),

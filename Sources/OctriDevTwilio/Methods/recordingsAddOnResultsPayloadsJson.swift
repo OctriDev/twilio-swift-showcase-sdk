@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RecordingsAddOnResultsPayloadsMethods {
+public extension RecordingsAddOnResultsPayloadsMethods {
     /// Lists payloads belonging to an AddOnResult for a recording. Use `PageSize` and `PageToken` to control which
     /// payloads are returned and to navigate the paginated response.
     ///
@@ -25,7 +25,7 @@ extension RecordingsAddOnResultsPayloadsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listRecordingsAddOnResultsPayloads(
+    static func listRecordingsAddOnResultsPayloads(
         config: ClientConfig,
         accountSid: String,
         referenceSid: String,
@@ -44,11 +44,11 @@ extension RecordingsAddOnResultsPayloadsMethods {
         try validateLength("AddOnResultSid", addOnResultSid, min: 34, max: 34)
         try sdkValidatePattern("AddOnResultSid", addOnResultSid, #"^XR[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -61,14 +61,15 @@ extension RecordingsAddOnResultsPayloadsMethods {
                 sdkPathParameter("ReferenceSid", referenceSid),
                 "/AddOnResults/",
                 sdkPathParameter("AddOnResultSid", addOnResultSid),
-                "/Payloads.json"
+                "/Payloads.json",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listRecordingsAddOnResultsPayloads", options: requestOptions)
+            ], decoder: .json, operationId: "listRecordingsAddOnResultsPayloads", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -89,7 +90,7 @@ extension RecordingsAddOnResultsPayloadsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listRecordingsAddOnResultsPayloadsPaginated(
+    static func listRecordingsAddOnResultsPayloadsPaginated(
         config: ClientConfig,
         accountSid: String,
         referenceSid: String,
@@ -113,13 +114,13 @@ extension RecordingsAddOnResultsPayloadsMethods {
         ) { $0.items }
     }
 
-    public struct ListRecordingsAddOnResultsPayloadsPage: Sendable {
+    struct ListRecordingsAddOnResultsPayloadsPage: Sendable {
         public let data: ListRecordingsAddOnResultsPayloadsResponse
         public let items: [ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload]
         public let hasMore: Bool
     }
 
-    public static func listRecordingsAddOnResultsPayloadsPages(
+    static func listRecordingsAddOnResultsPayloadsPages(
         config: ClientConfig,
         accountSid: String,
         referenceSid: String,
@@ -129,7 +130,7 @@ extension RecordingsAddOnResultsPayloadsMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListRecordingsAddOnResultsPayloadsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListRecordingsAddOnResultsPayloadsResponse> = try await withRawResponse {
                 try await listRecordingsAddOnResultsPayloads(
                     config: config,
@@ -149,8 +150,12 @@ extension RecordingsAddOnResultsPayloadsMethods {
                 pageContinuation.yield(
                     ListRecordingsAddOnResultsPayloadsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

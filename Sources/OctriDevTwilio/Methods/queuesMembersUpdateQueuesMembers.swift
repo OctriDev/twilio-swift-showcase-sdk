@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension QueuesMembersMethods {
+public extension QueuesMembersMethods {
     /// Dequeues a specific member and starts the call's execution at the supplied URL. Provide `Url` as the
     /// destination, and use `Method` to choose whether request data is sent as form data or query parameters.
     ///
@@ -24,7 +24,7 @@ extension QueuesMembersMethods {
     ///   - method: How to pass the update request data. Can be `GET` or `POST` and
     ///     the default is `POST`. `POST` sends the data as encoded form data and `GET`
     ///     sends the data as query parameters.
-    public static func updateQueuesMembers(
+    static func updateQueuesMembers(
         config: ClientConfig,
         accountSid: String,
         queueSid: String,
@@ -52,7 +52,7 @@ extension QueuesMembersMethods {
                 sdkPathParameter("QueueSid", queueSid),
                 "/Members/",
                 sdkPathParameter("CallSid", callSid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -82,7 +82,7 @@ struct UpdateQueuesMembersRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.url, forKey: SdkCodingKey("Url"))
-        try keyedContainer.encodeIfPresent(self.method, forKey: SdkCodingKey("Method"))
+        try keyedContainer.encode(url, forKey: SdkCodingKey("Url"))
+        try keyedContainer.encodeIfPresent(method, forKey: SdkCodingKey("Method"))
     }
 }

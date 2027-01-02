@@ -24,7 +24,7 @@ enum Api20100401ParticipantCommands: CommandGroup {
                 "--beep-on-exit",
                 "--end-conference-on-exit",
                 "--coaching",
-                "--call-sid-to-coach"
+                "--call-sid-to-coach",
             ],
             run: runUpdateConferencesParticipants
         ),
@@ -92,7 +92,7 @@ enum Api20100401ParticipantCommands: CommandGroup {
                 "--emergency-zip-code",
                 "--emergency-city",
                 "--emergency-state",
-                "--emergency-country"
+                "--emergency-country",
             ],
             run: runCreateConferencesParticipants
         ),

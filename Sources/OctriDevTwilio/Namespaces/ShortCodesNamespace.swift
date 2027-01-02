@@ -22,7 +22,7 @@ public final class ShortCodesNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountShortCode {
-        return try await ShortCodesMethods.fetchShortCodes(
+        try await ShortCodesMethods.fetchShortCodes(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -39,7 +39,7 @@ public final class ShortCodesNamespace: Sendable {
         options: ShortCodesMethods.UpdateShortCodesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountShortCode {
-        return try await ShortCodesMethods.updateShortCodes(
+        try await ShortCodesMethods.updateShortCodes(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -60,7 +60,7 @@ public final class ShortCodesNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListShortCodesResponse {
-        return try await ShortCodesMethods.listShortCodes(
+        try await ShortCodesMethods.listShortCodes(
             config: config,
             accountSid: accountSid,
             friendlyName: friendlyName,
@@ -86,7 +86,7 @@ public final class ShortCodesNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountShortCode, Swift.Error> {
-        return ShortCodesMethods.listShortCodesPaginated(
+        ShortCodesMethods.listShortCodesPaginated(
             config: config,
             accountSid: accountSid,
             friendlyName: friendlyName,

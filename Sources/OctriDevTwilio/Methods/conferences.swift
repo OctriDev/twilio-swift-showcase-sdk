@@ -9,7 +9,7 @@ import Foundation
 
 public enum ConferencesMethods {}
 
-extension ConferencesMethods {
+public extension ConferencesMethods {
     /// Retrieves a specific conference for an account. Use the conference SID to identify it and inspect its status,
     /// region, and reason for ending.
     ///
@@ -21,7 +21,7 @@ extension ConferencesMethods {
     ///     Conference resource(s) to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the Conference
     ///     resource to fetch
-    public static func fetchConferences(
+    static func fetchConferences(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -40,7 +40,7 @@ extension ConferencesMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Conferences/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

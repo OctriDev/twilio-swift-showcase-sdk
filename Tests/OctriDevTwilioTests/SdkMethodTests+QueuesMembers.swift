@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("fetchQueuesMembers")
         let actual = try await client.queues.members.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    queueSid: "QUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    callSid: "CallS-1"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            queueSid: "QUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            callSid: "CallS-1"
+        )
         try example.expect(actual)
     }
 
@@ -21,12 +21,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listQueuesMembers")
         let actual = try await client.queues.members.list(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    queueSid: "QUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            queueSid: "QUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 
@@ -34,12 +34,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateQueuesMembers")
         let actual = try await client.queues.members.update(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    queueSid: "QUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    callSid: "CallS-1",
-                    url: "https://example.com",
-                    method: example.argument("method")
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            queueSid: "QUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            callSid: "CallS-1",
+            url: "https://example.com",
+            method: example.argument("method")
+        )
         try example.expect(actual)
     }
 }

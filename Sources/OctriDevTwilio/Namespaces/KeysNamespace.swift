@@ -20,7 +20,7 @@ public final class KeysNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountKey {
-        return try await KeysMethods.fetchKeys(
+        try await KeysMethods.fetchKeys(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -36,7 +36,7 @@ public final class KeysNamespace: Sendable {
         friendlyName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountKey {
-        return try await KeysMethods.updateKeys(
+        try await KeysMethods.updateKeys(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -52,7 +52,7 @@ public final class KeysNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await KeysMethods.deleteKeys(
+        try await KeysMethods.deleteKeys(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -69,7 +69,7 @@ public final class KeysNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListKeysResponse {
-        return try await KeysMethods.listKeys(
+        try await KeysMethods.listKeys(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,
@@ -88,7 +88,7 @@ public final class KeysNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountKey, Swift.Error> {
-        return KeysMethods.listKeysPaginated(
+        KeysMethods.listKeysPaginated(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,
@@ -105,7 +105,7 @@ public final class KeysNamespace: Sendable {
         friendlyName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountNewKey {
-        return try await KeysMethods.createKeys(
+        try await KeysMethods.createKeys(
             config: config,
             accountSid: accountSid,
             friendlyName: friendlyName,

@@ -84,22 +84,22 @@ public struct ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberShar
     }
 }
 
-extension ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
-        self.phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
-        self.lata = try container.sdkDecodeIfPresent(.lata)
-        self.locality = try container.sdkDecodeIfPresent(.locality)
-        self.rateCenter = try container.sdkDecodeIfPresent(.rateCenter)
-        self.latitude = try container.sdkDecodeIfPresent(.latitude)
-        self.longitude = try container.sdkDecodeIfPresent(.longitude)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.postalCode = try container.sdkDecodeIfPresent(.postalCode)
-        self.isoCountry = try container.sdkDecodeIfPresent(.isoCountry)
-        self.addressRequirements = try container.sdkDecodeIfPresent(.addressRequirements)
-        self.beta = try container.sdkDecodeIfPresent(.beta)
-        self.capabilities = try container.sdkDecodeIfPresent(.capabilities)
+        friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
+        phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
+        lata = try container.sdkDecodeIfPresent(.lata)
+        locality = try container.sdkDecodeIfPresent(.locality)
+        rateCenter = try container.sdkDecodeIfPresent(.rateCenter)
+        latitude = try container.sdkDecodeIfPresent(.latitude)
+        longitude = try container.sdkDecodeIfPresent(.longitude)
+        region = try container.sdkDecodeIfPresent(.region)
+        postalCode = try container.sdkDecodeIfPresent(.postalCode)
+        isoCountry = try container.sdkDecodeIfPresent(.isoCountry)
+        addressRequirements = try container.sdkDecodeIfPresent(.addressRequirements)
+        beta = try container.sdkDecodeIfPresent(.beta)
+        capabilities = try container.sdkDecodeIfPresent(.capabilities)
     }
 }
 
@@ -126,12 +126,12 @@ public struct ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberShar
     }
 }
 
-extension ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberSharedCostCapabilities {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mms = try container.sdkDecodeIfPresent(.mms)
-        self.sms = try container.sdkDecodeIfPresent(.sms)
-        self.voice = try container.sdkDecodeIfPresent(.voice)
-        self.fax = try container.sdkDecodeIfPresent(.fax)
+        mms = try container.sdkDecodeIfPresent(.mms)
+        sms = try container.sdkDecodeIfPresent(.sms)
+        voice = try container.sdkDecodeIfPresent(.voice)
+        fax = try container.sdkDecodeIfPresent(.fax)
     }
 }

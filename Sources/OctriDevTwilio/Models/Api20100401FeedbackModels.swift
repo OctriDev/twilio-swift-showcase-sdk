@@ -54,20 +54,20 @@ public struct ApiV2010AccountMessageMessageFeedback: Codable, Sendable, SdkResou
     }
 }
 
-extension ApiV2010AccountMessageMessageFeedback {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountMessageMessageFeedback {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.messageSid = try container.sdkDecodeIfPresent(.messageSid)
-        self.outcome = try container.sdkDecodeIfPresent(.outcome)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        if let value = self.accountSid {
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        messageSid = try container.sdkDecodeIfPresent(.messageSid)
+        outcome = try container.sdkDecodeIfPresent(.outcome)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.messageSid {
+        if let value = messageSid {
             try validateLength("message_sid", value, min: 34, max: 34)
             try sdkValidatePattern("message_sid", value, #"^(SM|MM)[0-9a-fA-F]{32}$"#)
         }

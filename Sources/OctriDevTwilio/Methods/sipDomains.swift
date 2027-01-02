@@ -9,7 +9,7 @@ import Foundation
 
 public enum SipDomainsMethods {}
 
-extension SipDomainsMethods {
+public extension SipDomainsMethods {
     /// Retrieves a SIP domain from an account. Provide the account and domain identifiers to select the domain and view
     /// its configuration.
     ///
@@ -21,7 +21,7 @@ extension SipDomainsMethods {
     ///     SipDomain resource to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the SipDomain
     ///     resource to fetch.
-    public static func fetchSipDomains(
+    static func fetchSipDomains(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -40,7 +40,7 @@ extension SipDomainsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/SIP/Domains/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

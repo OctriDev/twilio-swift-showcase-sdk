@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("fetchIncomingPhoneNumbersAssignedAddOnsExtensions")
         let actual = try await client.incomingPhoneNumbers.assignedAddOns.extensions.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    resourceSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    assignedAddOnSid: "XEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "XFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            resourceSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            assignedAddOnSid: "XEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "XFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -22,13 +22,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listIncomingPhoneNumbersAssignedAddOnsExtensions")
         let actual = try await client.incomingPhoneNumbers.assignedAddOns.extensions.list(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    resourceSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    assignedAddOnSid: "XEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            resourceSid: "PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            assignedAddOnSid: "XEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 }

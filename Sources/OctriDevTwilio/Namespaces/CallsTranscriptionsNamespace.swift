@@ -22,7 +22,7 @@ public final class CallsTranscriptionsNamespace: Sendable {
         options: CallsTranscriptionsMethods.CreateCallsTranscriptionsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountCallRealtimeTranscription {
-        return try await CallsTranscriptionsMethods.createCallsTranscriptions(
+        try await CallsTranscriptionsMethods.createCallsTranscriptions(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -42,7 +42,7 @@ public final class CallsTranscriptionsNamespace: Sendable {
         status: RealtimeTranscriptionEnumUpdateStatus,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountCallRealtimeTranscription {
-        return try await CallsTranscriptionsMethods.updateCallsTranscriptions(
+        try await CallsTranscriptionsMethods.updateCallsTranscriptions(
             config: config,
             accountSid: accountSid,
             callSid: callSid,

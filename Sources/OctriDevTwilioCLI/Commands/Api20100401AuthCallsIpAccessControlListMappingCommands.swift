@@ -73,11 +73,12 @@ enum Api20100401AuthCallsIpAccessControlListMappingCommands: CommandGroup {
         _ arguments: CLIArguments,
         config: ClientConfig
     ) async throws {
-        _ = try await SipDomainsAuthCallsIpAccessControlListMappingsMethods.deleteSipDomainsAuthCallsIpAccessControlListMappings(
-            config: config,
-            accountSid: arguments.requiredString("--account-sid"),
-            domainSid: arguments.requiredString("--domain-sid"),
-            sid: arguments.requiredString("--sid")
-        )
+        _ = try await SipDomainsAuthCallsIpAccessControlListMappingsMethods
+            .deleteSipDomainsAuthCallsIpAccessControlListMappings(
+                config: config,
+                accountSid: arguments.requiredString("--account-sid"),
+                domainSid: arguments.requiredString("--domain-sid"),
+                sid: arguments.requiredString("--sid")
+            )
     }
 }

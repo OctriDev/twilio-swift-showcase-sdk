@@ -10,32 +10,32 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSipIpAccessControlListsIpAddresses")
         let actual = try await client.sip.ipAccessControlLists.ipAddresses.create(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    ipAccessControlListSid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    friendlyName: "friendly_name",
-                    ipAddress: "192.168.1.1",
-                    cidrPrefixLength: 32
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            ipAccessControlListSid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            friendlyName: "friendly_name",
+            ipAddress: "192.168.1.1",
+            cidrPrefixLength: 32
+        )
         try example.expect(actual)
     }
 
     func testDeleteSipIpAccessControlListsIpAddresses() async throws {
         let client = try mockClient()
         _ = try await client.sip.ipAccessControlLists.ipAddresses.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    ipAccessControlListSid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "IPaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            ipAccessControlListSid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "IPaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 
     func testFetchSipIpAccessControlListsIpAddresses() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchSipIpAccessControlListsIpAddresses")
         let actual = try await client.sip.ipAccessControlLists.ipAddresses.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    ipAccessControlListSid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "IPaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            ipAccessControlListSid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "IPaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -43,12 +43,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listSipIpAccessControlListsIpAddresses")
         let actual = try await client.sip.ipAccessControlLists.ipAddresses.list(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    ipAccessControlListSid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            ipAccessControlListSid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 
@@ -56,13 +56,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateSipIpAccessControlListsIpAddresses")
         let actual = try await client.sip.ipAccessControlLists.ipAddresses.update(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    ipAccessControlListSid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "IPaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    ipAddress: "192.168.1.1",
-                    friendlyName: "friendly_name",
-                    cidrPrefixLength: 32
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            ipAccessControlListSid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "IPaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            ipAddress: "192.168.1.1",
+            friendlyName: "friendly_name",
+            cidrPrefixLength: 32
+        )
         try example.expect(actual)
     }
 }

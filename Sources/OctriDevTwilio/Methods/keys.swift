@@ -9,7 +9,7 @@ import Foundation
 
 public enum KeysMethods {}
 
-extension KeysMethods {
+public extension KeysMethods {
     /// Retrieves a Key resource from an account. Use the account SID and Key SID to identify the resource whose name
     /// and timestamps you need.
     ///
@@ -19,7 +19,7 @@ extension KeysMethods {
     ///     resource to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the Key resource
     ///     to fetch.
-    public static func fetchKeys(
+    static func fetchKeys(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -38,7 +38,7 @@ extension KeysMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Keys/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,
@@ -59,7 +59,7 @@ extension KeysMethods {
     ///     to update.
     ///   - friendlyName: A descriptive string that you create to describe the
     ///     resource. It can be up to 64 characters long.
-    public static func updateKeys(
+    static func updateKeys(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -81,7 +81,7 @@ extension KeysMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Keys/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -99,6 +99,6 @@ struct UpdateKeysRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
     }
 }

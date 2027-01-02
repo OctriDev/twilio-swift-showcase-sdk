@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AvailablePhoneNumbersMethods {
+public extension AvailablePhoneNumbersMethods {
     /// Lists the countries for which phone numbers are available to an account. Use the returned country codes to
     /// retrieve country details or browse available numbers for a specific country.
     ///
@@ -19,7 +19,7 @@ extension AvailablePhoneNumbersMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listAvailablePhoneNumbers(
+    static func listAvailablePhoneNumbers(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -30,11 +30,11 @@ extension AvailablePhoneNumbersMethods {
         try validateLength("AccountSid", accountSid, min: 34, max: 34)
         try sdkValidatePattern("AccountSid", accountSid, #"^AC[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -43,14 +43,15 @@ extension AvailablePhoneNumbersMethods {
             [
                 "/2010-04-01/Accounts/",
                 sdkPathParameter("AccountSid", accountSid),
-                "/AvailablePhoneNumbers.json"
+                "/AvailablePhoneNumbers.json",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listAvailablePhoneNumbers", options: requestOptions)
+            ], decoder: .json, operationId: "listAvailablePhoneNumbers", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

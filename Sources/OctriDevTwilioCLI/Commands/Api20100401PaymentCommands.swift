@@ -24,7 +24,7 @@ enum Api20100401PaymentCommands: CommandGroup {
                 "--token-type",
                 "--valid-card-types",
                 "--require-matching-inputs",
-                "--confirmation"
+                "--confirmation",
             ],
             run: runCreateCallsPayments
         ),

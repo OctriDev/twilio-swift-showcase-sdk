@@ -20,7 +20,7 @@ public final class SipDomainsCredentialListMappingsNamespace: Sendable {
         credentialListSid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSipSipDomainSipCredentialListMapping {
-        return try await SipDomainsCredentialListMappingsMethods.createSipDomainsCredentialListMappings(
+        try await SipDomainsCredentialListMappingsMethods.createSipDomainsCredentialListMappings(
             config: config,
             accountSid: accountSid,
             domainSid: domainSid,
@@ -42,7 +42,7 @@ public final class SipDomainsCredentialListMappingsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSipDomainsCredentialListMappingsResponse {
-        return try await SipDomainsCredentialListMappingsMethods.listSipDomainsCredentialListMappings(
+        try await SipDomainsCredentialListMappingsMethods.listSipDomainsCredentialListMappings(
             config: config,
             accountSid: accountSid,
             domainSid: domainSid,
@@ -66,7 +66,7 @@ public final class SipDomainsCredentialListMappingsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountSipSipDomainSipCredentialListMapping, Swift.Error> {
-        return SipDomainsCredentialListMappingsMethods.listSipDomainsCredentialListMappingsPaginated(
+        SipDomainsCredentialListMappingsMethods.listSipDomainsCredentialListMappingsPaginated(
             config: config,
             accountSid: accountSid,
             domainSid: domainSid,
@@ -87,7 +87,7 @@ public final class SipDomainsCredentialListMappingsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSipSipDomainSipCredentialListMapping {
-        return try await SipDomainsCredentialListMappingsMethods.fetchSipDomainsCredentialListMappings(
+        try await SipDomainsCredentialListMappingsMethods.fetchSipDomainsCredentialListMappings(
             config: config,
             accountSid: accountSid,
             domainSid: domainSid,
@@ -104,7 +104,7 @@ public final class SipDomainsCredentialListMappingsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await SipDomainsCredentialListMappingsMethods.deleteSipDomainsCredentialListMappings(
+        try await SipDomainsCredentialListMappingsMethods.deleteSipDomainsCredentialListMappings(
             config: config,
             accountSid: accountSid,
             domainSid: domainSid,

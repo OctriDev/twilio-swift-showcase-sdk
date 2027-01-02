@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ApplicationsMethods {
-    public struct CreateApplicationsOptions: Codable, Sendable {
+public extension ApplicationsMethods {
+    struct CreateApplicationsOptions: Codable, Sendable {
         public var accountSid: String
         public var apiVersion: String?
         public var voiceUrl: String?
@@ -110,7 +110,7 @@ extension ApplicationsMethods {
     ///     application. It can be up to 64 characters long.
     ///   - publicApplicationConnectEnabled: Whether to allow other Twilio accounts to
     ///     dial this applicaton using Dial verb. Can be: `true` or `false`.
-    public static func createApplications(
+    static func createApplications(
         config: ClientConfig,
         options: CreateApplicationsOptions,
         requestOptions: RequestOptions? = nil
@@ -153,7 +153,7 @@ extension ApplicationsMethods {
             [
                 "/2010-04-01/Accounts/",
                 sdkPathParameter("AccountSid", options.accountSid),
-                "/Applications.json"
+                "/Applications.json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -236,43 +236,43 @@ struct CreateApplicationsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.apiVersion, forKey: SdkCodingKey("ApiVersion"))
-        try keyedContainer.encodeIfPresent(self.voiceUrl, forKey: SdkCodingKey("VoiceUrl"))
-        try keyedContainer.encodeIfPresent(self.voiceMethod, forKey: SdkCodingKey("VoiceMethod"))
-        try keyedContainer.encodeIfPresent(self.voiceFallbackUrl, forKey: SdkCodingKey("VoiceFallbackUrl"))
-        try keyedContainer.encodeIfPresent(self.voiceFallbackMethod, forKey: SdkCodingKey("VoiceFallbackMethod"))
-        try keyedContainer.encodeIfPresent(self.statusCallback, forKey: SdkCodingKey("StatusCallback"))
-        try keyedContainer.encodeIfPresent(self.statusCallbackMethod, forKey: SdkCodingKey("StatusCallbackMethod"))
-        try keyedContainer.encodeIfPresent(self.voiceCallerIdLookup, forKey: SdkCodingKey("VoiceCallerIdLookup"))
-        try keyedContainer.encodeIfPresent(self.smsUrl, forKey: SdkCodingKey("SmsUrl"))
-        try keyedContainer.encodeIfPresent(self.smsMethod, forKey: SdkCodingKey("SmsMethod"))
-        try keyedContainer.encodeIfPresent(self.smsFallbackUrl, forKey: SdkCodingKey("SmsFallbackUrl"))
-        try keyedContainer.encodeIfPresent(self.smsFallbackMethod, forKey: SdkCodingKey("SmsFallbackMethod"))
-        try keyedContainer.encodeIfPresent(self.smsStatusCallback, forKey: SdkCodingKey("SmsStatusCallback"))
-        try keyedContainer.encodeIfPresent(self.messageStatusCallback, forKey: SdkCodingKey("MessageStatusCallback"))
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(apiVersion, forKey: SdkCodingKey("ApiVersion"))
+        try keyedContainer.encodeIfPresent(voiceUrl, forKey: SdkCodingKey("VoiceUrl"))
+        try keyedContainer.encodeIfPresent(voiceMethod, forKey: SdkCodingKey("VoiceMethod"))
+        try keyedContainer.encodeIfPresent(voiceFallbackUrl, forKey: SdkCodingKey("VoiceFallbackUrl"))
+        try keyedContainer.encodeIfPresent(voiceFallbackMethod, forKey: SdkCodingKey("VoiceFallbackMethod"))
+        try keyedContainer.encodeIfPresent(statusCallback, forKey: SdkCodingKey("StatusCallback"))
+        try keyedContainer.encodeIfPresent(statusCallbackMethod, forKey: SdkCodingKey("StatusCallbackMethod"))
+        try keyedContainer.encodeIfPresent(voiceCallerIdLookup, forKey: SdkCodingKey("VoiceCallerIdLookup"))
+        try keyedContainer.encodeIfPresent(smsUrl, forKey: SdkCodingKey("SmsUrl"))
+        try keyedContainer.encodeIfPresent(smsMethod, forKey: SdkCodingKey("SmsMethod"))
+        try keyedContainer.encodeIfPresent(smsFallbackUrl, forKey: SdkCodingKey("SmsFallbackUrl"))
+        try keyedContainer.encodeIfPresent(smsFallbackMethod, forKey: SdkCodingKey("SmsFallbackMethod"))
+        try keyedContainer.encodeIfPresent(smsStatusCallback, forKey: SdkCodingKey("SmsStatusCallback"))
+        try keyedContainer.encodeIfPresent(messageStatusCallback, forKey: SdkCodingKey("MessageStatusCallback"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
         try keyedContainer.encodeIfPresent(
-            self.publicApplicationConnectEnabled,
+            publicApplicationConnectEnabled,
             forKey: SdkCodingKey("PublicApplicationConnectEnabled")
         )
     }
 
     init(options: ApplicationsMethods.CreateApplicationsOptions) {
-        self.apiVersion = options.apiVersion
-        self.voiceUrl = options.voiceUrl
-        self.voiceMethod = options.voiceMethod
-        self.voiceFallbackUrl = options.voiceFallbackUrl
-        self.voiceFallbackMethod = options.voiceFallbackMethod
-        self.statusCallback = options.statusCallback
-        self.statusCallbackMethod = options.statusCallbackMethod
-        self.voiceCallerIdLookup = options.voiceCallerIdLookup
-        self.smsUrl = options.smsUrl
-        self.smsMethod = options.smsMethod
-        self.smsFallbackUrl = options.smsFallbackUrl
-        self.smsFallbackMethod = options.smsFallbackMethod
-        self.smsStatusCallback = options.smsStatusCallback
-        self.messageStatusCallback = options.messageStatusCallback
-        self.friendlyName = options.friendlyName
-        self.publicApplicationConnectEnabled = options.publicApplicationConnectEnabled
+        apiVersion = options.apiVersion
+        voiceUrl = options.voiceUrl
+        voiceMethod = options.voiceMethod
+        voiceFallbackUrl = options.voiceFallbackUrl
+        voiceFallbackMethod = options.voiceFallbackMethod
+        statusCallback = options.statusCallback
+        statusCallbackMethod = options.statusCallbackMethod
+        voiceCallerIdLookup = options.voiceCallerIdLookup
+        smsUrl = options.smsUrl
+        smsMethod = options.smsMethod
+        smsFallbackUrl = options.smsFallbackUrl
+        smsFallbackMethod = options.smsFallbackMethod
+        smsStatusCallback = options.smsStatusCallback
+        messageStatusCallback = options.messageStatusCallback
+        friendlyName = options.friendlyName
+        publicApplicationConnectEnabled = options.publicApplicationConnectEnabled
     }
 }

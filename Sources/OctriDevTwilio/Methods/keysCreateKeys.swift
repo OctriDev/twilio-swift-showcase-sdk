@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KeysMethods {
+public extension KeysMethods {
     /// Creates a new API Key for an account. Optionally provide `FriendlyName` to label the key; the response includes
     /// its secret, which is returned only when the key is first created.
     ///
@@ -17,7 +17,7 @@ extension KeysMethods {
     ///     responsible for the new Key resource.
     ///   - friendlyName: A descriptive string that you create to describe the
     ///     resource. It can be up to 64 characters long.
-    public static func createKeys(
+    static func createKeys(
         config: ClientConfig,
         accountSid: String,
         friendlyName: String? = nil,
@@ -47,6 +47,6 @@ struct CreateKeysRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
     }
 }

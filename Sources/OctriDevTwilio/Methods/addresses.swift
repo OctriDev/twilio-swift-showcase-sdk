@@ -9,7 +9,7 @@ import Foundation
 
 public enum AddressesMethods {}
 
-extension AddressesMethods {
+public extension AddressesMethods {
     /// Deletes a specific address resource associated with an account. Supply the account SID and address SID to
     /// identify the address to remove.
     ///
@@ -19,7 +19,7 @@ extension AddressesMethods {
     ///     for the Address resource to delete.
     ///   - sid: The Twilio-provided string that uniquely identifies the Address
     ///     resource to delete.
-    public static func deleteAddresses(
+    static func deleteAddresses(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -38,7 +38,7 @@ extension AddressesMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Addresses/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -57,7 +57,7 @@ extension AddressesMethods {
     ///     for the Address resource to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the Address
     ///     resource to fetch.
-    public static func fetchAddresses(
+    static func fetchAddresses(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -76,7 +76,7 @@ extension AddressesMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Addresses/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

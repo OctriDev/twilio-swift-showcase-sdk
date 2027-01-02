@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsageRecordsMethods {
-    public struct ListUsageRecordsYearlyOptions: Codable, Sendable {
+public extension UsageRecordsMethods {
+    struct ListUsageRecordsYearlyOptions: Codable, Sendable {
         public var accountSid: String
         public var category: String?
         public var startDate: String?
@@ -66,7 +66,7 @@ extension UsageRecordsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listUsageRecordsYearly(
+    static func listUsageRecordsYearly(
         config: ClientConfig,
         options: ListUsageRecordsYearlyOptions,
         requestOptions: RequestOptions? = nil
@@ -95,7 +95,7 @@ extension UsageRecordsMethods {
             [
                 "/2010-04-01/Accounts/",
                 sdkPathParameter("AccountSid", options.accountSid),
-                "/Usage/Records/Yearly.json"
+                "/Usage/Records/Yearly.json",
             ].joined(),
             config: config,
             query: [
@@ -106,7 +106,8 @@ extension UsageRecordsMethods {
                 SdkQueryParameter("PageSize", value: options.pageSize),
                 SdkQueryParameter("Page", value: options.page),
                 SdkQueryParameter("PageToken", value: options.pageToken),
-            ], decoder: .json, operationId: "listUsageRecordsYearly", options: requestOptions)
+            ], decoder: .json, operationId: "listUsageRecordsYearly", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -137,7 +138,7 @@ extension UsageRecordsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listUsageRecordsYearlyPaginated(
+    static func listUsageRecordsYearlyPaginated(
         config: ClientConfig,
         options: ListUsageRecordsYearlyOptions,
         requestOptions: RequestOptions? = nil
@@ -147,18 +148,18 @@ extension UsageRecordsMethods {
         ) { $0.items }
     }
 
-    public struct ListUsageRecordsYearlyPage: Sendable {
+    struct ListUsageRecordsYearlyPage: Sendable {
         public let data: ListUsageRecordsYearlyResponse
         public let items: [ApiV2010AccountUsageUsageRecordUsageRecordYearly]
         public let hasMore: Bool
     }
 
-    public static func listUsageRecordsYearlyPages(
+    static func listUsageRecordsYearlyPages(
         config: ClientConfig,
         options: ListUsageRecordsYearlyOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListUsageRecordsYearlyPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListUsageRecordsYearlyResponse> = try await withRawResponse {
                 try await listUsageRecordsYearly(config: config, options: options, requestOptions: requestOptions)
             }
@@ -169,8 +170,12 @@ extension UsageRecordsMethods {
                 pageContinuation.yield(
                     ListUsageRecordsYearlyPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

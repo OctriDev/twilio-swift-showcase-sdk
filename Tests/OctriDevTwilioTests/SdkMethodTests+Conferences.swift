@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("fetchConferences")
         let actual = try await client.conferences.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "CFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -20,21 +20,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listConferences")
         let actual = try await client.conferences.list(
-                    options: ConferencesMethods.ListConferencesOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        dateCreated: "2008-01-03",
-                        dateCreated2: "2008-01-01",
-                        dateCreated3: "2008-01-02",
-                        dateUpdated: "2018-11-13",
-                        dateUpdated2: "2018-11-11",
-                        dateUpdated3: "2018-11-12",
-                        friendlyName: "friendly_name",
-                        status: example.argument("status"),
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: ConferencesMethods.ListConferencesOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                dateCreated: "2008-01-03",
+                dateCreated2: "2008-01-01",
+                dateCreated3: "2008-01-02",
+                dateUpdated: "2018-11-13",
+                dateUpdated2: "2018-11-11",
+                dateUpdated3: "2018-11-12",
+                friendlyName: "friendly_name",
+                status: example.argument("status"),
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -42,12 +42,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateConferences")
         let actual = try await client.conferences.update(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "S-1",
-                    status: example.argument("status"),
-                    announceUrl: example.argument("announceUrl"),
-                    announceMethod: example.argument("announceUrl")
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "S-1",
+            status: example.argument("status"),
+            announceUrl: example.argument("announceUrl"),
+            announceMethod: example.argument("announceUrl")
+        )
         try example.expect(actual)
     }
 }

@@ -36,7 +36,7 @@ public final class CallsNamespace: Sendable {
         options: CallsMethods.CreateCallsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountCall {
-        return try await CallsMethods.createCalls(config: config, options: options, requestOptions: requestOptions)
+        try await CallsMethods.createCalls(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists calls made to and from a specified account. Filter the results by caller, recipient, parent call, status,
@@ -47,7 +47,7 @@ public final class CallsNamespace: Sendable {
         options: CallsMethods.ListCallsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListCallsResponse {
-        return try await CallsMethods.listCalls(config: config, options: options, requestOptions: requestOptions)
+        try await CallsMethods.listCalls(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists calls made to and from a specified account. Filter the results by caller, recipient, parent call, status,
@@ -58,7 +58,7 @@ public final class CallsNamespace: Sendable {
         options: CallsMethods.ListCallsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountCall, Swift.Error> {
-        return CallsMethods.listCallsPaginated(config: config, options: options, requestOptions: requestOptions)
+        CallsMethods.listCallsPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Delete a Call record from your account. Once the record is deleted, it will no longer appear in the API and
@@ -69,7 +69,7 @@ public final class CallsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CallsMethods.deleteCalls(
+        try await CallsMethods.deleteCalls(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -86,7 +86,7 @@ public final class CallsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountCall {
-        return try await CallsMethods.fetchCalls(
+        try await CallsMethods.fetchCalls(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -103,6 +103,6 @@ public final class CallsNamespace: Sendable {
         options: CallsMethods.UpdateCallsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountCall {
-        return try await CallsMethods.updateCalls(config: config, options: options, requestOptions: requestOptions)
+        try await CallsMethods.updateCalls(config: config, options: options, requestOptions: requestOptions)
     }
 }

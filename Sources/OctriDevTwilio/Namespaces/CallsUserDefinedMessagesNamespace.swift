@@ -21,7 +21,7 @@ public final class CallsUserDefinedMessagesNamespace: Sendable {
         idempotencyKey: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountCallUserDefinedMessage {
-        return try await CallsUserDefinedMessagesMethods.createCallsUserDefinedMessages(
+        try await CallsUserDefinedMessagesMethods.createCallsUserDefinedMessages(
             config: config,
             accountSid: accountSid,
             callSid: callSid,

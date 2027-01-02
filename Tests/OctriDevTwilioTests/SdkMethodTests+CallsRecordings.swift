@@ -10,38 +10,38 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createCallsRecordings")
         let actual = try await client.calls.recordings.create(
-                    options: CallsRecordingsMethods.CreateCallsRecordingsOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        recordingStatusCallbackEvent: ["in-progress completed failed"],
-                        recordingStatusCallback: "https://example.com",
-                        recordingStatusCallbackMethod: example.argument("recordingStatusCallbackMethod"),
-                        trim: "do-not-trim",
-                        recordingChannels: "dual",
-                        recordingTrack: "both",
-                        recordingConfigurationId: example.argument("recordingConfigurationId")
-                    )
-                )
+            options: CallsRecordingsMethods.CreateCallsRecordingsOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                recordingStatusCallbackEvent: ["in-progress completed failed"],
+                recordingStatusCallback: "https://example.com",
+                recordingStatusCallbackMethod: example.argument("recordingStatusCallbackMethod"),
+                trim: "do-not-trim",
+                recordingChannels: "dual",
+                recordingTrack: "both",
+                recordingConfigurationId: example.argument("recordingConfigurationId")
+            )
+        )
         try example.expect(actual)
     }
 
     func testDeleteCallsRecordings() async throws {
         let client = try mockClient()
         _ = try await client.calls.recordings.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 
     func testFetchCallsRecordings() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchCallsRecordings")
         let actual = try await client.calls.recordings.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -49,17 +49,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listCallsRecordings")
         let actual = try await client.calls.recordings.list(
-                    options: CallsRecordingsMethods.ListCallsRecordingsOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        dateCreated: "2008-01-02",
-                        dateCreated2: "2008-01-01",
-                        dateCreated3: "2008-01-03",
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: CallsRecordingsMethods.ListCallsRecordingsOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                dateCreated: "2008-01-02",
+                dateCreated2: "2008-01-01",
+                dateCreated3: "2008-01-03",
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -67,12 +67,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateCallsRecordings")
         let actual = try await client.calls.recordings.update(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "S-1",
-                    status: example.argument("status"),
-                    pauseBehavior: "skip"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "S-1",
+            status: example.argument("status"),
+            pauseBehavior: "skip"
+        )
         try example.expect(actual)
     }
 }

@@ -26,7 +26,7 @@ public final class SipIpAccessControlListsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSipIpAccessControlListsResponse {
-        return try await SipIpAccessControlListsMethods.listSipIpAccessControlLists(
+        try await SipIpAccessControlListsMethods.listSipIpAccessControlLists(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,
@@ -47,7 +47,7 @@ public final class SipIpAccessControlListsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountSipSipIpAccessControlList, Swift.Error> {
-        return SipIpAccessControlListsMethods.listSipIpAccessControlListsPaginated(
+        SipIpAccessControlListsMethods.listSipIpAccessControlListsPaginated(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,
@@ -66,7 +66,7 @@ public final class SipIpAccessControlListsNamespace: Sendable {
         friendlyName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSipSipIpAccessControlList {
-        return try await SipIpAccessControlListsMethods.createSipIpAccessControlLists(
+        try await SipIpAccessControlListsMethods.createSipIpAccessControlLists(
             config: config,
             accountSid: accountSid,
             friendlyName: friendlyName,
@@ -83,7 +83,7 @@ public final class SipIpAccessControlListsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSipSipIpAccessControlList {
-        return try await SipIpAccessControlListsMethods.fetchSipIpAccessControlLists(
+        try await SipIpAccessControlListsMethods.fetchSipIpAccessControlLists(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -102,7 +102,7 @@ public final class SipIpAccessControlListsNamespace: Sendable {
         friendlyName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSipSipIpAccessControlList {
-        return try await SipIpAccessControlListsMethods.updateSipIpAccessControlLists(
+        try await SipIpAccessControlListsMethods.updateSipIpAccessControlLists(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -118,7 +118,7 @@ public final class SipIpAccessControlListsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await SipIpAccessControlListsMethods.deleteSipIpAccessControlLists(
+        try await SipIpAccessControlListsMethods.deleteSipIpAccessControlLists(
             config: config,
             accountSid: accountSid,
             sid: sid,

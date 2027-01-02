@@ -22,7 +22,7 @@ public final class AuthorizedConnectAppsNamespace: Sendable {
         connectAppSid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountAuthorizedConnectApp {
-        return try await AuthorizedConnectAppsMethods.fetchAuthorizedConnectApps(
+        try await AuthorizedConnectAppsMethods.fetchAuthorizedConnectApps(
             config: config,
             accountSid: accountSid,
             connectAppSid: connectAppSid,
@@ -41,7 +41,7 @@ public final class AuthorizedConnectAppsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAuthorizedConnectAppsResponse {
-        return try await AuthorizedConnectAppsMethods.listAuthorizedConnectApps(
+        try await AuthorizedConnectAppsMethods.listAuthorizedConnectApps(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,
@@ -62,7 +62,7 @@ public final class AuthorizedConnectAppsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountAuthorizedConnectApp, Swift.Error> {
-        return AuthorizedConnectAppsMethods.listAuthorizedConnectAppsPaginated(
+        AuthorizedConnectAppsMethods.listAuthorizedConnectAppsPaginated(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,

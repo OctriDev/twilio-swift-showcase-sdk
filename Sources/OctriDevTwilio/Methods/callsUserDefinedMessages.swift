@@ -43,7 +43,7 @@ public enum CallsUserDefinedMessagesMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Calls/",
                 sdkPathParameter("CallSid", callSid),
-                "/UserDefinedMessages.json"
+                "/UserDefinedMessages.json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -62,7 +62,7 @@ struct CreateCallsUserDefinedMessagesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.content, forKey: SdkCodingKey("Content"))
-        try keyedContainer.encodeIfPresent(self.idempotencyKey, forKey: SdkCodingKey("IdempotencyKey"))
+        try keyedContainer.encode(content, forKey: SdkCodingKey("Content"))
+        try keyedContainer.encodeIfPresent(idempotencyKey, forKey: SdkCodingKey("IdempotencyKey"))
     }
 }

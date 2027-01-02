@@ -23,22 +23,22 @@ public struct SdkAuthError: SdkError, LocalizedError {
     public var errorDescription: String? { message }
 }
 
-internal func isBasicScheme(_ name: String) -> Bool {
+func isBasicScheme(_ name: String) -> Bool {
     switch name {
     case "accountSid_authToken":
-        return true
+        true
     default:
-        return false
+        false
     }
 }
 
 /// Whether the caller configured the credential this scheme reads.
-internal func hasCredential(_ auth: ClientAuthConfig, _ name: String) -> Bool {
+func hasCredential(_ auth: ClientAuthConfig, _ name: String) -> Bool {
     switch name {
     case "accountSid_authToken":
-        return auth.accountSidAuthToken != nil
+        auth.accountSidAuthToken != nil
     default:
-        return false
+        false
     }
 }
 
@@ -46,7 +46,7 @@ internal func hasCredential(_ auth: ClientAuthConfig, _ name: String) -> Bool {
 /// credentials for several schemes usually has only some of them configured,
 /// so a configured alternative wins over the first supported one; with none
 /// configured the first supported alternative still applies.
-internal func selectBasicRequirement(_ requirements: [[String]], _ auth: ClientAuthConfig?) -> [String]? {
+func selectBasicRequirement(_ requirements: [[String]], _ auth: ClientAuthConfig?) -> [String]? {
     let supported = requirements.filter { $0.allSatisfy { isBasicScheme($0) } }
     if let auth, let configured = supported.first(where: { $0.allSatisfy { hasCredential(auth, $0) } }) {
         return configured
@@ -61,12 +61,16 @@ struct AuthResolved {
 
 /// The credentials of the caller, or the ones in the environment variables this
 /// API names when the caller gives none at all.
-internal func credentials(of given: ClientAuthConfig?, callHeaders: [String]) -> ClientAuthConfig? {
-    if carriesCredential(callHeaders) { return given }
+func credentials(of given: ClientAuthConfig?, callHeaders: [String]) -> ClientAuthConfig? {
+    if carriesCredential(callHeaders) {
+        return given
+    }
     if let given {
         let isGiven = carriesCredential(Array((given.headers ?? [:]).keys))
             || given.accountSidAuthToken != nil
-        if isGiven { return given }
+        if isGiven {
+            return given
+        }
     }
     var found = ClientAuthConfig()
     if let username = environmentValue("TWILIO_ACCOUNT_SID"), let password = environmentValue("TWILIO_AUTH_TOKEN") {
@@ -76,25 +80,24 @@ internal func credentials(of given: ClientAuthConfig?, callHeaders: [String]) ->
 }
 
 /// A variable of the environment. An empty one counts as not set.
-internal func environmentValue(_ name: String) -> String? {
+func environmentValue(_ name: String) -> String? {
     Foundation.ProcessInfo.processInfo.environment[name].flatMap { $0.isEmpty ? nil : $0 }
 }
 
 /// Whether the caller sends a credential in a header. A cookie can be one of the
 /// operation itself.
-internal func carriesCredential(_ headers: [String]) -> Bool {
+func carriesCredential(_ headers: [String]) -> Bool {
     let credentials = Set(sdkCredentialHeaders.map { $0.lowercased() }).subtracting(["cookie"])
     return headers.contains { credentials.contains($0.lowercased()) }
 }
 
 func resolveAuth(_ config: ClientConfig, operationId: String, callHeaders: [String]) async throws -> AuthResolved {
-
     var headers: [String: String] = [:]
     let query: [(String, String?)] = []
     guard let security = basicOperationSecurity(operationId) else {
         return AuthResolved(headers: headers, query: query)
     }
-    if security.isEmpty || security.contains(where: { $0.isEmpty }) {
+    if security.isEmpty || security.contains(where: \.isEmpty) {
         return AuthResolved(headers: headers, query: query)
     }
     guard let selected = selectBasicRequirement(security, credentials(of: config.auth, callHeaders: callHeaders)) else {
@@ -114,14 +117,7 @@ func resolveAuth(_ config: ClientConfig, operationId: String, callHeaders: [Stri
     }
 
     if selected.contains("accountSid_authToken") {
-        guard let v = auth.accountSidAuthToken else {
-            throw SdkValidationError(
-                field: "auth.username",
-                code: "auth.basic.credentials-missing",
-                message: "HTTP Basic authentication requires a configured username and password."
-            )
-        }
-        guard !v.username.isEmpty else {
+        guard let v = auth.accountSidAuthToken, !v.username.isEmpty else {
             throw SdkValidationError(
                 field: "auth.username",
                 code: "auth.basic.credentials-missing",
@@ -141,5 +137,4 @@ func resolveAuth(_ config: ClientConfig, operationId: String, callHeaders: [Stri
     }
 
     return AuthResolved(headers: headers, query: query)
-
 }

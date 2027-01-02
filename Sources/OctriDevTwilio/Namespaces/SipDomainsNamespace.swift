@@ -35,7 +35,7 @@ public final class SipDomainsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSipDomainsResponse {
-        return try await SipDomainsMethods.listSipDomains(
+        try await SipDomainsMethods.listSipDomains(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,
@@ -56,7 +56,7 @@ public final class SipDomainsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountSipSipDomain, Swift.Error> {
-        return SipDomainsMethods.listSipDomainsPaginated(
+        SipDomainsMethods.listSipDomainsPaginated(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,
@@ -74,7 +74,7 @@ public final class SipDomainsNamespace: Sendable {
         options: SipDomainsMethods.CreateSipDomainsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSipSipDomain {
-        return try await SipDomainsMethods.createSipDomains(
+        try await SipDomainsMethods.createSipDomains(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -90,7 +90,7 @@ public final class SipDomainsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSipSipDomain {
-        return try await SipDomainsMethods.fetchSipDomains(
+        try await SipDomainsMethods.fetchSipDomains(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -106,7 +106,7 @@ public final class SipDomainsNamespace: Sendable {
         options: SipDomainsMethods.UpdateSipDomainsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSipSipDomain {
-        return try await SipDomainsMethods.updateSipDomains(
+        try await SipDomainsMethods.updateSipDomains(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -122,7 +122,7 @@ public final class SipDomainsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await SipDomainsMethods.deleteSipDomains(
+        try await SipDomainsMethods.deleteSipDomains(
             config: config,
             accountSid: accountSid,
             sid: sid,

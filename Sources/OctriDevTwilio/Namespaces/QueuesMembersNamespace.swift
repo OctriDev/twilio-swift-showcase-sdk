@@ -23,7 +23,7 @@ public final class QueuesMembersNamespace: Sendable {
         callSid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountQueueMember {
-        return try await QueuesMembersMethods.fetchQueuesMembers(
+        try await QueuesMembersMethods.fetchQueuesMembers(
             config: config,
             accountSid: accountSid,
             queueSid: queueSid,
@@ -44,7 +44,7 @@ public final class QueuesMembersNamespace: Sendable {
         method: UpdateQueuesMembersRequestBodyMethod? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountQueueMember {
-        return try await QueuesMembersMethods.updateQueuesMembers(
+        try await QueuesMembersMethods.updateQueuesMembers(
             config: config,
             accountSid: accountSid,
             queueSid: queueSid,
@@ -67,7 +67,7 @@ public final class QueuesMembersNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListQueuesMembersResponse {
-        return try await QueuesMembersMethods.listQueuesMembers(
+        try await QueuesMembersMethods.listQueuesMembers(
             config: config,
             accountSid: accountSid,
             queueSid: queueSid,
@@ -90,7 +90,7 @@ public final class QueuesMembersNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountQueueMember, Swift.Error> {
-        return QueuesMembersMethods.listQueuesMembersPaginated(
+        QueuesMembersMethods.listQueuesMembersPaginated(
             config: config,
             accountSid: accountSid,
             queueSid: queueSid,

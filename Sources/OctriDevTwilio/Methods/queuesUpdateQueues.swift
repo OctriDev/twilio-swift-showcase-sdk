@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension QueuesMethods {
+public extension QueuesMethods {
     /// Updates the name or maximum size of a queue. Use `AccountSid` and `Sid` to identify the queue, and supply
     /// `FriendlyName`, `MaxSize`, or both to change its settings. The response contains the updated queue object.
     ///
@@ -23,7 +23,7 @@ extension QueuesMethods {
     ///     resource. It can be up to 64 characters long.
     ///   - maxSize: The maximum number of calls allowed to be in the queue. The
     ///     default is 1000. The maximum is 5000.
-    public static func updateQueues(
+    static func updateQueues(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -46,7 +46,7 @@ extension QueuesMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Queues/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -65,7 +65,7 @@ struct UpdateQueuesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
-        try keyedContainer.encodeIfPresent(self.maxSize, forKey: SdkCodingKey("MaxSize"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(maxSize, forKey: SdkCodingKey("MaxSize"))
     }
 }

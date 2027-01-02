@@ -21,7 +21,7 @@ enum Api20100401ConferenceCommands: CommandGroup {
                 "--status",
                 "--page-size",
                 "--page",
-                "--page-token"
+                "--page-token",
             ],
             run: runListConferences
         ),

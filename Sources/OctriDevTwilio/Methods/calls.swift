@@ -9,7 +9,7 @@ import Foundation
 
 public enum CallsMethods {}
 
-extension CallsMethods {
+public extension CallsMethods {
     /// Delete a Call record from your account. Once the record is deleted, it will no longer appear in the API and
     /// Account Portal logs.
     ///
@@ -19,7 +19,7 @@ extension CallsMethods {
     ///     resource(s) to delete.
     ///   - sid: The Twilio-provided Call SID that uniquely identifies the Call
     ///     resource to delete
-    public static func deleteCalls(
+    static func deleteCalls(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -38,7 +38,7 @@ extension CallsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Calls/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -58,7 +58,7 @@ extension CallsMethods {
     ///     [Account](https://www.twilio.com/docs/iam/api/account) that created the Call
     ///     resource(s) to fetch.
     ///   - sid: The SID of the Call resource to fetch.
-    public static func fetchCalls(
+    static func fetchCalls(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -77,7 +77,7 @@ extension CallsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Calls/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

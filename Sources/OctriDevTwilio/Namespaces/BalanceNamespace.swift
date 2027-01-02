@@ -23,7 +23,7 @@ public final class BalanceNamespace: Sendable {
         accountSid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountBalance {
-        return try await BalanceMethods.fetchBalance(
+        try await BalanceMethods.fetchBalance(
             config: config,
             accountSid: accountSid,
             requestOptions: requestOptions

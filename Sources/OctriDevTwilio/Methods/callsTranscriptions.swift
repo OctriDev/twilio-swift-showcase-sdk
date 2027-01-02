@@ -9,7 +9,7 @@ import Foundation
 
 public enum CallsTranscriptionsMethods {}
 
-extension CallsTranscriptionsMethods {
+public extension CallsTranscriptionsMethods {
     /// Stops a realtime transcription associated with a call. Identify it by its transcription SID or by the `name`
     /// supplied when it was created, and set `Status` to `stopped`. The response contains the transcription object with
     /// its updated status.
@@ -26,7 +26,7 @@ extension CallsTranscriptionsMethods {
     ///     Transcription resource is associated with.
     ///   - sid: The SID of the Transcription resource, or the `name` used when
     ///     creating the resource
-    public static func updateCallsTranscriptions(
+    static func updateCallsTranscriptions(
         config: ClientConfig,
         accountSid: String,
         callSid: String,
@@ -51,7 +51,7 @@ extension CallsTranscriptionsMethods {
                 sdkPathParameter("CallSid", callSid),
                 "/Transcriptions/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -69,6 +69,6 @@ struct UpdateCallsTranscriptionsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.status, forKey: SdkCodingKey("Status"))
+        try keyedContainer.encode(status, forKey: SdkCodingKey("Status"))
     }
 }

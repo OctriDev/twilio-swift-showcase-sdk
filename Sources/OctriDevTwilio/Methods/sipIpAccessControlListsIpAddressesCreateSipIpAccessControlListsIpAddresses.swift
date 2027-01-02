@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipIpAccessControlListsIpAddressesMethods {
+public extension SipIpAccessControlListsIpAddressesMethods {
     /// Creates an IP address resource in an IP access control list. Provide `FriendlyName` and an IPv4 address in
     /// `IpAddress`; optionally set `CidrPrefixLength` to specify the address prefix. The prefix defaults to the full
     /// address when omitted.
@@ -28,7 +28,7 @@ extension SipIpAccessControlListsIpAddressesMethods {
     ///   - cidrPrefixLength: An integer representing the length of the CIDR prefix to
     ///     use with this IP address when accepting traffic. By default the entire IP
     ///     address is used.
-    public static func createSipIpAccessControlListsIpAddresses(
+    static func createSipIpAccessControlListsIpAddresses(
         config: ClientConfig,
         accountSid: String,
         ipAccessControlListSid: String,
@@ -56,7 +56,7 @@ extension SipIpAccessControlListsIpAddressesMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/SIP/IpAccessControlLists/",
                 sdkPathParameter("IpAccessControlListSid", ipAccessControlListSid),
-                "/IpAddresses.json"
+                "/IpAddresses.json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -76,8 +76,8 @@ struct CreateSipIpAccessControlListsIpAddressesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
-        try keyedContainer.encode(self.ipAddress, forKey: SdkCodingKey("IpAddress"))
-        try keyedContainer.encodeIfPresent(self.cidrPrefixLength, forKey: SdkCodingKey("CidrPrefixLength"))
+        try keyedContainer.encode(friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encode(ipAddress, forKey: SdkCodingKey("IpAddress"))
+        try keyedContainer.encodeIfPresent(cidrPrefixLength, forKey: SdkCodingKey("CidrPrefixLength"))
     }
 }

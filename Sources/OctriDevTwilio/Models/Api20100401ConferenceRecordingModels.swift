@@ -119,39 +119,39 @@ public struct ApiV2010AccountConferenceConferenceRecording: Codable, Sendable, S
     }
 }
 
-extension ApiV2010AccountConferenceConferenceRecording {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountConferenceConferenceRecording {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
-        self.callSid = try container.sdkDecodeIfPresent(.callSid)
-        self.conferenceSid = try container.sdkDecodeIfPresent(.conferenceSid)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.startTime = try container.sdkDecodeIfPresent(.startTime)
-        self.duration = try container.sdkDecodeIfPresent(.duration)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.price = try container.sdkDecodeIfPresent(.price)
-        self.priceUnit = try container.sdkDecodeIfPresent(.priceUnit)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.channels = try container.sdkDecodeIfPresent(.channels)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.errorCode = try container.sdkDecodeIfPresent(.errorCode)
-        self.encryptionDetails = try container.sdkDecodeIfPresent(.encryptionDetails)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        if let value = self.accountSid {
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
+        callSid = try container.sdkDecodeIfPresent(.callSid)
+        conferenceSid = try container.sdkDecodeIfPresent(.conferenceSid)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        startTime = try container.sdkDecodeIfPresent(.startTime)
+        duration = try container.sdkDecodeIfPresent(.duration)
+        sid = try container.sdkDecodeIfPresent(.sid)
+        price = try container.sdkDecodeIfPresent(.price)
+        priceUnit = try container.sdkDecodeIfPresent(.priceUnit)
+        status = try container.sdkDecodeIfPresent(.status)
+        channels = try container.sdkDecodeIfPresent(.channels)
+        source = try container.sdkDecodeIfPresent(.source)
+        errorCode = try container.sdkDecodeIfPresent(.errorCode)
+        encryptionDetails = try container.sdkDecodeIfPresent(.encryptionDetails)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.callSid {
+        if let value = callSid {
             try validateLength("call_sid", value, min: 34, max: 34)
             try sdkValidatePattern("call_sid", value, #"^CA[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.conferenceSid {
+        if let value = conferenceSid {
             try validateLength("conference_sid", value, min: 34, max: 34)
             try sdkValidatePattern("conference_sid", value, #"^CF[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.sid {
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^RE[0-9a-fA-F]{32}$"#)
         }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension QueuesMethods {
+public extension QueuesMethods {
     /// Creates a queue for an account. Supply `FriendlyName` to describe the queue; `MaxSize` controls the number of
     /// calls it can hold and defaults to 1000 when omitted. The response contains the created queue and its generated
     /// SID.
@@ -22,7 +22,7 @@ extension QueuesMethods {
     ///     resource. It can be up to 64 characters long.
     ///   - maxSize: The maximum number of calls allowed to be in the queue. The
     ///     default is 1000. The maximum is 5000.
-    public static func createQueues(
+    static func createQueues(
         config: ClientConfig,
         accountSid: String,
         friendlyName: String,
@@ -54,7 +54,7 @@ struct CreateQueuesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
-        try keyedContainer.encodeIfPresent(self.maxSize, forKey: SdkCodingKey("MaxSize"))
+        try keyedContainer.encode(friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(maxSize, forKey: SdkCodingKey("MaxSize"))
     }
 }

@@ -9,7 +9,7 @@ import Foundation
 
 public enum ConnectAppsMethods {}
 
-extension ConnectAppsMethods {
+public extension ConnectAppsMethods {
     /// Retrieves a specific Connect App belonging to an account. Supply the account and Connect App identifiers to read
     /// its configuration and requested permissions.
     ///
@@ -21,7 +21,7 @@ extension ConnectAppsMethods {
     ///     ConnectApp resource to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the ConnectApp
     ///     resource to fetch.
-    public static func fetchConnectApps(
+    static func fetchConnectApps(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -40,7 +40,7 @@ extension ConnectAppsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/ConnectApps/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

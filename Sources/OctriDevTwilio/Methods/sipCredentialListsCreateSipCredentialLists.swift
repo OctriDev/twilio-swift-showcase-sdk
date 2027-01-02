@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipCredentialListsMethods {
+public extension SipCredentialListsMethods {
     /// Creates a SIP credential list for the specified account. Provide a `FriendlyName` to describe the list; the
     /// schema requires this field and the documented description limits it to 64 characters. The response includes the
     /// created list's identifier and resource metadata.
@@ -19,7 +19,7 @@ extension SipCredentialListsMethods {
     ///     resource.
     ///   - friendlyName: A human readable descriptive text that describes the
     ///     CredentialList, up to 64 characters long.
-    public static func createSipCredentialLists(
+    static func createSipCredentialLists(
         config: ClientConfig,
         accountSid: String,
         friendlyName: String,
@@ -49,6 +49,6 @@ struct CreateSipCredentialListsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encode(friendlyName, forKey: SdkCodingKey("FriendlyName"))
     }
 }

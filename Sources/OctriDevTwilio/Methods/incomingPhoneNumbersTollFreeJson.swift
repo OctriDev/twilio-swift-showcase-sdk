@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IncomingPhoneNumbersMethods {
-    public struct ListIncomingPhoneNumbersTollFreeOptions: Codable, Sendable {
+public extension IncomingPhoneNumbersMethods {
+    struct ListIncomingPhoneNumbersTollFreeOptions: Codable, Sendable {
         public var accountSid: String
         public var beta: Bool?
         public var friendlyName: String?
@@ -58,7 +58,7 @@ extension IncomingPhoneNumbersMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listIncomingPhoneNumbersTollFree(
+    static func listIncomingPhoneNumbersTollFree(
         config: ClientConfig,
         options: ListIncomingPhoneNumbersTollFreeOptions,
         requestOptions: RequestOptions? = nil
@@ -79,7 +79,7 @@ extension IncomingPhoneNumbersMethods {
             [
                 "/2010-04-01/Accounts/",
                 sdkPathParameter("AccountSid", options.accountSid),
-                "/IncomingPhoneNumbers/TollFree.json"
+                "/IncomingPhoneNumbers/TollFree.json",
             ].joined(),
             config: config,
             query: [
@@ -90,7 +90,8 @@ extension IncomingPhoneNumbersMethods {
                 SdkQueryParameter("PageSize", value: options.pageSize),
                 SdkQueryParameter("Page", value: options.page),
                 SdkQueryParameter("PageToken", value: options.pageToken),
-            ], decoder: .json, operationId: "listIncomingPhoneNumbersTollFree", options: requestOptions)
+            ], decoder: .json, operationId: "listIncomingPhoneNumbersTollFree", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -113,7 +114,7 @@ extension IncomingPhoneNumbersMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listIncomingPhoneNumbersTollFreePaginated(
+    static func listIncomingPhoneNumbersTollFreePaginated(
         config: ClientConfig,
         options: ListIncomingPhoneNumbersTollFreeOptions,
         requestOptions: RequestOptions? = nil
@@ -123,18 +124,18 @@ extension IncomingPhoneNumbersMethods {
         ) { $0.items }
     }
 
-    public struct ListIncomingPhoneNumbersTollFreePage: Sendable {
+    struct ListIncomingPhoneNumbersTollFreePage: Sendable {
         public let data: ListIncomingPhoneNumbersTollFreeResponse
         public let items: [ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree]
         public let hasMore: Bool
     }
 
-    public static func listIncomingPhoneNumbersTollFreePages(
+    static func listIncomingPhoneNumbersTollFreePages(
         config: ClientConfig,
         options: ListIncomingPhoneNumbersTollFreeOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListIncomingPhoneNumbersTollFreePage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListIncomingPhoneNumbersTollFreeResponse> = try await withRawResponse {
                 try await listIncomingPhoneNumbersTollFree(
                     config: config,
@@ -149,8 +150,12 @@ extension IncomingPhoneNumbersMethods {
                 pageContinuation.yield(
                     ListIncomingPhoneNumbersTollFreePage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

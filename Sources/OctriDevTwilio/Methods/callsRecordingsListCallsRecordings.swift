@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CallsRecordingsMethods {
-    public struct ListCallsRecordingsOptions: Codable, Sendable {
+public extension CallsRecordingsMethods {
+    struct ListCallsRecordingsOptions: Codable, Sendable {
         public var accountSid: String
         public var callSid: String
         public var dateCreated: String?
@@ -69,7 +69,7 @@ extension CallsRecordingsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listCallsRecordings(
+    static func listCallsRecordings(
         config: ClientConfig,
         options: ListCallsRecordingsOptions,
         requestOptions: RequestOptions? = nil
@@ -107,7 +107,7 @@ extension CallsRecordingsMethods {
                 sdkPathParameter("AccountSid", options.accountSid),
                 "/Calls/",
                 sdkPathParameter("CallSid", options.callSid),
-                "/Recordings.json"
+                "/Recordings.json",
             ].joined(),
             config: config,
             query: [
@@ -117,7 +117,8 @@ extension CallsRecordingsMethods {
                 SdkQueryParameter("PageSize", value: options.pageSize),
                 SdkQueryParameter("Page", value: options.page),
                 SdkQueryParameter("PageToken", value: options.pageToken),
-            ], decoder: .json, operationId: "listCallsRecordings", options: requestOptions)
+            ], decoder: .json, operationId: "listCallsRecordings", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -151,7 +152,7 @@ extension CallsRecordingsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listCallsRecordingsPaginated(
+    static func listCallsRecordingsPaginated(
         config: ClientConfig,
         options: ListCallsRecordingsOptions,
         requestOptions: RequestOptions? = nil
@@ -161,18 +162,18 @@ extension CallsRecordingsMethods {
         ) { $0.items }
     }
 
-    public struct ListCallsRecordingsPage: Sendable {
+    struct ListCallsRecordingsPage: Sendable {
         public let data: ListCallsRecordingsResponse
         public let items: [ApiV2010AccountCallCallRecording]
         public let hasMore: Bool
     }
 
-    public static func listCallsRecordingsPages(
+    static func listCallsRecordingsPages(
         config: ClientConfig,
         options: ListCallsRecordingsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListCallsRecordingsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListCallsRecordingsResponse> = try await withRawResponse {
                 try await listCallsRecordings(config: config, options: options, requestOptions: requestOptions)
             }
@@ -181,8 +182,12 @@ extension CallsRecordingsMethods {
                 let pageItems = (pageResponse.recordings ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListCallsRecordingsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

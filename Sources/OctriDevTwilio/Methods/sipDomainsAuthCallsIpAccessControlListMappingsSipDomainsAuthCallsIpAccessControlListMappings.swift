@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
+public extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
     /// Delete an IP Access Control List mapping from the requested domain
     ///
     /// - Parameters:
@@ -18,7 +18,7 @@ extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
     ///     delete.
     ///   - sid: The Twilio-provided string that uniquely identifies the
     ///     IpAccessControlListMapping resource to delete.
-    public static func deleteSipDomainsAuthCallsIpAccessControlListMappings(
+    static func deleteSipDomainsAuthCallsIpAccessControlListMappings(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -43,7 +43,7 @@ extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
                 sdkPathParameter("DomainSid", domainSid),
                 "/Auth/Calls/IpAccessControlListMappings/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

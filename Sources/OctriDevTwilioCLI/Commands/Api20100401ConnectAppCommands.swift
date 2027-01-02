@@ -17,7 +17,7 @@ enum Api20100401ConnectAppCommands: CommandGroup {
                 "--description",
                 "--friendly-name",
                 "--homepage-url",
-                "--permissions"
+                "--permissions",
             ],
             run: runUpdateConnectApps
         ),

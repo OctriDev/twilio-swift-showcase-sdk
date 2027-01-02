@@ -9,7 +9,7 @@ import Foundation
 
 public enum NotificationsMethods {}
 
-extension NotificationsMethods {
+public extension NotificationsMethods {
     /// Retrieves a notification belonging to an account. Supply the account SID and notification SID to identify the
     /// resource. The response includes notification details such as the message, error information, and originating
     /// request data.
@@ -22,7 +22,7 @@ extension NotificationsMethods {
     ///     Notification resource to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the Notification
     ///     resource to fetch.
-    public static func fetchNotifications(
+    static func fetchNotifications(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -41,7 +41,7 @@ extension NotificationsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Notifications/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

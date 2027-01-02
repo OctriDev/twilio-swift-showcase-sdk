@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IncomingPhoneNumbersAssignedAddOnsExtensionsMethods {
+public extension IncomingPhoneNumbersAssignedAddOnsExtensionsMethods {
     /// Lists Extensions for an assigned Add-on on an incoming phone number. Use the account, phone number, and assigned
     /// Add-on SIDs to scope the list, and the paging parameters to select a page of results.
     ///
@@ -24,7 +24,7 @@ extension IncomingPhoneNumbersAssignedAddOnsExtensionsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listIncomingPhoneNumbersAssignedAddOnsExtensions(
+    static func listIncomingPhoneNumbersAssignedAddOnsExtensions(
         config: ClientConfig,
         accountSid: String,
         resourceSid: String,
@@ -43,32 +43,34 @@ extension IncomingPhoneNumbersAssignedAddOnsExtensionsMethods {
         try validateLength("AssignedAddOnSid", assignedAddOnSid, min: 34, max: 34)
         try sdkValidatePattern("AssignedAddOnSid", assignedAddOnSid, #"^XE[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
         let responseEnvelope: SdkResponse<ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse> =
             try await sdkRequest(
-            "GET",
-            [
-                "/2010-04-01/Accounts/",
-                sdkPathParameter("AccountSid", accountSid),
-                "/IncomingPhoneNumbers/",
-                sdkPathParameter("ResourceSid", resourceSid),
-                "/AssignedAddOns/",
-                sdkPathParameter("AssignedAddOnSid", assignedAddOnSid),
-                "/Extensions.json"
-            ].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("PageSize", value: pageSize),
-                SdkQueryParameter("Page", value: page),
-                SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listIncomingPhoneNumbersAssignedAddOnsExtensions", options: requestOptions)
+                "GET",
+                [
+                    "/2010-04-01/Accounts/",
+                    sdkPathParameter("AccountSid", accountSid),
+                    "/IncomingPhoneNumbers/",
+                    sdkPathParameter("ResourceSid", resourceSid),
+                    "/AssignedAddOns/",
+                    sdkPathParameter("AssignedAddOnSid", assignedAddOnSid),
+                    "/Extensions.json",
+                ].joined(),
+                config: config,
+                query: [
+                    SdkQueryParameter("PageSize", value: pageSize),
+                    SdkQueryParameter("Page", value: page),
+                    SdkQueryParameter("PageToken", value: pageToken),
+                ], decoder: .json, operationId: "listIncomingPhoneNumbersAssignedAddOnsExtensions",
+                options: requestOptions
+            )
         return responseEnvelope.data
     }
 
@@ -88,7 +90,7 @@ extension IncomingPhoneNumbersAssignedAddOnsExtensionsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listIncomingPhoneNumbersAssignedAddOnsExtensionsPaginated(
+    static func listIncomingPhoneNumbersAssignedAddOnsExtensionsPaginated(
         config: ClientConfig,
         accountSid: String,
         resourceSid: String,
@@ -97,7 +99,11 @@ extension IncomingPhoneNumbersAssignedAddOnsExtensionsMethods {
         page: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
-    ) -> AsyncThrowingStream<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension, Swift.Error> {
+    )
+        -> AsyncThrowingStream<
+            ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension,
+            Swift.Error
+        > {
         sdkItems(
             listIncomingPhoneNumbersAssignedAddOnsExtensionsPages(
                 config: config,
@@ -112,7 +118,7 @@ extension IncomingPhoneNumbersAssignedAddOnsExtensionsMethods {
         ) { $0.items }
     }
 
-    public struct ListIncomingPhoneNumbersAssignedAddOnsExtensionsPage: Sendable {
+    struct ListIncomingPhoneNumbersAssignedAddOnsExtensionsPage: Sendable {
         public let data: ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse
         public let items:
             [
@@ -121,7 +127,7 @@ extension IncomingPhoneNumbersAssignedAddOnsExtensionsMethods {
         public let hasMore: Bool
     }
 
-    public static func listIncomingPhoneNumbersAssignedAddOnsExtensionsPages(
+    static func listIncomingPhoneNumbersAssignedAddOnsExtensionsPages(
         config: ClientConfig,
         accountSid: String,
         resourceSid: String,
@@ -131,20 +137,20 @@ extension IncomingPhoneNumbersAssignedAddOnsExtensionsMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListIncomingPhoneNumbersAssignedAddOnsExtensionsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListIncomingPhoneNumbersAssignedAddOnsExtensionsResponse> =
                 try await withRawResponse {
-                try await listIncomingPhoneNumbersAssignedAddOnsExtensions(
-                    config: config,
-                    accountSid: accountSid,
-                    resourceSid: resourceSid,
-                    assignedAddOnSid: assignedAddOnSid,
-                    pageSize: pageSize,
-                    page: page,
-                    pageToken: pageToken,
-                    requestOptions: requestOptions
-                )
-            }
+                    try await listIncomingPhoneNumbersAssignedAddOnsExtensions(
+                        config: config,
+                        accountSid: accountSid,
+                        resourceSid: resourceSid,
+                        assignedAddOnSid: assignedAddOnSid,
+                        pageSize: pageSize,
+                        page: page,
+                        pageToken: pageToken,
+                        requestOptions: requestOptions
+                    )
+                }
             while true {
                 let pageResponse = answer.data
                 let pageItems = (pageResponse.extensions ?? [])
@@ -156,8 +162,12 @@ extension IncomingPhoneNumbersAssignedAddOnsExtensionsMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

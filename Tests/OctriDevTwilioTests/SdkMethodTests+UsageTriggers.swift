@@ -10,35 +10,35 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createUsageTriggers")
         let actual = try await client.usageTriggers.create(
-                    options: UsageTriggersMethods.CreateUsageTriggersOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        callbackUrl: "https://example.com",
-                        triggerValue: "trigger_value",
-                        usageCategory: "calleridlookups",
-                        callbackMethod: example.argument("callbackMethod"),
-                        friendlyName: "friendly_name",
-                        recurring: example.argument("recurring"),
-                        triggerBy: example.argument("triggerBy")
-                    )
-                )
+            options: UsageTriggersMethods.CreateUsageTriggersOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                callbackUrl: "https://example.com",
+                triggerValue: "trigger_value",
+                usageCategory: "calleridlookups",
+                callbackMethod: example.argument("callbackMethod"),
+                friendlyName: "friendly_name",
+                recurring: example.argument("recurring"),
+                triggerBy: example.argument("triggerBy")
+            )
+        )
         try example.expect(actual)
     }
 
     func testDeleteUsageTriggers() async throws {
         let client = try mockClient()
         _ = try await client.usageTriggers.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "UTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "UTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 
     func testFetchUsageTriggers() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchUsageTriggers")
         let actual = try await client.usageTriggers.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "UTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "UTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -46,14 +46,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listUsageTriggers")
         let actual = try await client.usageTriggers.list(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    recurring: example.argument("recurring"),
-                    triggerBy: example.argument("triggerBy"),
-                    usageCategory: "calleridlookups",
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            recurring: example.argument("recurring"),
+            triggerBy: example.argument("triggerBy"),
+            usageCategory: "calleridlookups",
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 
@@ -61,12 +61,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateUsageTriggers")
         let actual = try await client.usageTriggers.update(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "UTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    callbackMethod: example.argument("callbackMethod"),
-                    callbackUrl: "https://example.com",
-                    friendlyName: "friendly_name"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "UTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            callbackMethod: example.argument("callbackMethod"),
+            callbackUrl: "https://example.com",
+            friendlyName: "friendly_name"
+        )
         try example.expect(actual)
     }
 }

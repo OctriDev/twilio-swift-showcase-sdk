@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConferencesMethods {
+public extension ConferencesMethods {
     /// Updates a conference's status or announcement configuration. Set `Status` to `completed` to end the conference,
     /// or provide an announcement URL and its HTTP method. The response contains the updated conference resource.
     ///
@@ -22,7 +22,7 @@ extension ConferencesMethods {
     ///     that contains `<Play>`, `<Say>`, `<Pause>`, or `<Redirect>` verbs.
     ///   - announceMethod: The HTTP method used to call `announce_url`. Can be: `GET`
     ///     or `POST` and the default is `POST`
-    public static func updateConferences(
+    static func updateConferences(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -34,7 +34,7 @@ extension ConferencesMethods {
         try validateLength("AccountSid", accountSid, min: 34, max: 34)
         try sdkValidatePattern("AccountSid", accountSid, #"^AC[0-9a-fA-F]{32}$"#)
 
-        if let announceUrl = announceUrl {
+        if let announceUrl {
             try sdkValidateUri("AnnounceUrl", announceUrl)
         }
 
@@ -51,7 +51,7 @@ extension ConferencesMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Conferences/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -81,8 +81,8 @@ struct UpdateConferencesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("Status"))
-        try keyedContainer.encodeIfPresent(self.announceUrl, forKey: SdkCodingKey("AnnounceUrl"))
-        try keyedContainer.encodeIfPresent(self.announceMethod, forKey: SdkCodingKey("AnnounceMethod"))
+        try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("Status"))
+        try keyedContainer.encodeIfPresent(announceUrl, forKey: SdkCodingKey("AnnounceUrl"))
+        try keyedContainer.encodeIfPresent(announceMethod, forKey: SdkCodingKey("AnnounceMethod"))
     }
 }

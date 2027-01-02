@@ -15,7 +15,7 @@ enum Api20100401DailyCommands: CommandGroup {
                 "--include-subaccounts",
                 "--page-size",
                 "--page",
-                "--page-token"
+                "--page-token",
             ],
             run: runListUsageRecordsDaily
         ),

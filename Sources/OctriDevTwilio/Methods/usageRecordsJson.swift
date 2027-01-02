@@ -9,8 +9,8 @@ import Foundation
 
 public enum UsageRecordsMethods {}
 
-extension UsageRecordsMethods {
-    public struct ListUsageRecordsOptions: Codable, Sendable {
+public extension UsageRecordsMethods {
+    struct ListUsageRecordsOptions: Codable, Sendable {
         public var accountSid: String
         public var category: String?
         public var startDate: String?
@@ -70,7 +70,7 @@ extension UsageRecordsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listUsageRecords(
+    static func listUsageRecords(
         config: ClientConfig,
         options: ListUsageRecordsOptions,
         requestOptions: RequestOptions? = nil
@@ -99,7 +99,7 @@ extension UsageRecordsMethods {
             [
                 "/2010-04-01/Accounts/",
                 sdkPathParameter("AccountSid", options.accountSid),
-                "/Usage/Records.json"
+                "/Usage/Records.json",
             ].joined(),
             config: config,
             query: [
@@ -110,7 +110,8 @@ extension UsageRecordsMethods {
                 SdkQueryParameter("PageSize", value: options.pageSize),
                 SdkQueryParameter("Page", value: options.page),
                 SdkQueryParameter("PageToken", value: options.pageToken),
-            ], decoder: .json, operationId: "listUsageRecords", options: requestOptions)
+            ], decoder: .json, operationId: "listUsageRecords", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -143,7 +144,7 @@ extension UsageRecordsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listUsageRecordsPaginated(
+    static func listUsageRecordsPaginated(
         config: ClientConfig,
         options: ListUsageRecordsOptions,
         requestOptions: RequestOptions? = nil
@@ -151,18 +152,18 @@ extension UsageRecordsMethods {
         sdkItems(listUsageRecordsPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ListUsageRecordsPage: Sendable {
+    struct ListUsageRecordsPage: Sendable {
         public let data: ListUsageRecordsResponse
         public let items: [ApiV2010AccountUsageUsageRecord]
         public let hasMore: Bool
     }
 
-    public static func listUsageRecordsPages(
+    static func listUsageRecordsPages(
         config: ClientConfig,
         options: ListUsageRecordsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListUsageRecordsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListUsageRecordsResponse> = try await withRawResponse {
                 try await listUsageRecords(config: config, options: options, requestOptions: requestOptions)
             }
@@ -171,8 +172,12 @@ extension UsageRecordsMethods {
                 let pageItems = (pageResponse.usageRecords ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListUsageRecordsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

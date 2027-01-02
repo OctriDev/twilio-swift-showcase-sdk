@@ -21,7 +21,7 @@ public final class ConferencesRecordingsNamespace: Sendable {
         options: ConferencesRecordingsMethods.ListConferencesRecordingsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListConferencesRecordingsResponse {
-        return try await ConferencesRecordingsMethods.listConferencesRecordings(
+        try await ConferencesRecordingsMethods.listConferencesRecordings(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -36,7 +36,7 @@ public final class ConferencesRecordingsNamespace: Sendable {
         options: ConferencesRecordingsMethods.ListConferencesRecordingsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountConferenceConferenceRecording, Swift.Error> {
-        return ConferencesRecordingsMethods.listConferencesRecordingsPaginated(
+        ConferencesRecordingsMethods.listConferencesRecordingsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -56,7 +56,7 @@ public final class ConferencesRecordingsNamespace: Sendable {
         pauseBehavior: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountConferenceConferenceRecording {
-        return try await ConferencesRecordingsMethods.updateConferencesRecordings(
+        try await ConferencesRecordingsMethods.updateConferencesRecordings(
             config: config,
             accountSid: accountSid,
             conferenceSid: conferenceSid,
@@ -77,7 +77,7 @@ public final class ConferencesRecordingsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountConferenceConferenceRecording {
-        return try await ConferencesRecordingsMethods.fetchConferencesRecordings(
+        try await ConferencesRecordingsMethods.fetchConferencesRecordings(
             config: config,
             accountSid: accountSid,
             conferenceSid: conferenceSid,
@@ -97,7 +97,7 @@ public final class ConferencesRecordingsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ConferencesRecordingsMethods.deleteConferencesRecordings(
+        try await ConferencesRecordingsMethods.deleteConferencesRecordings(
             config: config,
             accountSid: accountSid,
             conferenceSid: conferenceSid,

@@ -9,18 +9,18 @@ extension SdkMethodTests {
     func testDeleteConnectApps() async throws {
         let client = try mockClient()
         _ = try await client.connectApps.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "CNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "CNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 
     func testFetchConnectApps() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchConnectApps")
         let actual = try await client.connectApps.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "CNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "CNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -28,11 +28,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listConnectApps")
         let actual = try await client.connectApps.list(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 
@@ -40,19 +40,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateConnectApps")
         let actual = try await client.connectApps.update(
-                    options: ConnectAppsMethods.UpdateConnectAppsOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        sid: "CNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        authorizeRedirectUrl: "https://example.com",
-                        companyName: "company_name",
-                        deauthorizeCallbackMethod: example.argument("deauthorizeCallbackMethod"),
-                        deauthorizeCallbackUrl: "https://example.com",
-                        description: "description",
-                        friendlyName: "friendly_name",
-                        homepageUrl: "https://example.com",
-                        permissions: example.argument("permissions")
-                    )
-                )
+            options: ConnectAppsMethods.UpdateConnectAppsOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                sid: "CNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                authorizeRedirectUrl: "https://example.com",
+                companyName: "company_name",
+                deauthorizeCallbackMethod: example.argument("deauthorizeCallbackMethod"),
+                deauthorizeCallbackUrl: "https://example.com",
+                description: "description",
+                friendlyName: "friendly_name",
+                homepageUrl: "https://example.com",
+                permissions: example.argument("permissions")
+            )
+        )
         try example.expect(actual)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
+public extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
     /// Lists IP Access Control List mappings associated with a SIP domain. Use `PageSize`, `Page`, and `PageToken` to
     /// control pagination through the results.
     ///
@@ -22,7 +22,7 @@ extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listSipDomainsAuthCallsIpAccessControlListMappings(
+    static func listSipDomainsAuthCallsIpAccessControlListMappings(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -37,33 +37,34 @@ extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
         try validateLength("DomainSid", domainSid, min: 34, max: 34)
         try sdkValidatePattern("DomainSid", domainSid, #"^SD[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
         let responseEnvelope: SdkResponse<ListSipDomainsAuthCallsIpAccessControlListMappingsResponse> =
             try await sdkRequest(
-            "GET",
-            [
-                "/2010-04-01/Accounts/",
-                sdkPathParameter("AccountSid", accountSid),
-                "/SIP/Domains/",
-                sdkPathParameter("DomainSid", domainSid),
-                "/Auth/Calls/IpAccessControlListMappings.json"
-            ].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("PageSize", value: pageSize),
-                SdkQueryParameter("Page", value: page),
-                SdkQueryParameter("PageToken", value: pageToken),
-            ],
-            decoder: .json,
-            operationId: "listSipDomainsAuthCallsIpAccessControlListMappings",
-            options: requestOptions)
+                "GET",
+                [
+                    "/2010-04-01/Accounts/",
+                    sdkPathParameter("AccountSid", accountSid),
+                    "/SIP/Domains/",
+                    sdkPathParameter("DomainSid", domainSid),
+                    "/Auth/Calls/IpAccessControlListMappings.json",
+                ].joined(),
+                config: config,
+                query: [
+                    SdkQueryParameter("PageSize", value: pageSize),
+                    SdkQueryParameter("Page", value: page),
+                    SdkQueryParameter("PageToken", value: pageToken),
+                ],
+                decoder: .json,
+                operationId: "listSipDomainsAuthCallsIpAccessControlListMappings",
+                options: requestOptions
+            )
         return responseEnvelope.data
     }
 
@@ -81,7 +82,7 @@ extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listSipDomainsAuthCallsIpAccessControlListMappingsPaginated(
+    static func listSipDomainsAuthCallsIpAccessControlListMappingsPaginated(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -89,7 +90,11 @@ extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
         page: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
-    ) -> AsyncThrowingStream<ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping, Swift.Error> {
+    )
+        -> AsyncThrowingStream<
+            ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping,
+            Swift.Error
+        > {
         sdkItems(
             listSipDomainsAuthCallsIpAccessControlListMappingsPages(
                 config: config,
@@ -103,13 +108,13 @@ extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
         ) { $0.items }
     }
 
-    public struct ListSipDomainsAuthCallsIpAccessControlListMappingsPage: Sendable {
+    struct ListSipDomainsAuthCallsIpAccessControlListMappingsPage: Sendable {
         public let data: ListSipDomainsAuthCallsIpAccessControlListMappingsResponse
         public let items: [ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping]
         public let hasMore: Bool
     }
 
-    public static func listSipDomainsAuthCallsIpAccessControlListMappingsPages(
+    static func listSipDomainsAuthCallsIpAccessControlListMappingsPages(
         config: ClientConfig,
         accountSid: String,
         domainSid: String,
@@ -118,19 +123,19 @@ extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListSipDomainsAuthCallsIpAccessControlListMappingsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListSipDomainsAuthCallsIpAccessControlListMappingsResponse> =
                 try await withRawResponse {
-                try await listSipDomainsAuthCallsIpAccessControlListMappings(
-                    config: config,
-                    accountSid: accountSid,
-                    domainSid: domainSid,
-                    pageSize: pageSize,
-                    page: page,
-                    pageToken: pageToken,
-                    requestOptions: requestOptions
-                )
-            }
+                    try await listSipDomainsAuthCallsIpAccessControlListMappings(
+                        config: config,
+                        accountSid: accountSid,
+                        domainSid: domainSid,
+                        pageSize: pageSize,
+                        page: page,
+                        pageToken: pageToken,
+                        requestOptions: requestOptions
+                    )
+                }
             while true {
                 let pageResponse = answer.data
                 let pageItems = (pageResponse.contents ?? [])
@@ -142,8 +147,12 @@ extension SipDomainsAuthCallsIpAccessControlListMappingsMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

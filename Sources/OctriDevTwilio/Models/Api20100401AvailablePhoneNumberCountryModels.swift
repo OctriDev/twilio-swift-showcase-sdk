@@ -43,15 +43,15 @@ public struct ApiV2010AccountAvailablePhoneNumberCountry: Codable, Sendable, Sdk
     }
 }
 
-extension ApiV2010AccountAvailablePhoneNumberCountry {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountAvailablePhoneNumberCountry {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.countryCode = try container.sdkDecodeIfPresent(.countryCode)
-        self.country = try container.sdkDecodeIfPresent(.country)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.beta = try container.sdkDecodeIfPresent(.beta)
-        self.subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
-        if let value = self.uri {
+        countryCode = try container.sdkDecodeIfPresent(.countryCode)
+        country = try container.sdkDecodeIfPresent(.country)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        beta = try container.sdkDecodeIfPresent(.beta)
+        subresourceUris = try container.sdkDecodeIfPresent(.subresourceUris)
+        if let value = uri {
             try sdkValidateUri("uri", value)
         }
     }

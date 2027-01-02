@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension QueuesMethods {
+public extension QueuesMethods {
     /// Lists queues belonging to an account. Use `PageSize` to control the number of queues per page and `Page` or
     /// `PageToken` to navigate the results.
     ///
@@ -21,7 +21,7 @@ extension QueuesMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listQueues(
+    static func listQueues(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -32,11 +32,11 @@ extension QueuesMethods {
         try validateLength("AccountSid", accountSid, min: 34, max: 34)
         try sdkValidatePattern("AccountSid", accountSid, #"^AC[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -48,7 +48,8 @@ extension QueuesMethods {
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listQueues", options: requestOptions)
+            ], decoder: .json, operationId: "listQueues", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -65,7 +66,7 @@ extension QueuesMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listQueuesPaginated(
+    static func listQueuesPaginated(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -85,13 +86,13 @@ extension QueuesMethods {
         ) { $0.items }
     }
 
-    public struct ListQueuesPage: Sendable {
+    struct ListQueuesPage: Sendable {
         public let data: ListQueuesResponse
         public let items: [ApiV2010AccountQueue]
         public let hasMore: Bool
     }
 
-    public static func listQueuesPages(
+    static func listQueuesPages(
         config: ClientConfig,
         accountSid: String,
         pageSize: Int? = nil,
@@ -99,7 +100,7 @@ extension QueuesMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListQueuesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListQueuesResponse> = try await withRawResponse {
                 try await listQueues(
                     config: config,
@@ -115,8 +116,12 @@ extension QueuesMethods {
                 let pageItems = (pageResponse.queues ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListQueuesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

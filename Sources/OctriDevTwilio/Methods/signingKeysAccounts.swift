@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SigningKeysMethods {
+public extension SigningKeysMethods {
     /// Create a new Signing Key for the account making the request.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension SigningKeysMethods {
     ///     responsible for the new Key resource.
     ///   - friendlyName: A descriptive string that you create to describe the
     ///     resource. It can be up to 64 characters long.
-    public static func createSigningKeys(
+    static func createSigningKeys(
         config: ClientConfig,
         accountSid: String,
         friendlyName: String? = nil,
@@ -46,6 +46,6 @@ struct CreateSigningKeysRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
     }
 }

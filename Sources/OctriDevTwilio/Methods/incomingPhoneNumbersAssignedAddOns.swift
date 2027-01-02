@@ -9,7 +9,7 @@ import Foundation
 
 public enum IncomingPhoneNumbersAssignedAddOnsMethods {}
 
-extension IncomingPhoneNumbersAssignedAddOnsMethods {
+public extension IncomingPhoneNumbersAssignedAddOnsMethods {
     /// Retrieves an add-on installation assigned to an incoming phone number. Use the account SID, phone number SID,
     /// and add-on installation SID to identify the resource.
     ///
@@ -22,7 +22,7 @@ extension IncomingPhoneNumbersAssignedAddOnsMethods {
     ///   - resourceSid: The SID of the Phone Number to which the Add-on is assigned.
     ///   - sid: The Twilio-provided string that uniquely identifies the resource to
     ///     fetch.
-    public static func fetchIncomingPhoneNumbersAssignedAddOns(
+    static func fetchIncomingPhoneNumbersAssignedAddOns(
         config: ClientConfig,
         accountSid: String,
         resourceSid: String,
@@ -40,21 +40,21 @@ extension IncomingPhoneNumbersAssignedAddOnsMethods {
 
         let responseEnvelope: SdkResponse<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn> =
             try await sdkRequest(
-            "GET",
-            [
-                "/2010-04-01/Accounts/",
-                sdkPathParameter("AccountSid", accountSid),
-                "/IncomingPhoneNumbers/",
-                sdkPathParameter("ResourceSid", resourceSid),
-                "/AssignedAddOns/",
-                sdkPathParameter("Sid", sid),
-                ".json"
-            ].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "fetchIncomingPhoneNumbersAssignedAddOns",
-            options: requestOptions
-        )
+                "GET",
+                [
+                    "/2010-04-01/Accounts/",
+                    sdkPathParameter("AccountSid", accountSid),
+                    "/IncomingPhoneNumbers/",
+                    sdkPathParameter("ResourceSid", resourceSid),
+                    "/AssignedAddOns/",
+                    sdkPathParameter("Sid", sid),
+                    ".json",
+                ].joined(),
+                config: config,
+                decoder: .json,
+                operationId: "fetchIncomingPhoneNumbersAssignedAddOns",
+                options: requestOptions
+            )
         return responseEnvelope.sdkResource()
     }
 }

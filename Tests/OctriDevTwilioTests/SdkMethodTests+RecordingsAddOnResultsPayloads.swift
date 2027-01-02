@@ -9,22 +9,22 @@ extension SdkMethodTests {
     func testDeleteRecordingsAddOnResultsPayloads() async throws {
         let client = try mockClient()
         _ = try await client.recordings.addOnResults.payloads.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    referenceSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    addOnResultSid: "XRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "XHaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            referenceSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            addOnResultSid: "XRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "XHaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 
     func testFetchRecordingsAddOnResultsPayloads() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchRecordingsAddOnResultsPayloads")
         let actual = try await client.recordings.addOnResults.payloads.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    referenceSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    addOnResultSid: "XRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "XHaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            referenceSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            addOnResultSid: "XRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "XHaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -32,13 +32,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listRecordingsAddOnResultsPayloads")
         let actual = try await client.recordings.addOnResults.payloads.list(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    referenceSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    addOnResultSid: "XRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            referenceSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            addOnResultSid: "XRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 }

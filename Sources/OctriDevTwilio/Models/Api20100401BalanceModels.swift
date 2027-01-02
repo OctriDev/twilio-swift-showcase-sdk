@@ -30,13 +30,13 @@ public struct ApiV2010AccountBalance: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiV2010AccountBalance {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountBalance {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.balance = try container.sdkDecodeIfPresent(.balance)
-        self.currency = try container.sdkDecodeIfPresent(.currency)
-        if let value = self.accountSid {
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        balance = try container.sdkDecodeIfPresent(.balance)
+        currency = try container.sdkDecodeIfPresent(.currency)
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }

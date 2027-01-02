@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsageTriggersMethods {
+public extension UsageTriggersMethods {
     /// Deletes a specific usage trigger from an account. Use the account and trigger SIDs to identify the resource to
     /// remove. The deletion response has no content.
     ///
@@ -17,7 +17,7 @@ extension UsageTriggersMethods {
     ///     UsageTrigger resources to delete.
     ///   - sid: The Twilio-provided string that uniquely identifies the UsageTrigger
     ///     resource to delete.
-    public static func deleteUsageTriggers(
+    static func deleteUsageTriggers(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -36,7 +36,7 @@ extension UsageTriggersMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Usage/Triggers/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

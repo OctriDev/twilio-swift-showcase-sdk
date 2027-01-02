@@ -102,7 +102,7 @@ public func validateLength(_ field: String, _ value: String, min: Int? = nil, ma
 }
 
 /// Validates that a value is one of the allowed values.
-public func sdkValidateEnum<V>(_ field: String, _ value: V, _ allowed: [String]) throws {
+public func sdkValidateEnum(_ field: String, _ value: some Any, _ allowed: [String]) throws {
     let s = "\(value)"
     if !allowed.contains(s) {
         throw SdkValidationError(
@@ -137,7 +137,9 @@ public func sdkValidatePattern(_ field: String, _ value: String, _ pattern: Stri
 /// Validates URI format.
 public func sdkValidateUri(_ field: String, _ value: String) throws {
     // An empty text is how many APIs say that there is none.
-    if value.isEmpty { return }
+    if value.isEmpty {
+        return
+    }
     guard URL(string: value) != nil else {
         throw SdkValidationError(
             field: field,
@@ -150,7 +152,9 @@ public func sdkValidateUri(_ field: String, _ value: String) throws {
 /// Validates YYYY-MM-DD date format.
 public func sdkValidateDate(_ field: String, _ value: String) throws {
     // An empty text is how many APIs say that there is none.
-    if value.isEmpty { return }
+    if value.isEmpty {
+        return
+    }
     let fmt = DateFormatter(); fmt.dateFormat = "yyyy-MM-dd"
     guard fmt.date(from: value) != nil else {
         throw SdkValidationError(
@@ -162,12 +166,14 @@ public func sdkValidateDate(_ field: String, _ value: String) throws {
 }
 
 /// Date-typed SDK values have already been parsed successfully.
-public func sdkValidateDate(_ field: String, _ value: Date) throws {}
+public func sdkValidateDate(_: String, _: Date) throws {}
 
 /// Validates ISO 8601 date-time format, at either precision the SDK decodes.
 public func sdkValidateDateTime(_ field: String, _ value: String) throws {
     // An empty text is how many APIs say that there is none.
-    if value.isEmpty { return }
+    if value.isEmpty {
+        return
+    }
     let formatters = sdkTimestampFormatters()
     guard (formatters.precise.date(from: value) ?? formatters.plain.date(from: value)) != nil else {
         throw SdkValidationError(
@@ -179,4 +185,4 @@ public func sdkValidateDateTime(_ field: String, _ value: String) throws {
 }
 
 /// Date-typed SDK values have already been parsed successfully.
-public func sdkValidateDateTime(_ field: String, _ value: Date) throws {}
+public func sdkValidateDateTime(_: String, _: Date) throws {}

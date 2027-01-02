@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MessagesMediaMethods {
-    public struct ListMessagesMediaOptions: Codable, Sendable {
+public extension MessagesMediaMethods {
+    struct ListMessagesMediaOptions: Codable, Sendable {
         public var accountSid: String
         public var messageSid: String
         public var dateCreated: Date?
@@ -72,7 +72,7 @@ extension MessagesMediaMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listMessagesMedia(
+    static func listMessagesMedia(
         config: ClientConfig,
         options: ListMessagesMediaOptions,
         requestOptions: RequestOptions? = nil
@@ -110,7 +110,7 @@ extension MessagesMediaMethods {
                 sdkPathParameter("AccountSid", options.accountSid),
                 "/Messages/",
                 sdkPathParameter("MessageSid", options.messageSid),
-                "/Media.json"
+                "/Media.json",
             ].joined(),
             config: config,
             query: [
@@ -120,7 +120,8 @@ extension MessagesMediaMethods {
                 SdkQueryParameter("PageSize", value: options.pageSize),
                 SdkQueryParameter("Page", value: options.page),
                 SdkQueryParameter("PageToken", value: options.pageToken),
-            ], decoder: .json, operationId: "listMessagesMedia", options: requestOptions)
+            ], decoder: .json, operationId: "listMessagesMedia", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -157,7 +158,7 @@ extension MessagesMediaMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listMessagesMediaPaginated(
+    static func listMessagesMediaPaginated(
         config: ClientConfig,
         options: ListMessagesMediaOptions,
         requestOptions: RequestOptions? = nil
@@ -165,18 +166,18 @@ extension MessagesMediaMethods {
         sdkItems(listMessagesMediaPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ListMessagesMediaPage: Sendable {
+    struct ListMessagesMediaPage: Sendable {
         public let data: ListMessagesMediaResponse
         public let items: [ApiV2010AccountMessageMedia]
         public let hasMore: Bool
     }
 
-    public static func listMessagesMediaPages(
+    static func listMessagesMediaPages(
         config: ClientConfig,
         options: ListMessagesMediaOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListMessagesMediaPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListMessagesMediaResponse> = try await withRawResponse {
                 try await listMessagesMedia(config: config, options: options, requestOptions: requestOptions)
             }
@@ -185,8 +186,12 @@ extension MessagesMediaMethods {
                 let pageItems = (pageResponse.mediaList ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListMessagesMediaPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

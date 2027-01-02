@@ -22,7 +22,7 @@ public final class CallsRecordingsNamespace: Sendable {
         options: CallsRecordingsMethods.CreateCallsRecordingsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountCallCallRecording {
-        return try await CallsRecordingsMethods.createCallsRecordings(
+        try await CallsRecordingsMethods.createCallsRecordings(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -37,7 +37,7 @@ public final class CallsRecordingsNamespace: Sendable {
         options: CallsRecordingsMethods.ListCallsRecordingsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListCallsRecordingsResponse {
-        return try await CallsRecordingsMethods.listCallsRecordings(
+        try await CallsRecordingsMethods.listCallsRecordings(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -52,7 +52,7 @@ public final class CallsRecordingsNamespace: Sendable {
         options: CallsRecordingsMethods.ListCallsRecordingsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountCallCallRecording, Swift.Error> {
-        return CallsRecordingsMethods.listCallsRecordingsPaginated(
+        CallsRecordingsMethods.listCallsRecordingsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -73,7 +73,7 @@ public final class CallsRecordingsNamespace: Sendable {
         pauseBehavior: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountCallCallRecording {
-        return try await CallsRecordingsMethods.updateCallsRecordings(
+        try await CallsRecordingsMethods.updateCallsRecordings(
             config: config,
             accountSid: accountSid,
             callSid: callSid,
@@ -94,7 +94,7 @@ public final class CallsRecordingsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountCallCallRecording {
-        return try await CallsRecordingsMethods.fetchCallsRecordings(
+        try await CallsRecordingsMethods.fetchCallsRecordings(
             config: config,
             accountSid: accountSid,
             callSid: callSid,
@@ -114,7 +114,7 @@ public final class CallsRecordingsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CallsRecordingsMethods.deleteCallsRecordings(
+        try await CallsRecordingsMethods.deleteCallsRecordings(
             config: config,
             accountSid: accountSid,
             callSid: callSid,

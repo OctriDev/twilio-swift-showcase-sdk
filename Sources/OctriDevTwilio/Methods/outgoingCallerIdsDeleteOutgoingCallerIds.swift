@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OutgoingCallerIdsMethods {
+public extension OutgoingCallerIdsMethods {
     /// Deletes an outgoing caller ID resource from an account. Use `AccountSid` and `Sid` to identify the account and
     /// the caller ID to remove. The caller ID SID must use the `PN` format.
     ///
@@ -19,7 +19,7 @@ extension OutgoingCallerIdsMethods {
     ///     OutgoingCallerId resources to delete.
     ///   - sid: The Twilio-provided string that uniquely identifies the
     ///     OutgoingCallerId resource to delete.
-    public static func deleteOutgoingCallerIds(
+    static func deleteOutgoingCallerIds(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -38,7 +38,7 @@ extension OutgoingCallerIdsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/OutgoingCallerIds/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

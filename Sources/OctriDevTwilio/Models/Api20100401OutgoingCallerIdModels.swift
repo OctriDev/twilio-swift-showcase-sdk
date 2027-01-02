@@ -57,21 +57,21 @@ public struct ApiV2010AccountOutgoingCallerId: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiV2010AccountOutgoingCallerId {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountOutgoingCallerId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        if let value = self.sid {
+        sid = try container.sdkDecodeIfPresent(.sid)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^PN[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.accountSid {
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }

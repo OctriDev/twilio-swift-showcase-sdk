@@ -9,7 +9,7 @@ import Foundation
 
 public enum RecordingsAddOnResultsPayloadsMethods {}
 
-extension RecordingsAddOnResultsPayloadsMethods {
+public extension RecordingsAddOnResultsPayloadsMethods {
     /// Retrieves a payload belonging to an AddOnResult for a recording. Use the account, recording, result, and payload
     /// SIDs to identify the payload and inspect its label, MIME type, and related resource URIs.
     ///
@@ -25,7 +25,7 @@ extension RecordingsAddOnResultsPayloadsMethods {
     ///     belongs.
     ///   - sid: The Twilio-provided string that uniquely identifies the Recording
     ///     AddOnResult Payload resource to fetch.
-    public static func fetchRecordingsAddOnResultsPayloads(
+    static func fetchRecordingsAddOnResultsPayloads(
         config: ClientConfig,
         accountSid: String,
         referenceSid: String,
@@ -47,23 +47,23 @@ extension RecordingsAddOnResultsPayloadsMethods {
 
         let responseEnvelope: SdkResponse<ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload> =
             try await sdkRequest(
-            "GET",
-            [
-                "/2010-04-01/Accounts/",
-                sdkPathParameter("AccountSid", accountSid),
-                "/Recordings/",
-                sdkPathParameter("ReferenceSid", referenceSid),
-                "/AddOnResults/",
-                sdkPathParameter("AddOnResultSid", addOnResultSid),
-                "/Payloads/",
-                sdkPathParameter("Sid", sid),
-                ".json"
-            ].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "fetchRecordingsAddOnResultsPayloads",
-            options: requestOptions
-        )
+                "GET",
+                [
+                    "/2010-04-01/Accounts/",
+                    sdkPathParameter("AccountSid", accountSid),
+                    "/Recordings/",
+                    sdkPathParameter("ReferenceSid", referenceSid),
+                    "/AddOnResults/",
+                    sdkPathParameter("AddOnResultSid", addOnResultSid),
+                    "/Payloads/",
+                    sdkPathParameter("Sid", sid),
+                    ".json",
+                ].joined(),
+                config: config,
+                decoder: .json,
+                operationId: "fetchRecordingsAddOnResultsPayloads",
+                options: requestOptions
+            )
         return responseEnvelope.sdkResource()
     }
 }

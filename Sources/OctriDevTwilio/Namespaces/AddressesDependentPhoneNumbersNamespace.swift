@@ -23,7 +23,7 @@ public final class AddressesDependentPhoneNumbersNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAddressesDependentPhoneNumbersResponse {
-        return try await AddressesDependentPhoneNumbersMethods.listAddressesDependentPhoneNumbers(
+        try await AddressesDependentPhoneNumbersMethods.listAddressesDependentPhoneNumbers(
             config: config,
             accountSid: accountSid,
             addressSid: addressSid,
@@ -44,7 +44,7 @@ public final class AddressesDependentPhoneNumbersNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountAddressDependentPhoneNumber, Swift.Error> {
-        return AddressesDependentPhoneNumbersMethods.listAddressesDependentPhoneNumbersPaginated(
+        AddressesDependentPhoneNumbersMethods.listAddressesDependentPhoneNumbersPaginated(
             config: config,
             accountSid: accountSid,
             addressSid: addressSid,

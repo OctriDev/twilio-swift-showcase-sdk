@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NotificationsMethods {
-    public struct ListNotificationsOptions: Codable, Sendable {
+public extension NotificationsMethods {
+    struct ListNotificationsOptions: Codable, Sendable {
         public var accountSid: String
         public var log: Int?
         public var messageDate: String?
@@ -67,7 +67,7 @@ extension NotificationsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listNotifications(
+    static func listNotifications(
         config: ClientConfig,
         options: ListNotificationsOptions,
         requestOptions: RequestOptions? = nil
@@ -100,7 +100,7 @@ extension NotificationsMethods {
             [
                 "/2010-04-01/Accounts/",
                 sdkPathParameter("AccountSid", options.accountSid),
-                "/Notifications.json"
+                "/Notifications.json",
             ].joined(),
             config: config,
             query: [
@@ -111,7 +111,8 @@ extension NotificationsMethods {
                 SdkQueryParameter("PageSize", value: options.pageSize),
                 SdkQueryParameter("Page", value: options.page),
                 SdkQueryParameter("PageToken", value: options.pageToken),
-            ], decoder: .json, operationId: "listNotifications", options: requestOptions)
+            ], decoder: .json, operationId: "listNotifications", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -143,7 +144,7 @@ extension NotificationsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listNotificationsPaginated(
+    static func listNotificationsPaginated(
         config: ClientConfig,
         options: ListNotificationsOptions,
         requestOptions: RequestOptions? = nil
@@ -151,18 +152,18 @@ extension NotificationsMethods {
         sdkItems(listNotificationsPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ListNotificationsPage: Sendable {
+    struct ListNotificationsPage: Sendable {
         public let data: ListNotificationsResponse
         public let items: [ApiV2010AccountNotification]
         public let hasMore: Bool
     }
 
-    public static func listNotificationsPages(
+    static func listNotificationsPages(
         config: ClientConfig,
         options: ListNotificationsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListNotificationsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListNotificationsResponse> = try await withRawResponse {
                 try await listNotifications(config: config, options: options, requestOptions: requestOptions)
             }
@@ -171,8 +172,12 @@ extension NotificationsMethods {
                 let pageItems = (pageResponse.notifications ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListNotificationsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

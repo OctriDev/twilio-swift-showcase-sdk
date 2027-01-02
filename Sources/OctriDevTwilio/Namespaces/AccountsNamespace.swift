@@ -18,7 +18,7 @@ public final class AccountsNamespace: Sendable {
         friendlyName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010Account {
-        return try await AccountsMethods.createAccounts(
+        try await AccountsMethods.createAccounts(
             config: config,
             friendlyName: friendlyName,
             requestOptions: requestOptions
@@ -37,7 +37,7 @@ public final class AccountsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAccountsResponse {
-        return try await AccountsMethods.listAccounts(
+        try await AccountsMethods.listAccounts(
             config: config,
             friendlyName: friendlyName,
             status: status,
@@ -60,7 +60,7 @@ public final class AccountsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010Account, Swift.Error> {
-        return AccountsMethods.listAccountsPaginated(
+        AccountsMethods.listAccountsPaginated(
             config: config,
             friendlyName: friendlyName,
             status: status,
@@ -76,7 +76,7 @@ public final class AccountsNamespace: Sendable {
     ///
     /// Fetch the account specified by the provided Account Sid
     public func fetch(sid: String, requestOptions: RequestOptions? = nil) async throws -> ApiV2010Account {
-        return try await AccountsMethods.fetchAccounts(config: config, sid: sid, requestOptions: requestOptions)
+        try await AccountsMethods.fetchAccounts(config: config, sid: sid, requestOptions: requestOptions)
     }
 
     /// Updates properties of a specific account. Supply `FriendlyName`, `Status`, or both to change the account; a 409
@@ -89,7 +89,7 @@ public final class AccountsNamespace: Sendable {
         status: AccountEnumStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010Account {
-        return try await AccountsMethods.updateAccounts(
+        try await AccountsMethods.updateAccounts(
             config: config,
             sid: sid,
             friendlyName: friendlyName,

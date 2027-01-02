@@ -26,7 +26,7 @@ public final class MessagesNamespace: Sendable {
         options: MessagesMethods.CreateMessagesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountMessage {
-        return try await MessagesMethods.createMessages(
+        try await MessagesMethods.createMessages(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -41,7 +41,7 @@ public final class MessagesNamespace: Sendable {
         options: MessagesMethods.ListMessagesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListMessagesResponse {
-        return try await MessagesMethods.listMessages(config: config, options: options, requestOptions: requestOptions)
+        try await MessagesMethods.listMessages(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists message resources associated with an account. Filter the results by recipient, sender, or sent date, and
@@ -52,7 +52,7 @@ public final class MessagesNamespace: Sendable {
         options: MessagesMethods.ListMessagesOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountMessage, Swift.Error> {
-        return MessagesMethods.listMessagesPaginated(config: config, options: options, requestOptions: requestOptions)
+        MessagesMethods.listMessagesPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Deletes a Message resource from an account. Supply the account SID and Message SID for the resource you want to
@@ -65,7 +65,7 @@ public final class MessagesNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MessagesMethods.deleteMessages(
+        try await MessagesMethods.deleteMessages(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -82,7 +82,7 @@ public final class MessagesNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountMessage {
-        return try await MessagesMethods.fetchMessages(
+        try await MessagesMethods.fetchMessages(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -102,7 +102,7 @@ public final class MessagesNamespace: Sendable {
         status: MessageEnumUpdateStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountMessage {
-        return try await MessagesMethods.updateMessages(
+        try await MessagesMethods.updateMessages(
             config: config,
             accountSid: accountSid,
             sid: sid,

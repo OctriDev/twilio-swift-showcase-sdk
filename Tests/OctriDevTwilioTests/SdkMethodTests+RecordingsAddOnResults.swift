@@ -9,20 +9,20 @@ extension SdkMethodTests {
     func testDeleteRecordingsAddOnResults() async throws {
         let client = try mockClient()
         _ = try await client.recordings.addOnResults.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    referenceSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "XRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            referenceSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "XRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 
     func testFetchRecordingsAddOnResults() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchRecordingsAddOnResults")
         let actual = try await client.recordings.addOnResults.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    referenceSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "XRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            referenceSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "XRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -30,12 +30,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listRecordingsAddOnResults")
         let actual = try await client.recordings.addOnResults.list(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    referenceSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            referenceSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 }

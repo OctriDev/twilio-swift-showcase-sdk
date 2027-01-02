@@ -27,7 +27,7 @@ public final class SipCredentialListsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSipCredentialListsResponse {
-        return try await SipCredentialListsMethods.listSipCredentialLists(
+        try await SipCredentialListsMethods.listSipCredentialLists(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,
@@ -49,7 +49,7 @@ public final class SipCredentialListsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountSipSipCredentialList, Swift.Error> {
-        return SipCredentialListsMethods.listSipCredentialListsPaginated(
+        SipCredentialListsMethods.listSipCredentialListsPaginated(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,
@@ -69,7 +69,7 @@ public final class SipCredentialListsNamespace: Sendable {
         friendlyName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSipSipCredentialList {
-        return try await SipCredentialListsMethods.createSipCredentialLists(
+        try await SipCredentialListsMethods.createSipCredentialLists(
             config: config,
             accountSid: accountSid,
             friendlyName: friendlyName,
@@ -87,7 +87,7 @@ public final class SipCredentialListsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSipSipCredentialList {
-        return try await SipCredentialListsMethods.fetchSipCredentialLists(
+        try await SipCredentialListsMethods.fetchSipCredentialLists(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -106,7 +106,7 @@ public final class SipCredentialListsNamespace: Sendable {
         friendlyName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountSipSipCredentialList {
-        return try await SipCredentialListsMethods.updateSipCredentialLists(
+        try await SipCredentialListsMethods.updateSipCredentialLists(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -126,7 +126,7 @@ public final class SipCredentialListsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await SipCredentialListsMethods.deleteSipCredentialLists(
+        try await SipCredentialListsMethods.deleteSipCredentialLists(
             config: config,
             accountSid: accountSid,
             sid: sid,

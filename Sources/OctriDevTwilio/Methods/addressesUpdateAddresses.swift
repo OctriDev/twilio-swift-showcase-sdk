@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AddressesMethods {
-    public struct UpdateAddressesOptions: Codable, Sendable {
+public extension AddressesMethods {
+    struct UpdateAddressesOptions: Codable, Sendable {
         public var accountSid: String
         public var sid: String
         public var friendlyName: String?
@@ -72,7 +72,7 @@ extension AddressesMethods {
     ///     will correct the address you provide if necessary. If `false`, we won't
     ///     alter the address you provide.
     ///   - streetSecondary: The additional number and street address of the address.
-    public static func updateAddresses(
+    static func updateAddresses(
         config: ClientConfig,
         options: UpdateAddressesOptions,
         requestOptions: RequestOptions? = nil
@@ -92,7 +92,7 @@ extension AddressesMethods {
                 sdkPathParameter("AccountSid", options.accountSid),
                 "/Addresses/",
                 sdkPathParameter("Sid", options.sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -118,26 +118,26 @@ struct UpdateAddressesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
-        try keyedContainer.encodeIfPresent(self.customerName, forKey: SdkCodingKey("CustomerName"))
-        try keyedContainer.encodeIfPresent(self.street, forKey: SdkCodingKey("Street"))
-        try keyedContainer.encodeIfPresent(self.city, forKey: SdkCodingKey("City"))
-        try keyedContainer.encodeIfPresent(self.region, forKey: SdkCodingKey("Region"))
-        try keyedContainer.encodeIfPresent(self.postalCode, forKey: SdkCodingKey("PostalCode"))
-        try keyedContainer.encodeIfPresent(self.emergencyEnabled, forKey: SdkCodingKey("EmergencyEnabled"))
-        try keyedContainer.encodeIfPresent(self.autoCorrectAddress, forKey: SdkCodingKey("AutoCorrectAddress"))
-        try keyedContainer.encodeIfPresent(self.streetSecondary, forKey: SdkCodingKey("StreetSecondary"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(customerName, forKey: SdkCodingKey("CustomerName"))
+        try keyedContainer.encodeIfPresent(street, forKey: SdkCodingKey("Street"))
+        try keyedContainer.encodeIfPresent(city, forKey: SdkCodingKey("City"))
+        try keyedContainer.encodeIfPresent(region, forKey: SdkCodingKey("Region"))
+        try keyedContainer.encodeIfPresent(postalCode, forKey: SdkCodingKey("PostalCode"))
+        try keyedContainer.encodeIfPresent(emergencyEnabled, forKey: SdkCodingKey("EmergencyEnabled"))
+        try keyedContainer.encodeIfPresent(autoCorrectAddress, forKey: SdkCodingKey("AutoCorrectAddress"))
+        try keyedContainer.encodeIfPresent(streetSecondary, forKey: SdkCodingKey("StreetSecondary"))
     }
 
     init(options: AddressesMethods.UpdateAddressesOptions) {
-        self.friendlyName = options.friendlyName
-        self.customerName = options.customerName
-        self.street = options.street
-        self.city = options.city
-        self.region = options.region
-        self.postalCode = options.postalCode
-        self.emergencyEnabled = options.emergencyEnabled
-        self.autoCorrectAddress = options.autoCorrectAddress
-        self.streetSecondary = options.streetSecondary
+        friendlyName = options.friendlyName
+        customerName = options.customerName
+        street = options.street
+        city = options.city
+        region = options.region
+        postalCode = options.postalCode
+        emergencyEnabled = options.emergencyEnabled
+        autoCorrectAddress = options.autoCorrectAddress
+        streetSecondary = options.streetSecondary
     }
 }

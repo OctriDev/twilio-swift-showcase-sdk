@@ -9,7 +9,7 @@ import Foundation
 
 public enum AvailablePhoneNumbersMethods {}
 
-extension AvailablePhoneNumbersMethods {
+public extension AvailablePhoneNumbersMethods {
     /// Retrieves available phone number information for a specific country. Supply the account SID and an ISO 3166-1
     /// country code to get the country name, beta status, and related available-number resources.
     ///
@@ -20,7 +20,7 @@ extension AvailablePhoneNumbersMethods {
     ///   - countryCode: The
     ///     [ISO-3166-1](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code
     ///     of the country to fetch available phone number information about.
-    public static func fetchAvailablePhoneNumbers(
+    static func fetchAvailablePhoneNumbers(
         config: ClientConfig,
         accountSid: String,
         countryCode: String,
@@ -36,7 +36,7 @@ extension AvailablePhoneNumbersMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/AvailablePhoneNumbers/",
                 sdkPathParameter("CountryCode", countryCode),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

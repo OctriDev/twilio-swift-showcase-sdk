@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsageRecordsMethods {
-    public struct ListUsageRecordsDailyOptions: Codable, Sendable {
+public extension UsageRecordsMethods {
+    struct ListUsageRecordsDailyOptions: Codable, Sendable {
         public var accountSid: String
         public var category: String?
         public var startDate: String?
@@ -66,7 +66,7 @@ extension UsageRecordsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listUsageRecordsDaily(
+    static func listUsageRecordsDaily(
         config: ClientConfig,
         options: ListUsageRecordsDailyOptions,
         requestOptions: RequestOptions? = nil
@@ -95,7 +95,7 @@ extension UsageRecordsMethods {
             [
                 "/2010-04-01/Accounts/",
                 sdkPathParameter("AccountSid", options.accountSid),
-                "/Usage/Records/Daily.json"
+                "/Usage/Records/Daily.json",
             ].joined(),
             config: config,
             query: [
@@ -106,7 +106,8 @@ extension UsageRecordsMethods {
                 SdkQueryParameter("PageSize", value: options.pageSize),
                 SdkQueryParameter("Page", value: options.page),
                 SdkQueryParameter("PageToken", value: options.pageToken),
-            ], decoder: .json, operationId: "listUsageRecordsDaily", options: requestOptions)
+            ], decoder: .json, operationId: "listUsageRecordsDaily", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -137,7 +138,7 @@ extension UsageRecordsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listUsageRecordsDailyPaginated(
+    static func listUsageRecordsDailyPaginated(
         config: ClientConfig,
         options: ListUsageRecordsDailyOptions,
         requestOptions: RequestOptions? = nil
@@ -147,18 +148,18 @@ extension UsageRecordsMethods {
         ) { $0.items }
     }
 
-    public struct ListUsageRecordsDailyPage: Sendable {
+    struct ListUsageRecordsDailyPage: Sendable {
         public let data: ListUsageRecordsDailyResponse
         public let items: [ApiV2010AccountUsageUsageRecordUsageRecordDaily]
         public let hasMore: Bool
     }
 
-    public static func listUsageRecordsDailyPages(
+    static func listUsageRecordsDailyPages(
         config: ClientConfig,
         options: ListUsageRecordsDailyOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListUsageRecordsDailyPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListUsageRecordsDailyResponse> = try await withRawResponse {
                 try await listUsageRecordsDaily(config: config, options: options, requestOptions: requestOptions)
             }
@@ -169,8 +170,12 @@ extension UsageRecordsMethods {
                 pageContinuation.yield(
                     ListUsageRecordsDailyPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

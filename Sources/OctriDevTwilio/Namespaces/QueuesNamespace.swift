@@ -24,7 +24,7 @@ public final class QueuesNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountQueue {
-        return try await QueuesMethods.fetchQueues(
+        try await QueuesMethods.fetchQueues(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -43,7 +43,7 @@ public final class QueuesNamespace: Sendable {
         maxSize: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountQueue {
-        return try await QueuesMethods.updateQueues(
+        try await QueuesMethods.updateQueues(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -63,7 +63,7 @@ public final class QueuesNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await QueuesMethods.deleteQueues(
+        try await QueuesMethods.deleteQueues(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -82,7 +82,7 @@ public final class QueuesNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListQueuesResponse {
-        return try await QueuesMethods.listQueues(
+        try await QueuesMethods.listQueues(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,
@@ -103,7 +103,7 @@ public final class QueuesNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountQueue, Swift.Error> {
-        return QueuesMethods.listQueuesPaginated(
+        QueuesMethods.listQueuesPaginated(
             config: config,
             accountSid: accountSid,
             pageSize: pageSize,
@@ -124,7 +124,7 @@ public final class QueuesNamespace: Sendable {
         maxSize: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountQueue {
-        return try await QueuesMethods.createQueues(
+        try await QueuesMethods.createQueues(
             config: config,
             accountSid: accountSid,
             friendlyName: friendlyName,

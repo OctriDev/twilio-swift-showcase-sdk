@@ -65,25 +65,25 @@ public struct ApiV2010AccountAuthorizedConnectApp: Codable, Sendable, SdkResourc
     }
 }
 
-extension ApiV2010AccountAuthorizedConnectApp {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountAuthorizedConnectApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.connectAppCompanyName = try container.sdkDecodeIfPresent(.connectAppCompanyName)
-        self.connectAppDescription = try container.sdkDecodeIfPresent(.connectAppDescription)
-        self.connectAppFriendlyName = try container.sdkDecodeIfPresent(.connectAppFriendlyName)
-        self.connectAppHomepageUrl = try container.sdkDecodeIfPresent(.connectAppHomepageUrl)
-        self.connectAppSid = try container.sdkDecodeIfPresent(.connectAppSid)
-        self.permissions = try container.sdkDecodeIfPresent(.permissions)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        if let value = self.accountSid {
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        connectAppCompanyName = try container.sdkDecodeIfPresent(.connectAppCompanyName)
+        connectAppDescription = try container.sdkDecodeIfPresent(.connectAppDescription)
+        connectAppFriendlyName = try container.sdkDecodeIfPresent(.connectAppFriendlyName)
+        connectAppHomepageUrl = try container.sdkDecodeIfPresent(.connectAppHomepageUrl)
+        connectAppSid = try container.sdkDecodeIfPresent(.connectAppSid)
+        permissions = try container.sdkDecodeIfPresent(.permissions)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.connectAppHomepageUrl {
+        if let value = connectAppHomepageUrl {
             try sdkValidateUri("connect_app_homepage_url", value)
         }
-        if let value = self.connectAppSid {
+        if let value = connectAppSid {
             try validateLength("connect_app_sid", value, min: 34, max: 34)
             try sdkValidatePattern("connect_app_sid", value, #"^CN[0-9a-fA-F]{32}$"#)
         }

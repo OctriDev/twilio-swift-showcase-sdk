@@ -68,23 +68,23 @@ public struct ApiV2010AccountQueue: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiV2010AccountQueue {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountQueue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.currentSize = try container.sdkDecodeIfPresent(.currentSize)
-        self.friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.averageWaitTime = try container.sdkDecodeIfPresent(.averageWaitTime)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.maxSize = try container.sdkDecodeIfPresent(.maxSize)
-        if let value = self.accountSid {
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        currentSize = try container.sdkDecodeIfPresent(.currentSize)
+        friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        averageWaitTime = try container.sdkDecodeIfPresent(.averageWaitTime)
+        sid = try container.sdkDecodeIfPresent(.sid)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        maxSize = try container.sdkDecodeIfPresent(.maxSize)
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.sid {
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^QU[0-9a-fA-F]{32}$"#)
         }

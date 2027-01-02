@@ -23,7 +23,7 @@ public final class NotificationsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountNotificationInstance {
-        return try await NotificationsMethods.fetchNotifications(
+        try await NotificationsMethods.fetchNotifications(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -39,7 +39,7 @@ public final class NotificationsNamespace: Sendable {
         options: NotificationsMethods.ListNotificationsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListNotificationsResponse {
-        return try await NotificationsMethods.listNotifications(
+        try await NotificationsMethods.listNotifications(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -54,7 +54,7 @@ public final class NotificationsNamespace: Sendable {
         options: NotificationsMethods.ListNotificationsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountNotification, Swift.Error> {
-        return NotificationsMethods.listNotificationsPaginated(
+        NotificationsMethods.listNotificationsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

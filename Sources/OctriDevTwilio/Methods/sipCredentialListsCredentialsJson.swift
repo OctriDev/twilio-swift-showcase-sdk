@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SipCredentialListsCredentialsMethods {
+public extension SipCredentialListsCredentialsMethods {
     /// Lists the credentials in a specified SIP credential list. Use `PageSize`, `Page`, and `PageToken` to control
     /// pagination through the results.
     ///
@@ -22,7 +22,7 @@ extension SipCredentialListsCredentialsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listSipCredentialListsCredentials(
+    static func listSipCredentialListsCredentials(
         config: ClientConfig,
         accountSid: String,
         credentialListSid: String,
@@ -37,11 +37,11 @@ extension SipCredentialListsCredentialsMethods {
         try validateLength("CredentialListSid", credentialListSid, min: 34, max: 34)
         try sdkValidatePattern("CredentialListSid", credentialListSid, #"^CL[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -52,14 +52,15 @@ extension SipCredentialListsCredentialsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/SIP/CredentialLists/",
                 sdkPathParameter("CredentialListSid", credentialListSid),
-                "/Credentials.json"
+                "/Credentials.json",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listSipCredentialListsCredentials", options: requestOptions)
+            ], decoder: .json, operationId: "listSipCredentialListsCredentials", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -77,7 +78,7 @@ extension SipCredentialListsCredentialsMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listSipCredentialListsCredentialsPaginated(
+    static func listSipCredentialListsCredentialsPaginated(
         config: ClientConfig,
         accountSid: String,
         credentialListSid: String,
@@ -99,13 +100,13 @@ extension SipCredentialListsCredentialsMethods {
         ) { $0.items }
     }
 
-    public struct ListSipCredentialListsCredentialsPage: Sendable {
+    struct ListSipCredentialListsCredentialsPage: Sendable {
         public let data: ListSipCredentialListsCredentialsResponse
         public let items: [ApiV2010AccountSipSipCredentialListSipCredential]
         public let hasMore: Bool
     }
 
-    public static func listSipCredentialListsCredentialsPages(
+    static func listSipCredentialListsCredentialsPages(
         config: ClientConfig,
         accountSid: String,
         credentialListSid: String,
@@ -114,7 +115,7 @@ extension SipCredentialListsCredentialsMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListSipCredentialListsCredentialsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListSipCredentialListsCredentialsResponse> = try await withRawResponse {
                 try await listSipCredentialListsCredentials(
                     config: config,
@@ -133,8 +134,12 @@ extension SipCredentialListsCredentialsMethods {
                 pageContinuation.yield(
                     ListSipCredentialListsCredentialsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

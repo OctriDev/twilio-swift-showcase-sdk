@@ -22,7 +22,7 @@ public final class TokensNamespace: Sendable {
         ttl: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountToken {
-        return try await TokensMethods.createTokens(
+        try await TokensMethods.createTokens(
             config: config,
             accountSid: accountSid,
             ttl: ttl,

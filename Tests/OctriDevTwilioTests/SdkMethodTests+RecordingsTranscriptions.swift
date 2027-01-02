@@ -9,20 +9,20 @@ extension SdkMethodTests {
     func testDeleteRecordingsTranscriptions() async throws {
         let client = try mockClient()
         _ = try await client.recordings.transcriptions.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    recordingSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "TRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            recordingSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "TRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 
     func testFetchRecordingsTranscriptions() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchRecordingsTranscriptions")
         let actual = try await client.recordings.transcriptions.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    recordingSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "TRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            recordingSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "TRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -30,12 +30,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listRecordingsTranscriptions")
         let actual = try await client.recordings.transcriptions.list(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    recordingSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            recordingSid: "REaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 }

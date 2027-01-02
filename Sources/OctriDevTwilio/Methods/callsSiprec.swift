@@ -9,7 +9,7 @@ import Foundation
 
 public enum CallsSiprecMethods {}
 
-extension CallsSiprecMethods {
+public extension CallsSiprecMethods {
     /// Stops a SIPREC resource associated with a call. Set `Status` to `stopped`, and identify the resource by its SID
     /// or the name used when it was created.
     ///
@@ -24,7 +24,7 @@ extension CallsSiprecMethods {
     ///     resource is associated with.
     ///   - sid: The SID of the Siprec resource, or the `name` used when creating the
     ///     resource
-    public static func updateCallsSiprec(
+    static func updateCallsSiprec(
         config: ClientConfig,
         accountSid: String,
         callSid: String,
@@ -49,7 +49,7 @@ extension CallsSiprecMethods {
                 sdkPathParameter("CallSid", callSid),
                 "/Siprec/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -67,6 +67,6 @@ struct UpdateCallsSiprecRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.status, forKey: SdkCodingKey("Status"))
+        try keyedContainer.encode(status, forKey: SdkCodingKey("Status"))
     }
 }

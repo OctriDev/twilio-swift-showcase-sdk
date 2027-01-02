@@ -22,7 +22,7 @@ public final class OutgoingCallerIdsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountOutgoingCallerId {
-        return try await OutgoingCallerIdsMethods.fetchOutgoingCallerIds(
+        try await OutgoingCallerIdsMethods.fetchOutgoingCallerIds(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -41,7 +41,7 @@ public final class OutgoingCallerIdsNamespace: Sendable {
         friendlyName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountOutgoingCallerId {
-        return try await OutgoingCallerIdsMethods.updateOutgoingCallerIds(
+        try await OutgoingCallerIdsMethods.updateOutgoingCallerIds(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -60,7 +60,7 @@ public final class OutgoingCallerIdsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OutgoingCallerIdsMethods.deleteOutgoingCallerIds(
+        try await OutgoingCallerIdsMethods.deleteOutgoingCallerIds(
             config: config,
             accountSid: accountSid,
             sid: sid,
@@ -82,7 +82,7 @@ public final class OutgoingCallerIdsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListOutgoingCallerIdsResponse {
-        return try await OutgoingCallerIdsMethods.listOutgoingCallerIds(
+        try await OutgoingCallerIdsMethods.listOutgoingCallerIds(
             config: config,
             accountSid: accountSid,
             phoneNumber: phoneNumber,
@@ -108,7 +108,7 @@ public final class OutgoingCallerIdsNamespace: Sendable {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountOutgoingCallerId, Swift.Error> {
-        return OutgoingCallerIdsMethods.listOutgoingCallerIdsPaginated(
+        OutgoingCallerIdsMethods.listOutgoingCallerIdsPaginated(
             config: config,
             accountSid: accountSid,
             phoneNumber: phoneNumber,

@@ -61,25 +61,25 @@ public struct ApiV2010AccountSipSipCredentialListSipCredential: Codable, Sendabl
     }
 }
 
-extension ApiV2010AccountSipSipCredentialListSipCredential {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountSipSipCredentialListSipCredential {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.credentialListSid = try container.sdkDecodeIfPresent(.credentialListSid)
-        self.username = try container.sdkDecodeIfPresent(.username)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        if let value = self.sid {
+        sid = try container.sdkDecodeIfPresent(.sid)
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        credentialListSid = try container.sdkDecodeIfPresent(.credentialListSid)
+        username = try container.sdkDecodeIfPresent(.username)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^CR[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.accountSid {
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.credentialListSid {
+        if let value = credentialListSid {
             try validateLength("credential_list_sid", value, min: 34, max: 34)
             try sdkValidatePattern("credential_list_sid", value, #"^CL[0-9a-fA-F]{32}$"#)
         }

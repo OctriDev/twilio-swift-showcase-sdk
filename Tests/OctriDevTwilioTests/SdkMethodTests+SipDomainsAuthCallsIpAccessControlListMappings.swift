@@ -10,30 +10,30 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSipDomainsAuthCallsIpAccessControlListMappings")
         let actual = try await client.sip.domains.authCallsIpAccessControlListMappings.create(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    domainSid: "SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    ipAccessControlListSid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            domainSid: "SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            ipAccessControlListSid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
     func testDeleteSipDomainsAuthCallsIpAccessControlListMappings() async throws {
         let client = try mockClient()
         _ = try await client.sip.domains.authCallsIpAccessControlListMappings.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    domainSid: "SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            domainSid: "SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 
     func testFetchSipDomainsAuthCallsIpAccessControlListMappings() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchSipDomainsAuthCallsIpAccessControlListMappings")
         let actual = try await client.sip.domains.authCallsIpAccessControlListMappings.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    domainSid: "SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            domainSid: "SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -41,12 +41,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listSipDomainsAuthCallsIpAccessControlListMappings")
         let actual = try await client.sip.domains.authCallsIpAccessControlListMappings.list(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    domainSid: "SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            domainSid: "SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 }

@@ -21,7 +21,7 @@ public final class CallsNotificationsNamespace: Sendable {
         sid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountCallCallNotificationInstance {
-        return try await CallsNotificationsMethods.fetchCallsNotifications(
+        try await CallsNotificationsMethods.fetchCallsNotifications(
             config: config,
             accountSid: accountSid,
             callSid: callSid,
@@ -36,7 +36,7 @@ public final class CallsNotificationsNamespace: Sendable {
         options: CallsNotificationsMethods.ListCallsNotificationsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListCallsNotificationsResponse {
-        return try await CallsNotificationsMethods.listCallsNotifications(
+        try await CallsNotificationsMethods.listCallsNotifications(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -49,7 +49,7 @@ public final class CallsNotificationsNamespace: Sendable {
         options: CallsNotificationsMethods.ListCallsNotificationsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiV2010AccountCallCallNotification, Swift.Error> {
-        return CallsNotificationsMethods.listCallsNotificationsPaginated(
+        CallsNotificationsMethods.listCallsNotificationsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

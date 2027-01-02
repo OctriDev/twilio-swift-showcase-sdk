@@ -29,7 +29,7 @@ enum Api20100401VoipCommands: CommandGroup {
                 "--fax-enabled",
                 "--page-size",
                 "--page",
-                "--page-token"
+                "--page-token",
             ],
             run: runListAvailablePhoneNumbersVoip
         ),

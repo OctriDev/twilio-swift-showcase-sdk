@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsageTriggersMethods {
+public extension UsageTriggersMethods {
     /// Lists usage triggers belonging to an account. Filter the results by recurrence, trigger field, or usage
     /// category, and use the page parameters to navigate the results. The response includes pagination metadata and the
     /// matching usage triggers.
@@ -31,7 +31,7 @@ extension UsageTriggersMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listUsageTriggers(
+    static func listUsageTriggers(
         config: ClientConfig,
         accountSid: String,
         recurring: UsageTriggerEnumRecurring? = nil,
@@ -45,11 +45,11 @@ extension UsageTriggersMethods {
         try validateLength("AccountSid", accountSid, min: 34, max: 34)
         try sdkValidatePattern("AccountSid", accountSid, #"^AC[0-9a-fA-F]{32}$"#)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("PageSize", Double(pageSize), min: 1, max: 1000)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("Page", Double(page), min: 0)
         }
 
@@ -64,7 +64,8 @@ extension UsageTriggersMethods {
                 SdkQueryParameter("PageSize", value: pageSize),
                 SdkQueryParameter("Page", value: page),
                 SdkQueryParameter("PageToken", value: pageToken),
-            ], decoder: .json, operationId: "listUsageTriggers", options: requestOptions)
+            ], decoder: .json, operationId: "listUsageTriggers", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -91,7 +92,7 @@ extension UsageTriggersMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listUsageTriggersPaginated(
+    static func listUsageTriggersPaginated(
         config: ClientConfig,
         accountSid: String,
         recurring: UsageTriggerEnumRecurring? = nil,
@@ -117,13 +118,13 @@ extension UsageTriggersMethods {
         ) { $0.items }
     }
 
-    public struct ListUsageTriggersPage: Sendable {
+    struct ListUsageTriggersPage: Sendable {
         public let data: ListUsageTriggersResponse
         public let items: [ApiV2010AccountUsageUsageTrigger]
         public let hasMore: Bool
     }
 
-    public static func listUsageTriggersPages(
+    static func listUsageTriggersPages(
         config: ClientConfig,
         accountSid: String,
         recurring: UsageTriggerEnumRecurring? = nil,
@@ -134,7 +135,7 @@ extension UsageTriggersMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListUsageTriggersPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListUsageTriggersResponse> = try await withRawResponse {
                 try await listUsageTriggers(
                     config: config,
@@ -153,8 +154,12 @@ extension UsageTriggersMethods {
                 let pageItems = (pageResponse.usageTriggers ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListUsageTriggersPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

@@ -25,7 +25,7 @@ public final class MessagesFeedbackNamespace: Sendable {
         outcome: MessageFeedbackEnumOutcome? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountMessageMessageFeedback {
-        return try await MessagesFeedbackMethods.createMessagesFeedback(
+        try await MessagesFeedbackMethods.createMessagesFeedback(
             config: config,
             accountSid: accountSid,
             messageSid: messageSid,

@@ -15,7 +15,7 @@ enum Api20100401YearlyCommands: CommandGroup {
                 "--include-subaccounts",
                 "--page-size",
                 "--page",
-                "--page-token"
+                "--page-token",
             ],
             run: runListUsageRecordsYearly
         ),

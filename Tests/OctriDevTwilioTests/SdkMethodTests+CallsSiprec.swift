@@ -16,8 +16,8 @@ extension SdkMethodTests {
         try createCallsSiprecOptionsFromName(&options, example)
         try createCallsSiprecOptionsFromParameter58Value(&options, example)
         let actual = try await client.calls.siprec.create(
-                    options: options
-                )
+            options: options
+        )
         try example.expect(actual)
     }
 
@@ -240,11 +240,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateCallsSiprec")
         let actual = try await client.calls.siprec.update(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "S-1",
-                    status: example.argument("status")
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            callSid: "CAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "S-1",
+            status: example.argument("status")
+        )
         try example.expect(actual)
     }
 }

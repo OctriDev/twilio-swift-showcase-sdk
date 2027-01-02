@@ -45,7 +45,7 @@ public enum ValidationRequestsMethods {
         try validateLength("AccountSid", accountSid, min: 34, max: 34)
         try sdkValidatePattern("AccountSid", accountSid, #"^AC[0-9a-fA-F]{32}$"#)
 
-        if let statusCallback = statusCallback {
+        if let statusCallback {
             try sdkValidateUri("StatusCallback", statusCallback)
         }
 
@@ -92,11 +92,11 @@ struct CreateValidationRequestsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.phoneNumber, forKey: SdkCodingKey("PhoneNumber"))
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
-        try keyedContainer.encodeIfPresent(self.callDelay, forKey: SdkCodingKey("CallDelay"))
-        try keyedContainer.encodeIfPresent(self.`extension`, forKey: SdkCodingKey("Extension"))
-        try keyedContainer.encodeIfPresent(self.statusCallback, forKey: SdkCodingKey("StatusCallback"))
-        try keyedContainer.encodeIfPresent(self.statusCallbackMethod, forKey: SdkCodingKey("StatusCallbackMethod"))
+        try keyedContainer.encode(phoneNumber, forKey: SdkCodingKey("PhoneNumber"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(callDelay, forKey: SdkCodingKey("CallDelay"))
+        try keyedContainer.encodeIfPresent(self.extension, forKey: SdkCodingKey("Extension"))
+        try keyedContainer.encodeIfPresent(statusCallback, forKey: SdkCodingKey("StatusCallback"))
+        try keyedContainer.encodeIfPresent(statusCallbackMethod, forKey: SdkCodingKey("StatusCallbackMethod"))
     }
 }

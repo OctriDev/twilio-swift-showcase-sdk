@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CallsStreamsMethods {
-    public struct CreateCallsStreamsOptions: Codable, Sendable {
+public extension CallsStreamsMethods {
+    struct CreateCallsStreamsOptions: Codable, Sendable {
         public var accountSid: String
         public var callSid: String
         public var url: String
@@ -448,7 +448,7 @@ extension CallsStreamsMethods {
     ///   - parameter98Value: Parameter value
     ///   - parameter99Name: Parameter name
     ///   - parameter99Value: Parameter value
-    public static func createCallsStreams(
+    static func createCallsStreams(
         config: ClientConfig,
         options: CreateCallsStreamsOptions,
         requestOptions: RequestOptions? = nil
@@ -474,7 +474,7 @@ extension CallsStreamsMethods {
                 sdkPathParameter("AccountSid", options.accountSid),
                 "/Calls/",
                 sdkPathParameter("CallSid", options.callSid),
-                "/Streams.json"
+                "/Streams.json",
             ].joined(),
             config: config,
             body: requestBody,

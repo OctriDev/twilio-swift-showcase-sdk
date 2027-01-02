@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OutgoingCallerIdsMethods {
+public extension OutgoingCallerIdsMethods {
     /// Updates the friendly name of an outgoing caller ID resource. Use `AccountSid` and `Sid` to identify the account
     /// and caller ID, and supply `FriendlyName` to change its description. The friendly name can contain up to 64
     /// characters.
@@ -22,7 +22,7 @@ extension OutgoingCallerIdsMethods {
     ///     OutgoingCallerId resource to update.
     ///   - friendlyName: A descriptive string that you create to describe the
     ///     resource. It can be up to 64 characters long.
-    public static func updateOutgoingCallerIds(
+    static func updateOutgoingCallerIds(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -44,7 +44,7 @@ extension OutgoingCallerIdsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/OutgoingCallerIds/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -62,6 +62,6 @@ struct UpdateOutgoingCallerIdsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
     }
 }

@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAccounts")
         let actual = try await client.accounts.create(
-                    friendlyName: "friendly_name"
-                )
+            friendlyName: "friendly_name"
+        )
         try example.expect(actual)
     }
 
@@ -19,8 +19,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("fetchAccounts")
         let actual = try await client.accounts.fetch(
-                    sid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            sid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -28,12 +28,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAccounts")
         let actual = try await client.accounts.list(
-                    friendlyName: "friendly_name",
-                    status: example.argument("status"),
-                    pageSize: 1,
-                    page: 0,
-                    pageToken: "PageToken"
-                )
+            friendlyName: "friendly_name",
+            status: example.argument("status"),
+            pageSize: 1,
+            page: 0,
+            pageToken: "PageToken"
+        )
         try example.expect(actual)
     }
 
@@ -41,10 +41,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAccounts")
         let actual = try await client.accounts.update(
-                    sid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    friendlyName: "friendly_name",
-                    status: example.argument("status")
-                )
+            sid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            friendlyName: "friendly_name",
+            status: example.argument("status")
+        )
         try example.expect(actual)
     }
 
@@ -52,11 +52,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 409)
         let example = try MethodExample("updateAccounts", "409")
         await example.expectError(409) {
-        try await client.accounts.update(
-                    sid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    friendlyName: "friendly_name",
-                    status: example.argument("status")
-                )
+            try await client.accounts.update(
+                sid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                friendlyName: "friendly_name",
+                status: example.argument("status")
+            )
         }
     }
 }

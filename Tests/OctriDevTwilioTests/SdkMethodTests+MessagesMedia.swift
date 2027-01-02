@@ -9,20 +9,20 @@ extension SdkMethodTests {
     func testDeleteMessagesMedia() async throws {
         let client = try mockClient()
         _ = try await client.messages.media.delete(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    messageSid: "SMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            messageSid: "SMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
     }
 
     func testFetchMessagesMedia() async throws {
         let client = try mockClient()
         let example = try MethodExample("fetchMessagesMedia")
         let actual = try await client.messages.media.fetch(
-                    accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    messageSid: "SMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    sid: "MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            messageSid: "SMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            sid: "MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -30,17 +30,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listMessagesMedia")
         let actual = try await client.messages.media.list(
-                    options: MessagesMediaMethods.ListMessagesMediaOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        messageSid: "SMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        dateCreated: example.argument("dateCreated"),
-                        dateCreated2: example.argument("dateCreated"),
-                        dateCreated3: example.argument("dateCreated"),
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: MessagesMediaMethods.ListMessagesMediaOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                messageSid: "SMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                dateCreated: example.argument("dateCreated"),
+                dateCreated2: example.argument("dateCreated"),
+                dateCreated3: example.argument("dateCreated"),
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 }

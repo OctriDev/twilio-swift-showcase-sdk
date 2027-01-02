@@ -9,7 +9,7 @@ import Foundation
 
 public enum QueuesMethods {}
 
-extension QueuesMethods {
+public extension QueuesMethods {
     /// Retrieves a queue identified by its SID. Use `AccountSid` and `Sid` to identify the account and queue to
     /// retrieve.
     ///
@@ -21,7 +21,7 @@ extension QueuesMethods {
     ///     Queue resource to fetch.
     ///   - sid: The Twilio-provided string that uniquely identifies the Queue
     ///     resource to fetch
-    public static func fetchQueues(
+    static func fetchQueues(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -40,7 +40,7 @@ extension QueuesMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Queues/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

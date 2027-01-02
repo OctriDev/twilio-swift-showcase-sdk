@@ -9,7 +9,7 @@ import Foundation
 
 public enum AuthorizedConnectAppsMethods {}
 
-extension AuthorizedConnectAppsMethods {
+public extension AuthorizedConnectAppsMethods {
     /// Retrieves an authorized Connect App for an account. Use the account SID and Connect App SID to identify the
     /// authorization and review the app details and permissions granted to it.
     ///
@@ -20,7 +20,7 @@ extension AuthorizedConnectAppsMethods {
     ///     [Account](https://www.twilio.com/docs/iam/api/account) that created the
     ///     AuthorizedConnectApp resource to fetch.
     ///   - connectAppSid: The SID of the Connect App to fetch.
-    public static func fetchAuthorizedConnectApps(
+    static func fetchAuthorizedConnectApps(
         config: ClientConfig,
         accountSid: String,
         connectAppSid: String,
@@ -39,7 +39,7 @@ extension AuthorizedConnectAppsMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/AuthorizedConnectApps/",
                 sdkPathParameter("ConnectAppSid", connectAppSid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .json,

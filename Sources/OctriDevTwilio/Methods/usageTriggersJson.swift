@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsageTriggersMethods {
-    public struct CreateUsageTriggersOptions: Codable, Sendable {
+public extension UsageTriggersMethods {
+    struct CreateUsageTriggersOptions: Codable, Sendable {
         public var accountSid: String
         public var callbackUrl: String
         public var triggerValue: String
@@ -72,7 +72,7 @@ extension UsageTriggersMethods {
     ///     that fires the trigger. Can be: `count`, `usage`, or `price`, as described
     ///     in the [UsageRecords
     ///     documentation](https://www.twilio.com/docs/usage/api/usage-record#usage-count-price).
-    public static func createUsageTriggers(
+    static func createUsageTriggers(
         config: ClientConfig,
         options: CreateUsageTriggersOptions,
         requestOptions: RequestOptions? = nil
@@ -89,7 +89,7 @@ extension UsageTriggersMethods {
             [
                 "/2010-04-01/Accounts/",
                 sdkPathParameter("AccountSid", options.accountSid),
-                "/Usage/Triggers.json"
+                "/Usage/Triggers.json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -123,22 +123,22 @@ struct CreateUsageTriggersRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.callbackUrl, forKey: SdkCodingKey("CallbackUrl"))
-        try keyedContainer.encode(self.triggerValue, forKey: SdkCodingKey("TriggerValue"))
-        try keyedContainer.encode(self.usageCategory, forKey: SdkCodingKey("UsageCategory"))
-        try keyedContainer.encodeIfPresent(self.callbackMethod, forKey: SdkCodingKey("CallbackMethod"))
-        try keyedContainer.encodeIfPresent(self.friendlyName, forKey: SdkCodingKey("FriendlyName"))
-        try keyedContainer.encodeIfPresent(self.recurring, forKey: SdkCodingKey("Recurring"))
-        try keyedContainer.encodeIfPresent(self.triggerBy, forKey: SdkCodingKey("TriggerBy"))
+        try keyedContainer.encode(callbackUrl, forKey: SdkCodingKey("CallbackUrl"))
+        try keyedContainer.encode(triggerValue, forKey: SdkCodingKey("TriggerValue"))
+        try keyedContainer.encode(usageCategory, forKey: SdkCodingKey("UsageCategory"))
+        try keyedContainer.encodeIfPresent(callbackMethod, forKey: SdkCodingKey("CallbackMethod"))
+        try keyedContainer.encodeIfPresent(friendlyName, forKey: SdkCodingKey("FriendlyName"))
+        try keyedContainer.encodeIfPresent(recurring, forKey: SdkCodingKey("Recurring"))
+        try keyedContainer.encodeIfPresent(triggerBy, forKey: SdkCodingKey("TriggerBy"))
     }
 
     init(options: UsageTriggersMethods.CreateUsageTriggersOptions) {
-        self.callbackUrl = options.callbackUrl
-        self.triggerValue = options.triggerValue
-        self.usageCategory = options.usageCategory
-        self.callbackMethod = options.callbackMethod
-        self.friendlyName = options.friendlyName
-        self.recurring = options.recurring
-        self.triggerBy = options.triggerBy
+        callbackUrl = options.callbackUrl
+        triggerValue = options.triggerValue
+        usageCategory = options.usageCategory
+        callbackMethod = options.callbackMethod
+        friendlyName = options.friendlyName
+        recurring = options.recurring
+        triggerBy = options.triggerBy
     }
 }

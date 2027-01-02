@@ -47,7 +47,7 @@ public enum MessagesFeedbackMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Messages/",
                 sdkPathParameter("MessageSid", messageSid),
-                "/Feedback.json"
+                "/Feedback.json",
             ].joined(),
             config: config,
             body: requestBody,
@@ -65,6 +65,6 @@ struct CreateMessagesFeedbackRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.outcome, forKey: SdkCodingKey("Outcome"))
+        try keyedContainer.encodeIfPresent(outcome, forKey: SdkCodingKey("Outcome"))
     }
 }

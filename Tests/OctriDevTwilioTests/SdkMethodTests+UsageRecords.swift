@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listUsageRecords")
         let actual = try await client.usageRecords.list(
-                    options: UsageRecordsMethods.ListUsageRecordsOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        category: "calleridlookups",
-                        startDate: "2008-01-02",
-                        endDate: "2008-01-02",
-                        includeSubaccounts: false,
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: UsageRecordsMethods.ListUsageRecordsOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                category: "calleridlookups",
+                startDate: "2008-01-02",
+                endDate: "2008-01-02",
+                includeSubaccounts: false,
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -28,17 +28,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listUsageRecordsAllTime")
         let actual = try await client.usageRecords.listAllTime(
-                    options: UsageRecordsMethods.ListUsageRecordsAllTimeOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        category: "Category",
-                        startDate: "2024-01-01",
-                        endDate: "2024-01-01",
-                        includeSubaccounts: false,
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: UsageRecordsMethods.ListUsageRecordsAllTimeOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                category: "Category",
+                startDate: "2024-01-01",
+                endDate: "2024-01-01",
+                includeSubaccounts: false,
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -46,17 +46,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listUsageRecordsDaily")
         let actual = try await client.usageRecords.listDaily(
-                    options: UsageRecordsMethods.ListUsageRecordsDailyOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        category: "Category",
-                        startDate: "2024-01-01",
-                        endDate: "2024-01-01",
-                        includeSubaccounts: false,
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: UsageRecordsMethods.ListUsageRecordsDailyOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                category: "Category",
+                startDate: "2024-01-01",
+                endDate: "2024-01-01",
+                includeSubaccounts: false,
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -64,17 +64,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listUsageRecordsLastMonth")
         let actual = try await client.usageRecords.listLastMonth(
-                    options: UsageRecordsMethods.ListUsageRecordsLastMonthOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        category: "Category",
-                        startDate: "2024-01-01",
-                        endDate: "2024-01-01",
-                        includeSubaccounts: false,
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: UsageRecordsMethods.ListUsageRecordsLastMonthOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                category: "Category",
+                startDate: "2024-01-01",
+                endDate: "2024-01-01",
+                includeSubaccounts: false,
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -82,17 +82,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listUsageRecordsMonthly")
         let actual = try await client.usageRecords.listMonthly(
-                    options: UsageRecordsMethods.ListUsageRecordsMonthlyOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        category: "Category",
-                        startDate: "2024-01-01",
-                        endDate: "2024-01-01",
-                        includeSubaccounts: false,
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: UsageRecordsMethods.ListUsageRecordsMonthlyOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                category: "Category",
+                startDate: "2024-01-01",
+                endDate: "2024-01-01",
+                includeSubaccounts: false,
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -100,17 +100,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listUsageRecordsThisMonth")
         let actual = try await client.usageRecords.listThisMonth(
-                    options: UsageRecordsMethods.ListUsageRecordsThisMonthOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        category: "Category",
-                        startDate: "2024-01-01",
-                        endDate: "2024-01-01",
-                        includeSubaccounts: false,
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: UsageRecordsMethods.ListUsageRecordsThisMonthOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                category: "Category",
+                startDate: "2024-01-01",
+                endDate: "2024-01-01",
+                includeSubaccounts: false,
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -118,17 +118,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listUsageRecordsToday")
         let actual = try await client.usageRecords.listToday(
-                    options: UsageRecordsMethods.ListUsageRecordsTodayOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        category: "Category",
-                        startDate: "2024-01-01",
-                        endDate: "2024-01-01",
-                        includeSubaccounts: false,
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: UsageRecordsMethods.ListUsageRecordsTodayOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                category: "Category",
+                startDate: "2024-01-01",
+                endDate: "2024-01-01",
+                includeSubaccounts: false,
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -136,17 +136,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listUsageRecordsYearly")
         let actual = try await client.usageRecords.listYearly(
-                    options: UsageRecordsMethods.ListUsageRecordsYearlyOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        category: "Category",
-                        startDate: "2024-01-01",
-                        endDate: "2024-01-01",
-                        includeSubaccounts: false,
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: UsageRecordsMethods.ListUsageRecordsYearlyOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                category: "Category",
+                startDate: "2024-01-01",
+                endDate: "2024-01-01",
+                includeSubaccounts: false,
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -154,17 +154,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listUsageRecordsYesterday")
         let actual = try await client.usageRecords.listYesterday(
-                    options: UsageRecordsMethods.ListUsageRecordsYesterdayOptions(
-                        accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        category: "Category",
-                        startDate: "2024-01-01",
-                        endDate: "2024-01-01",
-                        includeSubaccounts: false,
-                        pageSize: 1,
-                        page: 0,
-                        pageToken: "PageToken"
-                    )
-                )
+            options: UsageRecordsMethods.ListUsageRecordsYesterdayOptions(
+                accountSid: "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                category: "Category",
+                startDate: "2024-01-01",
+                endDate: "2024-01-01",
+                includeSubaccounts: false,
+                pageSize: 1,
+                page: 0,
+                pageToken: "PageToken"
+            )
+        )
         try example.expect(actual)
     }
 }

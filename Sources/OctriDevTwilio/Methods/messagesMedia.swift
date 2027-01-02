@@ -9,7 +9,7 @@ import Foundation
 
 public enum MessagesMediaMethods {}
 
-extension MessagesMediaMethods {
+public extension MessagesMediaMethods {
     /// Deletes a specific media resource associated with a message. Supply the account SID, message SID, and media SID
     /// for the resource you want to remove.
     ///
@@ -22,7 +22,7 @@ extension MessagesMediaMethods {
     ///   - messageSid: The SID of the Message resource that is associated with the
     ///     Media resource.
     ///   - sid: The unique identifier of the to-be-deleted Media resource.
-    public static func deleteMessagesMedia(
+    static func deleteMessagesMedia(
         config: ClientConfig,
         accountSid: String,
         messageSid: String,
@@ -47,7 +47,7 @@ extension MessagesMediaMethods {
                 sdkPathParameter("MessageSid", messageSid),
                 "/Media/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

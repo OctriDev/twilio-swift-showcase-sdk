@@ -21,7 +21,7 @@ public final class CallsStreamsNamespace: Sendable {
         options: CallsStreamsMethods.CreateCallsStreamsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountCallStream {
-        return try await CallsStreamsMethods.createCallsStreams(
+        try await CallsStreamsMethods.createCallsStreams(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -39,7 +39,7 @@ public final class CallsStreamsNamespace: Sendable {
         status: StreamEnumUpdateStatus,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountCallStream {
-        return try await CallsStreamsMethods.updateCallsStreams(
+        try await CallsStreamsMethods.updateCallsStreams(
             config: config,
             accountSid: accountSid,
             callSid: callSid,

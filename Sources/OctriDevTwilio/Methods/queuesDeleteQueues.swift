@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension QueuesMethods {
+public extension QueuesMethods {
     /// Deletes an empty queue from an account. Use `AccountSid` and `Sid` to identify the account and queue; the queue
     /// must be empty before you remove it.
     ///
@@ -19,7 +19,7 @@ extension QueuesMethods {
     ///     Queue resource to delete.
     ///   - sid: The Twilio-provided string that uniquely identifies the Queue
     ///     resource to delete
-    public static func deleteQueues(
+    static func deleteQueues(
         config: ClientConfig,
         accountSid: String,
         sid: String,
@@ -38,7 +38,7 @@ extension QueuesMethods {
                 sdkPathParameter("AccountSid", accountSid),
                 "/Queues/",
                 sdkPathParameter("Sid", sid),
-                ".json"
+                ".json",
             ].joined(),
             config: config,
             decoder: .empty,

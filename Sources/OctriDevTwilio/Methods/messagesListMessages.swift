@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MessagesMethods {
-    public struct ListMessagesOptions: Codable, Sendable {
+public extension MessagesMethods {
+    struct ListMessagesOptions: Codable, Sendable {
         public var accountSid: String
         public var to: String?
         public var from: String?
@@ -74,7 +74,7 @@ extension MessagesMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listMessages(
+    static func listMessages(
         config: ClientConfig,
         options: ListMessagesOptions,
         requestOptions: RequestOptions? = nil
@@ -115,7 +115,8 @@ extension MessagesMethods {
                 SdkQueryParameter("PageSize", value: options.pageSize),
                 SdkQueryParameter("Page", value: options.page),
                 SdkQueryParameter("PageToken", value: options.pageToken),
-            ], decoder: .json, operationId: "listMessages", options: requestOptions)
+            ], decoder: .json, operationId: "listMessages", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -151,7 +152,7 @@ extension MessagesMethods {
     ///     50, and the maximum is 1000.
     ///   - page: The page index. This value is simply for client state.
     ///   - pageToken: The page token. This is provided by the API.
-    public static func listMessagesPaginated(
+    static func listMessagesPaginated(
         config: ClientConfig,
         options: ListMessagesOptions,
         requestOptions: RequestOptions? = nil
@@ -159,18 +160,18 @@ extension MessagesMethods {
         sdkItems(listMessagesPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ListMessagesPage: Sendable {
+    struct ListMessagesPage: Sendable {
         public let data: ListMessagesResponse
         public let items: [ApiV2010AccountMessage]
         public let hasMore: Bool
     }
 
-    public static func listMessagesPages(
+    static func listMessagesPages(
         config: ClientConfig,
         options: ListMessagesOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListMessagesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var answer: SdkResponse<ListMessagesResponse> = try await withRawResponse {
                 try await listMessages(config: config, options: options, requestOptions: requestOptions)
             }
@@ -179,8 +180,12 @@ extension MessagesMethods {
                 let pageItems = (pageResponse.messages ?? [])
                 let hasMore = !(pageResponse.nextPageUri ?? "").isEmpty
                 pageContinuation.yield(ListMessagesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextUrl = pageResponse.nextPageUri, !nextUrl.isEmpty else {
+                    break
+                }
                 answer = try await sdkRequest(
                     "GET",
                     sdkResolveLink(nextUrl, from: answer.url),

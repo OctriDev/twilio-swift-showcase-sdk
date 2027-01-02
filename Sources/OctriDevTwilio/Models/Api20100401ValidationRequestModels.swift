@@ -48,19 +48,19 @@ public struct ApiV2010AccountValidationRequest: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiV2010AccountValidationRequest {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountValidationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.callSid = try container.sdkDecodeIfPresent(.callSid)
-        self.friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
-        self.phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
-        self.validationCode = try container.sdkDecodeIfPresent(.validationCode)
-        if let value = self.accountSid {
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        callSid = try container.sdkDecodeIfPresent(.callSid)
+        friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
+        phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
+        validationCode = try container.sdkDecodeIfPresent(.validationCode)
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.callSid {
+        if let value = callSid {
             try validateLength("call_sid", value, min: 34, max: 34)
             try sdkValidatePattern("call_sid", value, #"^CA[0-9a-fA-F]{32}$"#)
         }

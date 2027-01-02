@@ -153,77 +153,77 @@ public struct ApiV2010AccountAddressDependentPhoneNumber: Codable, Sendable {
     }
 }
 
-extension ApiV2010AccountAddressDependentPhoneNumber {
-    public init(from decoder: Decoder) throws {
+public extension ApiV2010AccountAddressDependentPhoneNumber {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sid = try container.sdkDecodeIfPresent(.sid)
-        self.accountSid = try container.sdkDecodeIfPresent(.accountSid)
-        self.friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
-        self.phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
-        self.voiceUrl = try container.sdkDecodeIfPresent(.voiceUrl)
-        self.voiceMethod = try container.sdkDecodeIfPresent(.voiceMethod)
-        self.voiceFallbackMethod = try container.sdkDecodeIfPresent(.voiceFallbackMethod)
-        self.voiceFallbackUrl = try container.sdkDecodeIfPresent(.voiceFallbackUrl)
-        self.voiceCallerIdLookup = try container.sdkDecodeIfPresent(.voiceCallerIdLookup)
-        self.dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
-        self.dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
-        self.smsFallbackMethod = try container.sdkDecodeIfPresent(.smsFallbackMethod)
-        self.smsFallbackUrl = try container.sdkDecodeIfPresent(.smsFallbackUrl)
-        self.smsMethod = try container.sdkDecodeIfPresent(.smsMethod)
-        self.smsUrl = try container.sdkDecodeIfPresent(.smsUrl)
-        self.addressRequirements = try container.sdkDecodeIfPresent(.addressRequirements)
-        self.capabilities = try container.sdkDecodeIfPresent(.capabilities)
-        self.statusCallback = try container.sdkDecodeIfPresent(.statusCallback)
-        self.statusCallbackMethod = try container.sdkDecodeIfPresent(.statusCallbackMethod)
-        self.apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
-        self.smsApplicationSid = try container.sdkDecodeIfPresent(.smsApplicationSid)
-        self.voiceApplicationSid = try container.sdkDecodeIfPresent(.voiceApplicationSid)
-        self.trunkSid = try container.sdkDecodeIfPresent(.trunkSid)
-        self.emergencyStatus = try container.sdkDecodeIfPresent(.emergencyStatus)
-        self.emergencyAddressSid = try container.sdkDecodeIfPresent(.emergencyAddressSid)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
+        sid = try container.sdkDecodeIfPresent(.sid)
+        accountSid = try container.sdkDecodeIfPresent(.accountSid)
+        friendlyName = try container.sdkDecodeIfPresent(.friendlyName)
+        phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
+        voiceUrl = try container.sdkDecodeIfPresent(.voiceUrl)
+        voiceMethod = try container.sdkDecodeIfPresent(.voiceMethod)
+        voiceFallbackMethod = try container.sdkDecodeIfPresent(.voiceFallbackMethod)
+        voiceFallbackUrl = try container.sdkDecodeIfPresent(.voiceFallbackUrl)
+        voiceCallerIdLookup = try container.sdkDecodeIfPresent(.voiceCallerIdLookup)
+        dateCreated = try container.sdkDecodeIfPresent(.dateCreated)
+        dateUpdated = try container.sdkDecodeIfPresent(.dateUpdated)
+        smsFallbackMethod = try container.sdkDecodeIfPresent(.smsFallbackMethod)
+        smsFallbackUrl = try container.sdkDecodeIfPresent(.smsFallbackUrl)
+        smsMethod = try container.sdkDecodeIfPresent(.smsMethod)
+        smsUrl = try container.sdkDecodeIfPresent(.smsUrl)
+        addressRequirements = try container.sdkDecodeIfPresent(.addressRequirements)
+        capabilities = try container.sdkDecodeIfPresent(.capabilities)
+        statusCallback = try container.sdkDecodeIfPresent(.statusCallback)
+        statusCallbackMethod = try container.sdkDecodeIfPresent(.statusCallbackMethod)
+        apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
+        smsApplicationSid = try container.sdkDecodeIfPresent(.smsApplicationSid)
+        voiceApplicationSid = try container.sdkDecodeIfPresent(.voiceApplicationSid)
+        trunkSid = try container.sdkDecodeIfPresent(.trunkSid)
+        emergencyStatus = try container.sdkDecodeIfPresent(.emergencyStatus)
+        emergencyAddressSid = try container.sdkDecodeIfPresent(.emergencyAddressSid)
+        uri = try container.sdkDecodeIfPresent(.uri)
         try sdkValidateConstraints()
     }
 }
 
 extension ApiV2010AccountAddressDependentPhoneNumber {
     func sdkValidateConstraints() throws {
-        if let value = self.sid {
+        if let value = sid {
             try validateLength("sid", value, min: 34, max: 34)
             try sdkValidatePattern("sid", value, #"^PN[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.accountSid {
+        if let value = accountSid {
             try validateLength("account_sid", value, min: 34, max: 34)
             try sdkValidatePattern("account_sid", value, #"^AC[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.voiceUrl {
+        if let value = voiceUrl {
             try sdkValidateUri("voice_url", value)
         }
-        if let value = self.voiceFallbackUrl {
+        if let value = voiceFallbackUrl {
             try sdkValidateUri("voice_fallback_url", value)
         }
-        if let value = self.smsFallbackUrl {
+        if let value = smsFallbackUrl {
             try sdkValidateUri("sms_fallback_url", value)
         }
-        if let value = self.smsUrl {
+        if let value = smsUrl {
             try sdkValidateUri("sms_url", value)
         }
-        if let value = self.statusCallback {
+        if let value = statusCallback {
             try sdkValidateUri("status_callback", value)
         }
-        if let value = self.smsApplicationSid {
+        if let value = smsApplicationSid {
             try validateLength("sms_application_sid", value, min: 34, max: 34)
             try sdkValidatePattern("sms_application_sid", value, #"^AP[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.voiceApplicationSid {
+        if let value = voiceApplicationSid {
             try validateLength("voice_application_sid", value, min: 34, max: 34)
             try sdkValidatePattern("voice_application_sid", value, #"^AP[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.trunkSid {
+        if let value = trunkSid {
             try validateLength("trunk_sid", value, min: 34, max: 34)
             try sdkValidatePattern("trunk_sid", value, #"^TK[0-9a-fA-F]{32}$"#)
         }
-        if let value = self.emergencyAddressSid {
+        if let value = emergencyAddressSid {
             try validateLength("emergency_address_sid", value, min: 34, max: 34)
             try sdkValidatePattern("emergency_address_sid", value, #"^AD[0-9a-fA-F]{32}$"#)
         }

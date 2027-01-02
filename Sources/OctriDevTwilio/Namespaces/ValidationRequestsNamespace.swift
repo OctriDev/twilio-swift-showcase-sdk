@@ -26,7 +26,7 @@ public final class ValidationRequestsNamespace: Sendable {
         statusCallbackMethod: CreateValidationRequestsRequestBodyStatusCallbackMethod? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiV2010AccountValidationRequest {
-        return try await ValidationRequestsMethods.createValidationRequests(
+        try await ValidationRequestsMethods.createValidationRequests(
             config: config,
             accountSid: accountSid,
             phoneNumber: phoneNumber,

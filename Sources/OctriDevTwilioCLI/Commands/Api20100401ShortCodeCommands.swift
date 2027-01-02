@@ -15,7 +15,7 @@ enum Api20100401ShortCodeCommands: CommandGroup {
                 "--sms-url",
                 "--sms-method",
                 "--sms-fallback-url",
-                "--sms-fallback-method"
+                "--sms-fallback-method",
             ],
             run: runUpdateShortCodes
         ),

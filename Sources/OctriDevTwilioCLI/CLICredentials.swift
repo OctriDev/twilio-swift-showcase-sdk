@@ -40,6 +40,8 @@ func readCredentials(_ environment: [String: String]) throws -> ClientAuthConfig
 }
 
 private func basic(_ username: String?, _ password: String?) -> BasicCredentials? {
-    guard let username, let password else { return nil }
+    guard let username, let password else {
+        return nil
+    }
     return BasicCredentials(username: username, password: password)
 }
